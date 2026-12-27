@@ -5,6 +5,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Addfiles1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
 /** @typedef {{}} Checkallagain2Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
@@ -18,7 +19,9 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Coverlightshape2Inputs */
 /** @typedef {{}} Coverredactionmark2Inputs */
 /** @typedef {{}} Coversamecolor2Inputs */
+/** @typedef {{}} Drawingpage1Inputs */
 /** @typedef {{}} Droptocheck2Inputs */
+/** @typedef {{}} EnlargeInputs */
 /** @typedef {{}} Failuredamaged1Inputs */
 /** @typedef {{}} Failureencrypted1Inputs */
 /** @typedef {{}} Failurefolder1Inputs */
@@ -32,24 +35,33 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Failureunreadable1Inputs */
 /** @typedef {{}} Failureunsupported1Inputs */
 /** @typedef {{}} FilesInputs */
+/** @typedef {{}} Fittowidth2Inputs */
 /** @typedef {{}} Gapfurtherfindings2Inputs */
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
+/** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
 /** @typedef {{}} Openlog1Inputs */
 /** @typedef {{}} Openlogfailed2Inputs */
 /** @typedef {{}} Ordrop1Inputs */
+/** @typedef {{}} Pagefailed1Inputs */
+/** @typedef {{ page: NonNullable<unknown>, pageCount: NonNullable<unknown> }} Pageof1Inputs */
+/** @typedef {{}} PagesInputs */
+/** @typedef {{ page: NonNullable<unknown> }} Pictureofpage2Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
+/** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
+/** @typedef {{}} Showonpage2Inputs */
+/** @typedef {{}} Showpage1Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
@@ -102,6 +114,21 @@ const adviceredactionmark2 = /** @type {((inputs?: Adviceredactionmark2Inputs, o
 	return __en.adviceredactionmark2(inputs)
 });
 export { adviceredactionmark2 as "adviceRedactionMark" }
+/**
+* | output |
+* | --- |
+* | "Findings" |
+*
+* @param {Backtofindings2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const backtofindings2 = /** @type {((inputs?: Backtofindings2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Backtofindings2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.backtofindings2(inputs)
+	return __en.backtofindings2(inputs)
+});
+export { backtofindings2 as "backToFindings" }
 /**
 * | output |
 * | --- |
@@ -300,6 +327,21 @@ export { coversamecolor2 as "coverSameColor" }
 /**
 * | output |
 * | --- |
+* | "Drawing the page" |
+*
+* @param {Drawingpage1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const drawingpage1 = /** @type {((inputs?: Drawingpage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Drawingpage1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.drawingpage1(inputs)
+	return __en.drawingpage1(inputs)
+});
+export { drawingpage1 as "drawingPage" }
+/**
+* | output |
+* | --- |
 * | "Drop to check" |
 *
 * @param {Droptocheck2Inputs} inputs
@@ -312,6 +354,20 @@ const droptocheck2 = /** @type {((inputs?: Droptocheck2Inputs, options?: { local
 	return __en.droptocheck2(inputs)
 });
 export { droptocheck2 as "dropToCheck" }
+/**
+* | output |
+* | --- |
+* | "Enlarge" |
+*
+* @param {EnlargeInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const enlarge = /** @type {((inputs?: EnlargeInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<EnlargeInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.enlarge(inputs)
+	return __en.enlarge(inputs)
+});
 /**
 * | output |
 * | --- |
@@ -509,6 +565,21 @@ export const files = /** @type {((inputs?: FilesInputs, options?: { locale?: "en
 /**
 * | output |
 * | --- |
+* | "Fit to width" |
+*
+* @param {Fittowidth2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const fittowidth2 = /** @type {((inputs?: Fittowidth2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Fittowidth2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.fittowidth2(inputs)
+	return __en.fittowidth2(inputs)
+});
+export { fittowidth2 as "fitToWidth" }
+/**
+* | output |
+* | --- |
 * | "Findings after the first 1000" |
 *
 * @param {Gapfurtherfindings2Inputs} inputs
@@ -599,6 +670,21 @@ export { kindpdf1 as "kindPdf" }
 /**
 * | output |
 * | --- |
+* | "Next page" |
+*
+* @param {Nextpage1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const nextpage1 = /** @type {((inputs?: Nextpage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Nextpage1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.nextpage1(inputs)
+	return __en.nextpage1(inputs)
+});
+export { nextpage1 as "nextPage" }
+/**
+* | output |
+* | --- |
 * | "Not checked: {gaps}" |
 *
 * @param {Notchecked1Inputs} inputs
@@ -674,6 +760,65 @@ export { ordrop1 as "orDrop" }
 /**
 * | output |
 * | --- |
+* | "Share Check could not draw this page. Check the file again to see why." |
+*
+* @param {Pagefailed1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const pagefailed1 = /** @type {((inputs?: Pagefailed1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Pagefailed1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.pagefailed1(inputs)
+	return __en.pagefailed1(inputs)
+});
+export { pagefailed1 as "pageFailed" }
+/**
+* | output |
+* | --- |
+* | "Page {page} of {pageCount}" |
+*
+* @param {Pageof1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const pageof1 = /** @type {((inputs: Pageof1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Pageof1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.pageof1(inputs)
+	return __en.pageof1(inputs)
+});
+export { pageof1 as "pageOf" }
+/**
+* | output |
+* | --- |
+* | "Pages" |
+*
+* @param {PagesInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const pages = /** @type {((inputs?: PagesInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<PagesInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.pages(inputs)
+	return __en.pages(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Picture of page {page}" |
+*
+* @param {Pictureofpage2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const pictureofpage2 = /** @type {((inputs: Pictureofpage2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Pictureofpage2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.pictureofpage2(inputs)
+	return __en.pictureofpage2(inputs)
+});
+export { pictureofpage2 as "pictureOfPage" }
+/**
+* | output |
+* | --- |
 * | "{left} mm from the left, {top} mm from the top" |
 *
 * @param {Placeonpage2Inputs} inputs
@@ -701,6 +846,21 @@ const placepage1 = /** @type {((inputs: Placepage1Inputs, options?: { locale?: "
 	return __en.placepage1(inputs)
 });
 export { placepage1 as "placePage" }
+/**
+* | output |
+* | --- |
+* | "Previous page" |
+*
+* @param {Previouspage1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const previouspage1 = /** @type {((inputs?: Previouspage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Previouspage1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.previouspage1(inputs)
+	return __en.previouspage1(inputs)
+});
+export { previouspage1 as "previousPage" }
 /**
 * | output |
 * | --- |
@@ -777,6 +937,36 @@ const removenamedfile2 = /** @type {((inputs: Removenamedfile2Inputs, options?: 
 	return __en.removenamedfile2(inputs)
 });
 export { removenamedfile2 as "removeNamedFile" }
+/**
+* | output |
+* | --- |
+* | "Show on the page" |
+*
+* @param {Showonpage2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const showonpage2 = /** @type {((inputs?: Showonpage2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Showonpage2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.showonpage2(inputs)
+	return __en.showonpage2(inputs)
+});
+export { showonpage2 as "showOnPage" }
+/**
+* | output |
+* | --- |
+* | "Show page" |
+*
+* @param {Showpage1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const showpage1 = /** @type {((inputs?: Showpage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Showpage1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.showpage1(inputs)
+	return __en.showpage1(inputs)
+});
+export { showpage1 as "showPage" }
 /**
 * | output |
 * | --- |

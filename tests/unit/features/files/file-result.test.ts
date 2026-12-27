@@ -15,6 +15,7 @@ describe("Given a file that was added", () => {
       const { getByRole, getByText } = render(FileResult, {
         file: { number: 0, name: "offer.pdf" },
         checkAgain: mock(),
+        drawPage: mock(),
       });
 
       expect(getByRole("article").getAttribute("aria-busy")).toBe("true");
@@ -27,6 +28,7 @@ describe("Given a file that was added", () => {
       const { getByText } = render(FileResult, {
         file: { number: 0, name: "offer.pdf", outcome: { status: "failure", failure: "damaged" } },
         checkAgain: mock(),
+        drawPage: mock(),
       });
 
       expect(getByText(/damaged, so nothing in it was checked/)).toBeTruthy();
@@ -40,6 +42,7 @@ describe("Given a file that was added", () => {
       const { getByText } = render(FileResult, {
         file: { number: 0, name: "Angebot.pdf", outcome: { status: "failure", failure: "encrypted" } },
         checkAgain: mock(),
+        drawPage: mock(),
       });
 
       expect(getByText(/mit einem Passwort geschützt/)).toBeTruthy();
@@ -49,7 +52,11 @@ describe("Given a file that was added", () => {
   describe("When the user wants to check it again", () => {
     test("Then a button does that", async () => {
       const checkAgain = mock();
-      const { getByRole } = render(FileResult, { file: { number: 0, name: "offer.pdf" }, checkAgain });
+      const { getByRole } = render(FileResult, {
+        file: { number: 0, name: "offer.pdf" },
+        checkAgain,
+        drawPage: mock(),
+      });
 
       await fireEvent.click(getByRole("button", { name: "Check again" }));
 

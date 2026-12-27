@@ -26,6 +26,14 @@ export { adviceredactionmark2 as "adviceRedactionMark" };
 /**
 * | output |
 * | --- |
+* | "Findings" |
+*
+*/
+declare const backtofindings2: ((inputs?: Backtofindings2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Backtofindings2Inputs, { locale?: "en" | "de" }, {}>;
+export { backtofindings2 as "backToFindings" };
+/**
+* | output |
+* | --- |
 * | "Check again" |
 *
 */
@@ -130,11 +138,26 @@ export { coversamecolor2 as "coverSameColor" };
 /**
 * | output |
 * | --- |
+* | "Drawing the page" |
+*
+*/
+declare const drawingpage1: ((inputs?: Drawingpage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Drawingpage1Inputs, { locale?: "en" | "de" }, {}>;
+export { drawingpage1 as "drawingPage" };
+/**
+* | output |
+* | --- |
 * | "Drop to check" |
 *
 */
 declare const droptocheck2: ((inputs?: Droptocheck2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Droptocheck2Inputs, { locale?: "en" | "de" }, {}>;
 export { droptocheck2 as "dropToCheck" };
+/**
+* | output |
+* | --- |
+* | "Enlarge" |
+*
+*/
+export const enlarge: ((inputs?: EnlargeInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<EnlargeInputs, { locale?: "en" | "de" }, {}>;
 /**
 * | output |
 * | --- |
@@ -241,6 +264,14 @@ export const files: ((inputs?: FilesInputs, options?: { locale?: "en" | "de" }) 
 /**
 * | output |
 * | --- |
+* | "Fit to width" |
+*
+*/
+declare const fittowidth2: ((inputs?: Fittowidth2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Fittowidth2Inputs, { locale?: "en" | "de" }, {}>;
+export { fittowidth2 as "fitToWidth" };
+/**
+* | output |
+* | --- |
 * | "Findings after the first 1000" |
 *
 */
@@ -289,6 +320,14 @@ export { kindpdf1 as "kindPdf" };
 /**
 * | output |
 * | --- |
+* | "Next page" |
+*
+*/
+declare const nextpage1: ((inputs?: Nextpage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Nextpage1Inputs, { locale?: "en" | "de" }, {}>;
+export { nextpage1 as "nextPage" };
+/**
+* | output |
+* | --- |
 * | "Not checked: {gaps}" |
 *
 */
@@ -329,6 +368,37 @@ export { ordrop1 as "orDrop" };
 /**
 * | output |
 * | --- |
+* | "Share Check could not draw this page. Check the file again to see why." |
+*
+*/
+declare const pagefailed1: ((inputs?: Pagefailed1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Pagefailed1Inputs, { locale?: "en" | "de" }, {}>;
+export { pagefailed1 as "pageFailed" };
+/**
+* | output |
+* | --- |
+* | "Page {page} of {pageCount}" |
+*
+*/
+declare const pageof1: ((inputs: Pageof1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Pageof1Inputs, { locale?: "en" | "de" }, {}>;
+export { pageof1 as "pageOf" };
+/**
+* | output |
+* | --- |
+* | "Pages" |
+*
+*/
+export const pages: ((inputs?: PagesInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<PagesInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Picture of page {page}" |
+*
+*/
+declare const pictureofpage2: ((inputs: Pictureofpage2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Pictureofpage2Inputs, { locale?: "en" | "de" }, {}>;
+export { pictureofpage2 as "pictureOfPage" };
+/**
+* | output |
+* | --- |
 * | "{left} mm from the left, {top} mm from the top" |
 *
 */
@@ -342,6 +412,14 @@ export { placeonpage2 as "placeOnPage" };
 */
 declare const placepage1: ((inputs: Placepage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placepage1Inputs, { locale?: "en" | "de" }, {}>;
 export { placepage1 as "placePage" };
+/**
+* | output |
+* | --- |
+* | "Previous page" |
+*
+*/
+declare const previouspage1: ((inputs?: Previouspage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Previouspage1Inputs, { locale?: "en" | "de" }, {}>;
+export { previouspage1 as "previousPage" };
 /**
 * | output |
 * | --- |
@@ -386,6 +464,22 @@ export { removenamedfile2 as "removeNamedFile" };
 /**
 * | output |
 * | --- |
+* | "Show on the page" |
+*
+*/
+declare const showonpage2: ((inputs?: Showonpage2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Showonpage2Inputs, { locale?: "en" | "de" }, {}>;
+export { showonpage2 as "showOnPage" };
+/**
+* | output |
+* | --- |
+* | "Show page" |
+*
+*/
+declare const showpage1: ((inputs?: Showpage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Showpage1Inputs, { locale?: "en" | "de" }, {}>;
+export { showpage1 as "showPage" };
+/**
+* | output |
+* | --- |
 * | "Share Check looks for things that are still in a PDF file although nobody sees them. It only reads the file, on this computer." |
 *
 */
@@ -426,6 +520,7 @@ export type LocalizedString = import("../runtime.js").LocalizedString;
 export type Addfiles1Inputs = {};
 export type Advicecoveredtext2Inputs = {};
 export type Adviceredactionmark2Inputs = {};
+export type Backtofindings2Inputs = {};
 export type Checkagain1Inputs = {};
 export type Checkallagain2Inputs = {};
 export type Checkcoveredtext2Inputs = {};
@@ -439,7 +534,9 @@ export type Coverimage1Inputs = {};
 export type Coverlightshape2Inputs = {};
 export type Coverredactionmark2Inputs = {};
 export type Coversamecolor2Inputs = {};
+export type Drawingpage1Inputs = {};
 export type Droptocheck2Inputs = {};
+export type EnlargeInputs = {};
 export type Failuredamaged1Inputs = {};
 export type Failureencrypted1Inputs = {};
 export type Failurefolder1Inputs = {};
@@ -453,24 +550,33 @@ export type Failuretoolarge2Inputs = {};
 export type Failureunreadable1Inputs = {};
 export type Failureunsupported1Inputs = {};
 export type FilesInputs = {};
+export type Fittowidth2Inputs = {};
 export type Gapfurtherfindings2Inputs = {};
 export type Gaphiddenlayers2Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
 export type Keydelete1Inputs = {};
 export type Kindpdf1Inputs = {};
+export type Nextpage1Inputs = {};
 export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
 export type Nothingfound1Inputs = {};
 export type Openlog1Inputs = {};
 export type Openlogfailed2Inputs = {};
 export type Ordrop1Inputs = {};
+export type Pagefailed1Inputs = {};
+export type Pageof1Inputs = { page: NonNullable<unknown>, pageCount: NonNullable<unknown> };
+export type PagesInputs = {};
+export type Pictureofpage2Inputs = { page: NonNullable<unknown> };
 export type Placeonpage2Inputs = { left: NonNullable<unknown>, top: NonNullable<unknown> };
 export type Placepage1Inputs = { page: NonNullable<unknown> };
+export type Previouspage1Inputs = {};
 export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
 export type Progressrunning1Inputs = { count: NonNullable<unknown> };
 export type Removeallfiles2Inputs = {};
 export type Removefile1Inputs = {};
 export type Removenamedfile2Inputs = { name: NonNullable<unknown> };
+export type Showonpage2Inputs = {};
+export type Showpage1Inputs = {};
 export type Startexplanation1Inputs = {};
 export type Statechecking1Inputs = {};
 export type Statenotchecked2Inputs = {};

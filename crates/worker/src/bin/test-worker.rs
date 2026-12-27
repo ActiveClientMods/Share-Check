@@ -7,7 +7,8 @@ use std::ffi::OsStr;
 use std::path::Path;
 use std::{env, hint, io, thread};
 
-use checks::{CheckError, Report, check_file};
+use checks::{CheckError, Report, check_file, draw_page};
+use worker::Task;
 
 /// Runs as a worker, good or bad.
 ///
@@ -16,13 +17,21 @@ use checks::{CheckError, Report, check_file};
 /// Fails when the test can't be talked to.
 fn main() -> io::Result<()> {
     let program = env::current_exe()?;
+    let task = Task::from_arguments(env::args_os().skip(1)).unwrap_or(Task::Check);
+    let serve = |check: fn(&Path) -> Result<Report, CheckError>| {
+        worker::serve(task, check, |path, number| {
+            // A bad worker misbehaves in both tasks
+            check(path)?;
+            draw_page(path, number)
+        })
+    };
     match program.file_stem().and_then(OsStr::to_str) {
-        Some("hang") => worker::serve(hang),
-        Some("fill-memory") => worker::serve(fill_memory),
-        Some("fill-stack") => worker::serve(fill_stack),
-        Some("panic") => worker::serve(panic),
-        Some("wrong-answer") => worker::serve(answer_wrongly),
-        _ => worker::serve(check_file),
+        Some("hang") => serve(hang),
+        Some("fill-memory") => serve(fill_memory),
+        Some("fill-stack") => serve(fill_stack),
+        Some("panic") => serve(panic),
+        Some("wrong-answer") => serve(answer_wrongly),
+        _ => serve(check_file),
     }
 }
 

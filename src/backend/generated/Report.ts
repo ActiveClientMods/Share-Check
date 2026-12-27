@@ -13,6 +13,10 @@ export type Report = {
  */
 fileKind: FileKind, 
 /**
+ * How many pages it has. Files without pages have none.
+ */
+pageCount: number | null, 
+/**
  * What was found, with what matters most first.
  */
 findings: Array<Finding>, 

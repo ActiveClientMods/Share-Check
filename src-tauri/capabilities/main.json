@@ -8,6 +8,7 @@
     "core:event:allow-unlisten",
     "allow-check-again",
     "allow-choose-files",
+    "allow-draw-page",
     "allow-open-log",
     "allow-remove-files",
     "allow-window-ready",

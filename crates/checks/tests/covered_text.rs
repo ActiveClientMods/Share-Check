@@ -61,7 +61,7 @@ mod given_text_under_a_dark_shape {
                 text,
                 cover,
                 severity,
-                place: Place::Page { page, area },
+                place: Place::Page { page, area, .. },
             },
         ] = report.findings.as_slice()
         else {

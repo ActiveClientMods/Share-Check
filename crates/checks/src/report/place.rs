@@ -18,6 +18,8 @@ pub enum Place {
         page: u32,
         /// Where on the page.
         area: PageArea,
+        /// How large the page is.
+        page_size: PageSize,
     },
 }
 
@@ -30,6 +32,17 @@ pub struct PageArea {
     pub left: f64,
     /// The distance of its upper edge.
     pub top: f64,
+    /// Its width.
+    pub width: f64,
+    /// Its height.
+    pub height: f64,
+}
+
+/// The size of a page as viewers show it, in millimetres.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct PageSize {
     /// Its width.
     pub width: f64,
     /// Its height.

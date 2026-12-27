@@ -34,6 +34,13 @@ pub struct Intake {
     waiting: WaitingFiles,
 }
 
+impl Intake {
+    /// Returns where the file with this number is, if it is still in the list.
+    pub fn path(&self, number: u32) -> Option<PathBuf> {
+        self.files.path(number)
+    }
+}
+
 /// Tells the app that the window listens now, so it gets the files that came before.
 #[tauri::command]
 #[expect(

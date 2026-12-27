@@ -73,6 +73,15 @@ class FakeBackend implements Backend {
   }
 
   /**
+   * Draws nothing.
+   *
+   * @returns A promise of no picture.
+   */
+  drawPage(): Promise<undefined> {
+    return Promise.resolve(undefined);
+  }
+
+  /**
    * Notes the call.
    *
    * @param numbers - The numbers of the files.

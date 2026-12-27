@@ -54,6 +54,16 @@ export interface Backend {
   checkAgain(numbers: readonly number[]): Promise<void>;
 
   /**
+   * Draws a page of a file as viewers show it, from what is on the disk now. A call stops an earlier
+   * one that still runs.
+   *
+   * @param number - The number of the file.
+   * @param page - The number of the page, starting at 1.
+   * @returns A promise of the picture, or of nothing when it could not be drawn or was stopped.
+   */
+  drawPage(number: number, page: number): Promise<Blob | undefined>;
+
+  /**
    * Forgets files and stops their checks. The files on the disk stay as they are.
    *
    * @param numbers - The numbers of the files.

@@ -6,6 +6,8 @@ export interface FileActions {
   readonly chooseFiles: () => void;
   /** Reads the files with these numbers from the disk and checks them once more. */
   readonly checkAgain: (numbers: readonly number[]) => void;
+  /** Draws a page of the file with this number. There is no picture when that didn't work. */
+  readonly drawPage: (number: number, page: number) => Promise<Blob | undefined>;
   /** Takes the files with these numbers off the list. */
   readonly remove: (numbers: readonly number[]) => void;
 }

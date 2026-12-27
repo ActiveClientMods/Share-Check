@@ -10,9 +10,11 @@ use windows::Win32::System::Diagnostics::Debug::{
 
 use crate::message::decode_path;
 use crate::outcome::Outcome;
+use crate::picture::encode_picture;
+use crate::task::Task;
 
-/// Runs `check` on the file whose path arrives on the standard input, and writes the outcome to the
-/// standard output.
+/// Does `task` with the file whose path arrives on the standard input, and writes the answer to the
+/// standard output. It uses `check` or `draw_page` for that.
 ///
 /// The path arrives only after the limits are set, so nothing is read without them. Nothing arrives
 /// when the app ended meanwhile, and then there is nothing to do.
@@ -20,16 +22,23 @@ use crate::outcome::Outcome;
 /// # Errors
 ///
 /// Fails when the app can't be talked to.
-pub fn serve(check: impl FnOnce(&Path) -> Result<Report, CheckError>) -> io::Result<()> {
+pub fn serve(
+    task: Task,
+    check: impl FnOnce(&Path) -> Result<Report, CheckError>,
+    draw_page: impl FnOnce(&Path, u32) -> Result<Vec<u8>, CheckError>,
+) -> io::Result<()> {
     keep_crashes_private();
     let mut message = Vec::new();
     io::stdin().read_to_end(&mut message)?;
     let Some(path) = decode_path(&message) else {
         return Ok(());
     };
-    let outcome = Outcome::from(check(&path));
+    let answer = match task {
+        Task::Check => serde_json::to_vec(&Outcome::from(check(&path))),
+        Task::DrawPage(number) => encode_picture(draw_page(&path, number)),
+    }?;
     let mut output = io::stdout().lock();
-    serde_json::to_writer(&mut output, &outcome)?;
+    output.write_all(&answer)?;
     output.flush()
 }
 

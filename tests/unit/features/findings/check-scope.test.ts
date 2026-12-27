@@ -8,6 +8,7 @@ describe("Given the report of a file", () => {
       const { getByText } = render(CheckScope, {
         report: {
           fileKind: "pdf",
+          pageCount: 1,
           findings: [],
           checked: ["coveredText"],
           notChecked: ["textInImages", "hiddenLayers"],
@@ -22,7 +23,7 @@ describe("Given the report of a file", () => {
   describe("When everything was checked", () => {
     test("Then nothing is said about gaps", () => {
       const { container } = render(CheckScope, {
-        report: { fileKind: "pdf", findings: [], checked: ["coveredText"], notChecked: [] },
+        report: { fileKind: "pdf", pageCount: 1, findings: [], checked: ["coveredText"], notChecked: [] },
       });
 
       expect(container.textContent).not.toContain("Not checked");

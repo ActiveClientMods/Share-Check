@@ -40,10 +40,11 @@ impl Findings {
     }
 
     /// Returns the finished report of a file of this kind, with the findings that matter most first.
+    /// A file with pages has a `page_count`.
     ///
     /// Very many findings are cut, and the report says so.
     #[must_use]
-    pub fn into_report(mut self, file_kind: FileKind) -> Report {
+    pub fn into_report(mut self, file_kind: FileKind, page_count: Option<u32>) -> Report {
         self.found.sort_by_key(Finding::severity);
         if self.found.len() > MOST_FINDINGS {
             self.found.truncate(MOST_FINDINGS);
@@ -51,6 +52,7 @@ impl Findings {
         }
         Report {
             file_kind,
+            page_count,
             findings: self.found,
             checked: self.checked,
             not_checked: self.gaps,
@@ -65,6 +67,8 @@ impl Findings {
 pub struct Report {
     /// The kind of the file.
     pub file_kind: FileKind,
+    /// How many pages it has. Files without pages have none.
+    pub page_count: Option<u32>,
     /// What was found, with what matters most first.
     pub findings: Vec<Finding>,
     /// The checks that ran.
@@ -78,7 +82,7 @@ mod tests {
     //! Tests how many findings a report holds.
 
     use super::*;
-    use crate::report::{Cover, PageArea, Place, Severity};
+    use crate::report::{Cover, PageArea, PageSize, Place, Severity};
 
     /// Returns the report of a file with this many findings, of which only the last matters much.
     fn report_of(count: usize) -> Report {
@@ -101,10 +105,14 @@ mod tests {
                         width: 1.0,
                         height: 1.0,
                     },
+                    page_size: PageSize {
+                        width: 210.0,
+                        height: 297.0,
+                    },
                 },
             });
         }
-        findings.into_report(FileKind::Pdf)
+        findings.into_report(FileKind::Pdf, Some(1))
     }
 
     /// As many findings as fit.

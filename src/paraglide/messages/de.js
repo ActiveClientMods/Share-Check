@@ -3,6 +3,7 @@
 /** @typedef {{}} Addfiles1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
 /** @typedef {{}} Checkallagain2Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
@@ -16,7 +17,9 @@
 /** @typedef {{}} Coverlightshape2Inputs */
 /** @typedef {{}} Coverredactionmark2Inputs */
 /** @typedef {{}} Coversamecolor2Inputs */
+/** @typedef {{}} Drawingpage1Inputs */
 /** @typedef {{}} Droptocheck2Inputs */
+/** @typedef {{}} EnlargeInputs */
 /** @typedef {{}} Failuredamaged1Inputs */
 /** @typedef {{}} Failureencrypted1Inputs */
 /** @typedef {{}} Failurefolder1Inputs */
@@ -30,24 +33,33 @@
 /** @typedef {{}} Failureunreadable1Inputs */
 /** @typedef {{}} Failureunsupported1Inputs */
 /** @typedef {{}} FilesInputs */
+/** @typedef {{}} Fittowidth2Inputs */
 /** @typedef {{}} Gapfurtherfindings2Inputs */
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
+/** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
 /** @typedef {{}} Openlog1Inputs */
 /** @typedef {{}} Openlogfailed2Inputs */
 /** @typedef {{}} Ordrop1Inputs */
+/** @typedef {{}} Pagefailed1Inputs */
+/** @typedef {{ page: NonNullable<unknown>, pageCount: NonNullable<unknown> }} Pageof1Inputs */
+/** @typedef {{}} PagesInputs */
+/** @typedef {{ page: NonNullable<unknown> }} Pictureofpage2Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
+/** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
+/** @typedef {{}} Showonpage2Inputs */
+/** @typedef {{}} Showpage1Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
@@ -66,6 +78,10 @@ export const advicecoveredtext2 = /** @type {(inputs: Advicecoveredtext2Inputs) 
 
 export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Der Text ist nur markiert. Die Markierungen im PDF-Programm anwenden, dann ist er weg.`)
+};
+
+export const backtofindings2 = /** @type {(inputs: Backtofindings2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Funde`)
 };
 
 export const checkagain1 = /** @type {(inputs: Checkagain1Inputs) => LocalizedString} */ () => {
@@ -126,8 +142,16 @@ export const coversamecolor2 = /** @type {(inputs: Coversamecolor2Inputs) => Loc
 	return /** @type {LocalizedString} */ (`Text in der Farbe seines Hintergrunds`)
 };
 
+export const drawingpage1 = /** @type {(inputs: Drawingpage1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Seite wird gezeichnet`)
+};
+
 export const droptocheck2 = /** @type {(inputs: Droptocheck2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Zum Prüfen ablegen`)
+};
+
+export const enlarge = /** @type {(inputs: EnlargeInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Vergrößern`)
 };
 
 export const failuredamaged1 = /** @type {(inputs: Failuredamaged1Inputs) => LocalizedString} */ () => {
@@ -182,6 +206,10 @@ export const files = /** @type {(inputs: FilesInputs) => LocalizedString} */ () 
 	return /** @type {LocalizedString} */ (`Dateien`)
 };
 
+export const fittowidth2 = /** @type {(inputs: Fittowidth2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`An Breite anpassen`)
+};
+
 export const gapfurtherfindings2 = /** @type {(inputs: Gapfurtherfindings2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Funde nach den ersten 1000`)
 };
@@ -206,6 +234,10 @@ export const kindpdf1 = /** @type {(inputs: Kindpdf1Inputs) => LocalizedString} 
 	return /** @type {LocalizedString} */ (`PDF-Dokument`)
 };
 
+export const nextpage1 = /** @type {(inputs: Nextpage1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Nächste Seite`)
+};
+
 export const notchecked1 = /** @type {(inputs: Notchecked1Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Nicht geprüft: ${i?.gaps}`)
 };
@@ -226,12 +258,32 @@ export const ordrop1 = /** @type {(inputs: Ordrop1Inputs) => LocalizedString} */
 	return /** @type {LocalizedString} */ (`oder in dieses Fenster ziehen`)
 };
 
+export const pagefailed1 = /** @type {(inputs: Pagefailed1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Diese Seite konnte nicht gezeichnet werden. Die Datei erneut prüfen, um zu sehen, warum.`)
+};
+
+export const pageof1 = /** @type {(inputs: Pageof1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Seite ${i?.page} von ${i?.pageCount}`)
+};
+
+export const pages = /** @type {(inputs: PagesInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Seiten`)
+};
+
+export const pictureofpage2 = /** @type {(inputs: Pictureofpage2Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Bild von Seite ${i?.page}`)
+};
+
 export const placeonpage2 = /** @type {(inputs: Placeonpage2Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`${i?.left} mm von links, ${i?.top} mm von oben`)
 };
 
 export const placepage1 = /** @type {(inputs: Placepage1Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Seite ${i?.page}`)
+};
+
+export const previouspage1 = /** @type {(inputs: Previouspage1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Vorherige Seite`)
 };
 
 export const progressdone1 = /** @type {(inputs: Progressdone1Inputs) => LocalizedString} */ (i) => {
@@ -255,6 +307,14 @@ export const removefile1 = /** @type {(inputs: Removefile1Inputs) => LocalizedSt
 
 export const removenamedfile2 = /** @type {(inputs: Removenamedfile2Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`${i?.name} aus der Liste entfernen`)
+};
+
+export const showonpage2 = /** @type {(inputs: Showonpage2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Auf der Seite zeigen`)
+};
+
+export const showpage1 = /** @type {(inputs: Showpage1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Seite zeigen`)
 };
 
 export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {

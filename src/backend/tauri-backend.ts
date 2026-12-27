@@ -63,6 +63,18 @@ export class TauriBackend implements Backend {
   }
 
   /**
+   * Draws a page of a file as viewers show it.
+   *
+   * @param number - The number of the file.
+   * @param page - The number of the page, starting at 1.
+   * @returns A promise of the picture, or of nothing when it could not be drawn or was stopped.
+   */
+  async drawPage(number: number, page: number): Promise<Blob | undefined> {
+    const picture = await invoke<ArrayBuffer>("draw_page", { number, page });
+    return picture.byteLength > 0 ? new Blob([picture], { type: "image/png" }) : undefined;
+  }
+
+  /**
    * Forgets files and stops their checks.
    *
    * @param numbers - The numbers of the files.
