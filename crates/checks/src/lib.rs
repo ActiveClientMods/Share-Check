@@ -7,6 +7,7 @@ mod excel;
 mod office;
 mod pdf;
 mod photo;
+mod powerpoint;
 mod properties;
 mod read;
 mod registry;
@@ -25,8 +26,8 @@ pub use detect::FileKind;
 pub use error::{CheckError, FailureKind};
 pub use registry::CheckId;
 pub use report::{
-    ChangeKind, Cover, Direction, Finding, Findings, Gap, PageArea, PageSize, Place, PropertyName,
-    Report, RequestPart, SecretKind, Secrets, Severity, TextPart,
+    ChangeKind, Concealment, Cover, Direction, Finding, Findings, Gap, PageArea, PageSize, Place,
+    PropertyName, Report, RequestPart, SecretKind, Secrets, Severity, TextPart,
 };
 
 /// Checks the file at `path`.
@@ -108,6 +109,12 @@ fn check_package(mut package: office::Package) -> Result<Report, CheckError> {
             let mut findings = registry::run_all(registry::EXCEL_CHECKS, &workbook)?;
             workbook.add_gaps(&mut findings);
             Ok(findings.into_report(FileKind::Excel, None))
+        }
+        office::OfficeKind::PowerPoint => {
+            let presentation = powerpoint::Presentation::read(&mut package, &main)?;
+            let mut findings = registry::run_all(registry::POWERPOINT_CHECKS, &presentation)?;
+            presentation.add_gaps(&mut findings);
+            Ok(findings.into_report(FileKind::PowerPoint, None))
         }
     }
 }

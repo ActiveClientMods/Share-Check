@@ -40,6 +40,16 @@ pub enum Place {
         /// when it is about the whole sheet.
         cells: Option<String>,
     },
+    /// On a slide of a presentation.
+    Slide {
+        /// The number of the slide, starting at 1.
+        number: u32,
+        /// The title of the slide, if it has one.
+        title: Option<String>,
+        /// The name of the object, as the list of objects in PowerPoint shows it. It has none when it is
+        /// about the whole slide.
+        object: Option<String>,
+    },
     /// In a line of a text.
     Line {
         /// The number of the line, starting at 1.

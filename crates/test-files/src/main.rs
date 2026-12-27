@@ -5,7 +5,7 @@ use std::{env, fs, io};
 
 use test_files::exif::Tag;
 use test_files::pdf::{Annotation, Document, Page, bomb, build};
-use test_files::{excel, image, text, word};
+use test_files::{excel, image, powerpoint, text, word};
 
 /// Writes all files over those of an earlier run.
 ///
@@ -22,6 +22,7 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("properties.pdf"), properties())?;
     fs::write(folder.join("offer.docx"), offer())?;
     fs::write(folder.join("prices.xlsx"), prices())?;
+    fs::write(folder.join("talk.pptx"), talk())?;
     fs::write(folder.join("photo.jpg"), photo())?;
     fs::write(folder.join("server.log"), server_log())?;
     fs::write(folder.join("session.har"), session())?;
@@ -103,6 +104,27 @@ fn prices() -> Vec<u8> {
             "<sheetData><row r='1'><c r='A1' t='str'><v>Margin</v></c><c r='B1'><v>42</v></c></row></sheetData>",
         )
         .link("file:///C:/Users/erika/Purchase.xlsx")
+        .core("<dc:creator>Erika Muster</dc:creator>")
+        .build()
+}
+
+/// Returns a PowerPoint presentation with one problem of each kind.
+fn talk() -> Vec<u8> {
+    use powerpoint::{placeholder, text_box};
+
+    let on_slide = [1_000_000, 3_000_000, 3_000_000, 500_000];
+    let beside = [-4_000_000, 3_000_000, 3_000_000, 500_000];
+    let offer = placeholder("title", "Offer")
+        + &placeholder("body", "It costs 1200")
+        + &text_box("Old price", "hidden='1'", on_slide, "It cost 900")
+        + &text_box("Reminder", "", beside, "Ask Erika first");
+    powerpoint::Presentation::default()
+        .slide(&offer)
+        .notes(&placeholder("body", "Never go below 800"))
+        .comments("<p:cm authorId='0' idx='1'><p:text>Too cheap?</p:text></p:cm>")
+        .comment_authors("<p:cmAuthor id='0' name='Erika Muster'/>")
+        .link("hyperlink", "file:///C:/Users/erika/Purchase.xlsx")
+        .hidden_slide(&(placeholder("title", "Margin") + &placeholder("body", "It is 42 percent")))
         .core("<dc:creator>Erika Muster</dc:creator>")
         .build()
 }

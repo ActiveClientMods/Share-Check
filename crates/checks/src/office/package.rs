@@ -32,6 +32,19 @@ pub struct Relationship {
     pub is_external: bool,
 }
 
+impl Relationship {
+    /// Returns whether it leads to another file on a computer. Links to websites and mail addresses are no
+    /// secret.
+    pub fn leads_to_file(&self) -> bool {
+        self.is_external
+            && match self.target.split_once(':') {
+                // A single letter is a drive
+                Some((scheme, _)) => scheme.eq_ignore_ascii_case("file") || scheme.len() == 1,
+                None => !self.target.starts_with('#'),
+            }
+    }
+}
+
 impl Package {
     /// Opens a file from its content.
     ///

@@ -8,16 +8,21 @@
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Advicedeletedtext2Inputs */
 /** @typedef {{}} Adviceexternallinks2Inputs */
+/** @typedef {{}} Adviceexternallinksonslides4Inputs */
 /** @typedef {{}} Advicehiddencells2Inputs */
+/** @typedef {{}} Advicehiddenobjects2Inputs */
 /** @typedef {{}} Advicehiddensheets2Inputs */
+/** @typedef {{}} Advicehiddenslides2Inputs */
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Advicelocation1Inputs */
+/** @typedef {{}} Adviceobjectsbesideslide3Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Advicepasswords1Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
 /** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Advicespeakernotes2Inputs */
 /** @typedef {{}} Advicetokens1Inputs */
 /** @typedef {{}} Advicetrackedtext2Inputs */
 /** @typedef {{}} Adviceveryhiddensheets3Inputs */
@@ -29,11 +34,14 @@
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{}} Checkexternallinks2Inputs */
 /** @typedef {{}} Checkhiddencells2Inputs */
+/** @typedef {{}} Checkhiddenobjects2Inputs */
 /** @typedef {{}} Checkhiddensheets2Inputs */
+/** @typedef {{}} Checkhiddenslides2Inputs */
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checklocation1Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{}} Checksecrets1Inputs */
+/** @typedef {{}} Checkspeakernotes2Inputs */
 /** @typedef {{}} Checktrackedchanges2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
@@ -86,6 +94,7 @@
 /** @typedef {{}} Kindexcel1Inputs */
 /** @typedef {{}} Kindimage1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
+/** @typedef {{}} Kindpowerpoint2Inputs */
 /** @typedef {{}} Kindtext1Inputs */
 /** @typedef {{}} Kindwebrequests2Inputs */
 /** @typedef {{}} Kindword1Inputs */
@@ -94,6 +103,7 @@
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
+/** @typedef {{}} Objectwithouttext2Inputs */
 /** @typedef {{}} Openlog1Inputs */
 /** @typedef {{}} Openlogfailed2Inputs */
 /** @typedef {{}} Ordrop1Inputs */
@@ -120,6 +130,7 @@
 /** @typedef {{ number: NonNullable<unknown> }} Placeparagraph1Inputs */
 /** @typedef {{ number: NonNullable<unknown>, part: NonNullable<unknown> }} Placerequest1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Placesheet1Inputs */
+/** @typedef {{ number: NonNullable<unknown> }} Placeslide1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
@@ -153,6 +164,8 @@
 /** @typedef {{}} Showonpage2Inputs */
 /** @typedef {{}} Showpage1Inputs */
 /** @typedef {{}} Showsecret1Inputs */
+/** @typedef {{ title: NonNullable<unknown> }} Slidetitle1Inputs */
+/** @typedef {{}} Slidewithouttext2Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
@@ -165,15 +178,19 @@
 /** @typedef {{}} Titledeletedtext2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
+/** @typedef {{}} Titlehiddenobjects2Inputs */
 /** @typedef {{}} Titlehiddenrows2Inputs */
 /** @typedef {{}} Titlehiddensheets2Inputs */
+/** @typedef {{}} Titlehiddenslides2Inputs */
 /** @typedef {{}} Titlehiddentext2Inputs */
 /** @typedef {{}} Titleinsertedtext2Inputs */
 /** @typedef {{}} Titlelocation1Inputs */
 /** @typedef {{}} Titlemovedtext2Inputs */
+/** @typedef {{}} Titleobjectsbesideslide3Inputs */
 /** @typedef {{}} Titlepasswords1Inputs */
 /** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titlespeakernotes2Inputs */
 /** @typedef {{}} Titletokens1Inputs */
 /** @typedef {{}} Titleveryhiddensheets3Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Uncountedplaces1Inputs */
@@ -213,12 +230,24 @@ export const adviceexternallinks2 = /** @type {(inputs: Adviceexternallinks2Inpu
 	return /** @type {LocalizedString} */ (`The path tells where the other file is, and Excel often keeps values from it. To remove a link, choose Data and then Edit Links.`)
 };
 
+export const adviceexternallinksonslides4 = /** @type {(inputs: Adviceexternallinksonslides4Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`The path tells where the other file is. Remove the link, or choose File, Info and then Edit Links to Files.`)
+};
+
 export const advicehiddencells2 = /** @type {(inputs: Advicehiddencells2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Everyone who gets the file can show them again. Delete them if they are not meant for others.`)
 };
 
+export const advicehiddenobjects2 = /** @type {(inputs: Advicehiddenobjects2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Everyone who gets the file can show them again. In PowerPoint, choose Home, Select and then Selection Pane to see and delete them.`)
+};
+
 export const advicehiddensheets2 = /** @type {(inputs: Advicehiddensheets2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Everyone who gets the file can show them again. Delete the sheet, or copy what you want to send to a new file.`)
+};
+
+export const advicehiddenslides2 = /** @type {(inputs: Advicehiddenslides2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`The show leaves them out, but everyone who gets the file can see them. Delete them if they are not meant for others.`)
 };
 
 export const advicehiddentext2 = /** @type {(inputs: Advicehiddentext2Inputs) => LocalizedString} */ () => {
@@ -227,6 +256,10 @@ export const advicehiddentext2 = /** @type {(inputs: Advicehiddentext2Inputs) =>
 
 export const advicelocation1 = /** @type {(inputs: Advicelocation1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`The coordinates can lead to a home or a workplace. In Explorer, open Properties, then Details, and choose Remove Properties and Personal Information.`)
+};
+
+export const adviceobjectsbesideslide3 = /** @type {(inputs: Adviceobjectsbesideslide3Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`The show doesn't have them, but everyone who opens the file sees them next to the slide. Delete them if they are not meant for others.`)
 };
 
 export const adviceofficeproperties2 = /** @type {(inputs: Adviceofficeproperties2Inputs) => LocalizedString} */ () => {
@@ -251,6 +284,10 @@ export const adviceproperties1 = /** @type {(inputs: Adviceproperties1Inputs) =>
 
 export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`The text is only marked. Apply the marks in your PDF program, then it is gone.`)
+};
+
+export const advicespeakernotes2 = /** @type {(inputs: Advicespeakernotes2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Everyone who gets the file can read them below the slides. To remove them all, choose File, Info and then Check for Issues.`)
 };
 
 export const advicetokens1 = /** @type {(inputs: Advicetokens1Inputs) => LocalizedString} */ () => {
@@ -297,8 +334,16 @@ export const checkhiddencells2 = /** @type {(inputs: Checkhiddencells2Inputs) =>
 	return /** @type {LocalizedString} */ (`Hidden rows and columns`)
 };
 
+export const checkhiddenobjects2 = /** @type {(inputs: Checkhiddenobjects2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden objects and objects beside a slide`)
+};
+
 export const checkhiddensheets2 = /** @type {(inputs: Checkhiddensheets2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Hidden sheets`)
+};
+
+export const checkhiddenslides2 = /** @type {(inputs: Checkhiddenslides2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden slides`)
 };
 
 export const checkhiddentext2 = /** @type {(inputs: Checkhiddentext2Inputs) => LocalizedString} */ () => {
@@ -315,6 +360,10 @@ export const checkproperties1 = /** @type {(inputs: Checkproperties1Inputs) => L
 
 export const checksecrets1 = /** @type {(inputs: Checksecrets1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Passwords, tokens, cookies, authorization headers and private keys`)
+};
+
+export const checkspeakernotes2 = /** @type {(inputs: Checkspeakernotes2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Speaker notes`)
 };
 
 export const checktrackedchanges2 = /** @type {(inputs: Checktrackedchanges2Inputs) => LocalizedString} */ () => {
@@ -499,7 +548,7 @@ export const gappressdata2 = /** @type {(inputs: Gappressdata2Inputs) => Localiz
 };
 
 export const gappreview1 = /** @type {(inputs: Gappreview1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`The small preview in the image`)
+	return /** @type {LocalizedString} */ (`The small preview picture in the file`)
 };
 
 export const gaptextinimages3 = /** @type {(inputs: Gaptextinimages3Inputs) => LocalizedString} */ () => {
@@ -534,6 +583,10 @@ export const kindpdf1 = /** @type {(inputs: Kindpdf1Inputs) => LocalizedString} 
 	return /** @type {LocalizedString} */ (`PDF document`)
 };
 
+export const kindpowerpoint2 = /** @type {(inputs: Kindpowerpoint2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`PowerPoint presentation`)
+};
+
 export const kindtext1 = /** @type {(inputs: Kindtext1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Log or other text`)
 };
@@ -564,6 +617,10 @@ export const notchecked1 = /** @type {(inputs: Notchecked1Inputs) => LocalizedSt
 
 export const nothingfound1 = /** @type {(inputs: Nothingfound1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Nothing found in what was checked.`)
+};
+
+export const objectwithouttext2 = /** @type {(inputs: Objectwithouttext2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`An object without readable text`)
 };
 
 export const openlog1 = /** @type {(inputs: Openlog1Inputs) => LocalizedString} */ () => {
@@ -668,6 +725,10 @@ export const placerequest1 = /** @type {(inputs: Placerequest1Inputs) => Localiz
 
 export const placesheet1 = /** @type {(inputs: Placesheet1Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Sheet “${i?.name}”`)
+};
+
+export const placeslide1 = /** @type {(inputs: Placeslide1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Slide ${i?.number}`)
 };
 
 export const previouspage1 = /** @type {(inputs: Previouspage1Inputs) => LocalizedString} */ () => {
@@ -805,6 +866,14 @@ export const showsecret1 = /** @type {(inputs: Showsecret1Inputs) => LocalizedSt
 	return /** @type {LocalizedString} */ (`Show secret`)
 };
 
+export const slidetitle1 = /** @type {(inputs: Slidetitle1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`“${i?.title}”`)
+};
+
+export const slidewithouttext2 = /** @type {(inputs: Slidewithouttext2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`A slide without readable text`)
+};
+
 export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Share Check looks for things that are still in documents and photos although nobody sees them, and for passwords and other secrets in logs. It only reads the files, on this computer.`)
 };
@@ -853,12 +922,20 @@ export const titlehiddencolumns2 = /** @type {(inputs: Titlehiddencolumns2Inputs
 	return /** @type {LocalizedString} */ (`Hidden columns`)
 };
 
+export const titlehiddenobjects2 = /** @type {(inputs: Titlehiddenobjects2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden objects on slides`)
+};
+
 export const titlehiddenrows2 = /** @type {(inputs: Titlehiddenrows2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Hidden rows`)
 };
 
 export const titlehiddensheets2 = /** @type {(inputs: Titlehiddensheets2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Hidden sheets`)
+};
+
+export const titlehiddenslides2 = /** @type {(inputs: Titlehiddenslides2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden slides`)
 };
 
 export const titlehiddentext2 = /** @type {(inputs: Titlehiddentext2Inputs) => LocalizedString} */ () => {
@@ -877,6 +954,10 @@ export const titlemovedtext2 = /** @type {(inputs: Titlemovedtext2Inputs) => Loc
 	return /** @type {LocalizedString} */ (`Moved text`)
 };
 
+export const titleobjectsbesideslide3 = /** @type {(inputs: Titleobjectsbesideslide3Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Objects beside a slide`)
+};
+
 export const titlepasswords1 = /** @type {(inputs: Titlepasswords1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Passwords`)
 };
@@ -887,6 +968,10 @@ export const titleprivatekeys2 = /** @type {(inputs: Titleprivatekeys2Inputs) =>
 
 export const titleproperties1 = /** @type {(inputs: Titleproperties1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Properties`)
+};
+
+export const titlespeakernotes2 = /** @type {(inputs: Titlespeakernotes2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Speaker notes`)
 };
 
 export const titletokens1 = /** @type {(inputs: Titletokens1Inputs) => LocalizedString} */ () => {

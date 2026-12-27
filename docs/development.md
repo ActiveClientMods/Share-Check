@@ -29,8 +29,8 @@ crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
   src/pdf/            the checks of PDF files, and pictures of their pages
-  src/office/         what Word and Excel files have in common
-  src/word/, excel/   the checks of these files
+  src/office/         what Word, Excel and PowerPoint files have in common
+  src/word/, excel/, powerpoint/   the checks of these files
   src/photo/          the checks of photos
   src/secrets/        finds secrets in logs, other texts and recorded web requests
 crates/worker/        reads each file in a process of its own, with limits

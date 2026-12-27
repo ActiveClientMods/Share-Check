@@ -44,7 +44,20 @@ name: string,
  * The cells as Excel writes them, such as `B4`, `C:D` for columns or `5:9` for rows. It has none
  * when it is about the whole sheet.
  */
-cells: string | null, } | { "kind": "line", 
+cells: string | null, } | { "kind": "slide", 
+/**
+ * The number of the slide, starting at 1.
+ */
+number: number, 
+/**
+ * The title of the slide, if it has one.
+ */
+title: string | null, 
+/**
+ * The name of the object, as the list of objects in PowerPoint shows it. It has none when it is
+ * about the whole slide.
+ */
+object: string | null, } | { "kind": "line", 
 /**
  * The number of the line, starting at 1.
  */

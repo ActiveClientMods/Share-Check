@@ -98,7 +98,7 @@ impl Workbook {
                     "comments" | "threadedComment" => {
                         package.visit(&relationship.target, &mut comments)?;
                     }
-                    "hyperlink" if relationship.is_external && is_file(&relationship.target) => {
+                    "hyperlink" if relationship.leads_to_file() => {
                         linked_files.insert(relationship.target);
                     }
                     _ => {}
@@ -154,15 +154,6 @@ fn gaps(package: &Package) -> Vec<Gap> {
     .filter(|(part, _)| package.has_part_in(part))
     .map(|(_, gap)| gap)
     .collect()
-}
-
-/// Returns whether a link leads to a file. Links to websites and mail addresses are no secret.
-fn is_file(target: &str) -> bool {
-    match target.split_once(':') {
-        // A single letter is a drive
-        Some((scheme, _)) => scheme.eq_ignore_ascii_case("file") || scheme.len() == 1,
-        None => !target.starts_with('#'),
-    }
 }
 
 /// A sheet as the list of sheets names it.

@@ -66,6 +66,14 @@ export { adviceexternallinks2 as "adviceExternalLinks" };
 /**
 * | output |
 * | --- |
+* | "The path tells where the other file is. Remove the link, or choose File, Info and then Edit Links to Files." |
+*
+*/
+declare const adviceexternallinksonslides4: ((inputs?: Adviceexternallinksonslides4Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceexternallinksonslides4Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceexternallinksonslides4 as "adviceExternalLinksOnSlides" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can show them again. Delete them if they are not meant for others." |
 *
 */
@@ -74,11 +82,27 @@ export { advicehiddencells2 as "adviceHiddenCells" };
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can show them again. In PowerPoint, choose Home, Select and then Selection Pane to see and delete them." |
+*
+*/
+declare const advicehiddenobjects2: ((inputs?: Advicehiddenobjects2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicehiddenobjects2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicehiddenobjects2 as "adviceHiddenObjects" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can show them again. Delete the sheet, or copy what you want to send to a new file." |
 *
 */
 declare const advicehiddensheets2: ((inputs?: Advicehiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicehiddensheets2Inputs, { locale?: "en" | "de" }, {}>;
 export { advicehiddensheets2 as "adviceHiddenSheets" };
+/**
+* | output |
+* | --- |
+* | "The show leaves them out, but everyone who gets the file can see them. Delete them if they are not meant for others." |
+*
+*/
+declare const advicehiddenslides2: ((inputs?: Advicehiddenslides2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicehiddenslides2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicehiddenslides2 as "adviceHiddenSlides" };
 /**
 * | output |
 * | --- |
@@ -95,6 +119,14 @@ export { advicehiddentext2 as "adviceHiddenText" };
 */
 declare const advicelocation1: ((inputs?: Advicelocation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicelocation1Inputs, { locale?: "en" | "de" }, {}>;
 export { advicelocation1 as "adviceLocation" };
+/**
+* | output |
+* | --- |
+* | "The show doesn't have them, but everyone who opens the file sees them next to the slide. Delete them if they are not meant for others." |
+*
+*/
+declare const adviceobjectsbesideslide3: ((inputs?: Adviceobjectsbesideslide3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceobjectsbesideslide3Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceobjectsbesideslide3 as "adviceObjectsBesideSlide" };
 /**
 * | output |
 * | --- |
@@ -143,6 +175,14 @@ export { adviceproperties1 as "adviceProperties" };
 */
 declare const adviceredactionmark2: ((inputs?: Adviceredactionmark2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceredactionmark2Inputs, { locale?: "en" | "de" }, {}>;
 export { adviceredactionmark2 as "adviceRedactionMark" };
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can read them below the slides. To remove them all, choose File, Info and then Check for Issues." |
+*
+*/
+declare const advicespeakernotes2: ((inputs?: Advicespeakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicespeakernotes2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicespeakernotes2 as "adviceSpeakerNotes" };
 /**
 * | output |
 * | --- |
@@ -234,11 +274,27 @@ export { checkhiddencells2 as "checkHiddenCells" };
 /**
 * | output |
 * | --- |
+* | "Hidden objects and objects beside a slide" |
+*
+*/
+declare const checkhiddenobjects2: ((inputs?: Checkhiddenobjects2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkhiddenobjects2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkhiddenobjects2 as "checkHiddenObjects" };
+/**
+* | output |
+* | --- |
 * | "Hidden sheets" |
 *
 */
 declare const checkhiddensheets2: ((inputs?: Checkhiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkhiddensheets2Inputs, { locale?: "en" | "de" }, {}>;
 export { checkhiddensheets2 as "checkHiddenSheets" };
+/**
+* | output |
+* | --- |
+* | "Hidden slides" |
+*
+*/
+declare const checkhiddenslides2: ((inputs?: Checkhiddenslides2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkhiddenslides2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkhiddenslides2 as "checkHiddenSlides" };
 /**
 * | output |
 * | --- |
@@ -271,6 +327,14 @@ export { checkproperties1 as "checkProperties" };
 */
 declare const checksecrets1: ((inputs?: Checksecrets1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checksecrets1Inputs, { locale?: "en" | "de" }, {}>;
 export { checksecrets1 as "checkSecrets" };
+/**
+* | output |
+* | --- |
+* | "Speaker notes" |
+*
+*/
+declare const checkspeakernotes2: ((inputs?: Checkspeakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkspeakernotes2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkspeakernotes2 as "checkSpeakerNotes" };
 /**
 * | output |
 * | --- |
@@ -616,7 +680,7 @@ export { gappressdata2 as "gapPressData" };
 /**
 * | output |
 * | --- |
-* | "The small preview in the image" |
+* | "The small preview picture in the file" |
 *
 */
 declare const gappreview1: ((inputs?: Gappreview1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gappreview1Inputs, { locale?: "en" | "de" }, {}>;
@@ -688,6 +752,14 @@ export { kindpdf1 as "kindPdf" };
 /**
 * | output |
 * | --- |
+* | "PowerPoint presentation" |
+*
+*/
+declare const kindpowerpoint2: ((inputs?: Kindpowerpoint2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindpowerpoint2Inputs, { locale?: "en" | "de" }, {}>;
+export { kindpowerpoint2 as "kindPowerPoint" };
+/**
+* | output |
+* | --- |
 * | "Log or other text" |
 *
 */
@@ -748,6 +820,14 @@ export { notchecked1 as "notChecked" };
 */
 declare const nothingfound1: ((inputs?: Nothingfound1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Nothingfound1Inputs, { locale?: "en" | "de" }, {}>;
 export { nothingfound1 as "nothingFound" };
+/**
+* | output |
+* | --- |
+* | "An object without readable text" |
+*
+*/
+declare const objectwithouttext2: ((inputs?: Objectwithouttext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Objectwithouttext2Inputs, { locale?: "en" | "de" }, {}>;
+export { objectwithouttext2 as "objectWithoutText" };
 /**
 * | output |
 * | --- |
@@ -955,6 +1035,14 @@ export { placerequest1 as "placeRequest" };
 */
 declare const placesheet1: ((inputs: Placesheet1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placesheet1Inputs, { locale?: "en" | "de" }, {}>;
 export { placesheet1 as "placeSheet" };
+/**
+* | output |
+* | --- |
+* | "Slide {number}" |
+*
+*/
+declare const placeslide1: ((inputs: Placeslide1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placeslide1Inputs, { locale?: "en" | "de" }, {}>;
+export { placeslide1 as "placeSlide" };
 /**
 * | output |
 * | --- |
@@ -1223,6 +1311,22 @@ export { showsecret1 as "showSecret" };
 /**
 * | output |
 * | --- |
+* | "“{title}”" |
+*
+*/
+declare const slidetitle1: ((inputs: Slidetitle1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Slidetitle1Inputs, { locale?: "en" | "de" }, {}>;
+export { slidetitle1 as "slideTitle" };
+/**
+* | output |
+* | --- |
+* | "A slide without readable text" |
+*
+*/
+declare const slidewithouttext2: ((inputs?: Slidewithouttext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Slidewithouttext2Inputs, { locale?: "en" | "de" }, {}>;
+export { slidewithouttext2 as "slideWithoutText" };
+/**
+* | output |
+* | --- |
 * | "Share Check looks for things that are still in documents and photos although nobody sees them, and for passwords and other secrets in logs. It only reads the..." |
 *
 */
@@ -1318,6 +1422,14 @@ export { titlehiddencolumns2 as "titleHiddenColumns" };
 /**
 * | output |
 * | --- |
+* | "Hidden objects on slides" |
+*
+*/
+declare const titlehiddenobjects2: ((inputs?: Titlehiddenobjects2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlehiddenobjects2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlehiddenobjects2 as "titleHiddenObjects" };
+/**
+* | output |
+* | --- |
 * | "Hidden rows" |
 *
 */
@@ -1331,6 +1443,14 @@ export { titlehiddenrows2 as "titleHiddenRows" };
 */
 declare const titlehiddensheets2: ((inputs?: Titlehiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlehiddensheets2Inputs, { locale?: "en" | "de" }, {}>;
 export { titlehiddensheets2 as "titleHiddenSheets" };
+/**
+* | output |
+* | --- |
+* | "Hidden slides" |
+*
+*/
+declare const titlehiddenslides2: ((inputs?: Titlehiddenslides2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlehiddenslides2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlehiddenslides2 as "titleHiddenSlides" };
 /**
 * | output |
 * | --- |
@@ -1366,6 +1486,14 @@ export { titlemovedtext2 as "titleMovedText" };
 /**
 * | output |
 * | --- |
+* | "Objects beside a slide" |
+*
+*/
+declare const titleobjectsbesideslide3: ((inputs?: Titleobjectsbesideslide3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleobjectsbesideslide3Inputs, { locale?: "en" | "de" }, {}>;
+export { titleobjectsbesideslide3 as "titleObjectsBesideSlide" };
+/**
+* | output |
+* | --- |
 * | "Passwords" |
 *
 */
@@ -1387,6 +1515,14 @@ export { titleprivatekeys2 as "titlePrivateKeys" };
 */
 declare const titleproperties1: ((inputs?: Titleproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleproperties1Inputs, { locale?: "en" | "de" }, {}>;
 export { titleproperties1 as "titleProperties" };
+/**
+* | output |
+* | --- |
+* | "Speaker notes" |
+*
+*/
+declare const titlespeakernotes2: ((inputs?: Titlespeakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlespeakernotes2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlespeakernotes2 as "titleSpeakerNotes" };
 /**
 * | output |
 * | --- |
@@ -1428,16 +1564,21 @@ export type Advicecookies1Inputs = {};
 export type Advicecoveredtext2Inputs = {};
 export type Advicedeletedtext2Inputs = {};
 export type Adviceexternallinks2Inputs = {};
+export type Adviceexternallinksonslides4Inputs = {};
 export type Advicehiddencells2Inputs = {};
+export type Advicehiddenobjects2Inputs = {};
 export type Advicehiddensheets2Inputs = {};
+export type Advicehiddenslides2Inputs = {};
 export type Advicehiddentext2Inputs = {};
 export type Advicelocation1Inputs = {};
+export type Adviceobjectsbesideslide3Inputs = {};
 export type Adviceofficeproperties2Inputs = {};
 export type Advicepasswords1Inputs = {};
 export type Advicephotoproperties2Inputs = {};
 export type Adviceprivatekeys2Inputs = {};
 export type Adviceproperties1Inputs = {};
 export type Adviceredactionmark2Inputs = {};
+export type Advicespeakernotes2Inputs = {};
 export type Advicetokens1Inputs = {};
 export type Advicetrackedtext2Inputs = {};
 export type Adviceveryhiddensheets3Inputs = {};
@@ -1449,11 +1590,14 @@ export type Checkcomments1Inputs = {};
 export type Checkcoveredtext2Inputs = {};
 export type Checkexternallinks2Inputs = {};
 export type Checkhiddencells2Inputs = {};
+export type Checkhiddenobjects2Inputs = {};
 export type Checkhiddensheets2Inputs = {};
+export type Checkhiddenslides2Inputs = {};
 export type Checkhiddentext2Inputs = {};
 export type Checklocation1Inputs = {};
 export type Checkproperties1Inputs = {};
 export type Checksecrets1Inputs = {};
+export type Checkspeakernotes2Inputs = {};
 export type Checktrackedchanges2Inputs = {};
 export type CheckedInputs = { checks: NonNullable<unknown> };
 export type Choosefiles1Inputs = {};
@@ -1506,6 +1650,7 @@ export type Keydelete1Inputs = {};
 export type Kindexcel1Inputs = {};
 export type Kindimage1Inputs = {};
 export type Kindpdf1Inputs = {};
+export type Kindpowerpoint2Inputs = {};
 export type Kindtext1Inputs = {};
 export type Kindwebrequests2Inputs = {};
 export type Kindword1Inputs = {};
@@ -1514,6 +1659,7 @@ export type Languageofwindows2Inputs = {};
 export type Nextpage1Inputs = {};
 export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
 export type Nothingfound1Inputs = {};
+export type Objectwithouttext2Inputs = {};
 export type Openlog1Inputs = {};
 export type Openlogfailed2Inputs = {};
 export type Ordrop1Inputs = {};
@@ -1540,6 +1686,7 @@ export type Placepage1Inputs = { page: NonNullable<unknown> };
 export type Placeparagraph1Inputs = { number: NonNullable<unknown> };
 export type Placerequest1Inputs = { number: NonNullable<unknown>, part: NonNullable<unknown> };
 export type Placesheet1Inputs = { name: NonNullable<unknown> };
+export type Placeslide1Inputs = { number: NonNullable<unknown> };
 export type Previouspage1Inputs = {};
 export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
 export type Progressrunning1Inputs = { count: NonNullable<unknown> };
@@ -1573,6 +1720,8 @@ export type Removenamedfile2Inputs = { name: NonNullable<unknown> };
 export type Showonpage2Inputs = {};
 export type Showpage1Inputs = {};
 export type Showsecret1Inputs = {};
+export type Slidetitle1Inputs = { title: NonNullable<unknown> };
+export type Slidewithouttext2Inputs = {};
 export type Startexplanation1Inputs = {};
 export type Statechecking1Inputs = {};
 export type Statenotchecked2Inputs = {};
@@ -1585,15 +1734,19 @@ export type Titlecookies1Inputs = {};
 export type Titledeletedtext2Inputs = {};
 export type Titleexternallinks2Inputs = {};
 export type Titlehiddencolumns2Inputs = {};
+export type Titlehiddenobjects2Inputs = {};
 export type Titlehiddenrows2Inputs = {};
 export type Titlehiddensheets2Inputs = {};
+export type Titlehiddenslides2Inputs = {};
 export type Titlehiddentext2Inputs = {};
 export type Titleinsertedtext2Inputs = {};
 export type Titlelocation1Inputs = {};
 export type Titlemovedtext2Inputs = {};
+export type Titleobjectsbesideslide3Inputs = {};
 export type Titlepasswords1Inputs = {};
 export type Titleprivatekeys2Inputs = {};
 export type Titleproperties1Inputs = {};
+export type Titlespeakernotes2Inputs = {};
 export type Titletokens1Inputs = {};
 export type Titleveryhiddensheets3Inputs = {};
 export type Uncountedplaces1Inputs = { count: NonNullable<unknown> };

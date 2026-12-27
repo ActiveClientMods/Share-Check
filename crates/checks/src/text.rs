@@ -6,7 +6,7 @@ pub const LONGEST_TEXT: usize = 1000;
 /// The most letters of a text that only helps to find a place.
 const LONGEST_EXCERPT: usize = 80;
 
-/// The most letters of what is in hidden cells. It is enough to see what they are about.
+/// The most letters of what is in hidden cells or on a hidden slide. It is enough to see what it is about.
 const LONGEST_SAMPLE: usize = 300;
 
 /// Returns a text without signs that nobody sees, or `None` when there is nothing to read. A very long one
@@ -19,6 +19,11 @@ pub fn tidy(text: &str) -> Option<String> {
 pub fn excerpt(text: &str) -> Option<String> {
     let words: Vec<&str> = text.split_whitespace().collect();
     cut(&words.join(" "), LONGEST_EXCERPT)
+}
+
+/// Returns the start of what is on a slide, or `None` when there is nothing to read.
+pub fn sample(text: &str) -> Option<String> {
+    cut(text, LONGEST_SAMPLE)
 }
 
 /// Collects the start of what is in many cells.

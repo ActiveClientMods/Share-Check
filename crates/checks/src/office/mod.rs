@@ -1,9 +1,9 @@
-//! What Word and Excel files have in common.
+//! What Word, Excel and PowerPoint files have in common.
 
 mod package;
 mod properties;
 
-pub use package::Package;
+pub use package::{Package, Relationship};
 pub use properties::read_properties;
 
 /// A kind of Office file that can be checked.
@@ -12,6 +12,8 @@ pub enum OfficeKind {
     Word,
     /// An Excel workbook.
     Excel,
+    /// A PowerPoint presentation.
+    PowerPoint,
 }
 
 impl OfficeKind {
@@ -21,6 +23,9 @@ impl OfficeKind {
         let is_one_of = |names: [&str; 2]| names.iter().any(|name| content_type.contains(name));
         if is_one_of(["wordprocessingml.", "ms-word."]) {
             return Some(Self::Word);
+        }
+        if is_one_of(["presentationml.", "ms-powerpoint."]) {
+            return Some(Self::PowerPoint);
         }
         // There is also a kind of Excel files without XML, which can't be read
         (is_one_of(["spreadsheetml.", "ms-excel."]) && content_type.ends_with("+xml"))
