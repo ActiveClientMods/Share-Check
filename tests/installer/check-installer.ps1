@@ -59,6 +59,7 @@ if (Test-Path $installFolder) { throw 'Share Check is already installed here. Un
 $setup = Start-Process -FilePath $Installer -ArgumentList '/S' -Wait -PassThru
 if ($setup.ExitCode -ne 0) { throw "The installer ended with code $($setup.ExitCode)." }
 if (-not (Test-Path $program)) { throw 'The installer did not install the app.' }
+if (-not (Select-String -Quiet 'hayro' (Join-Path $installFolder 'licenses.txt'))) { throw 'The licences of the libraries are missing.' }
 Write-Output "Installed. The menu entry reads: $((Get-ItemProperty $menuEntry).MUIVerb)"
 
 try {

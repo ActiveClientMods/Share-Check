@@ -5,7 +5,9 @@
 # others. A pull request that only changes documentation still starts the workflow but skips the
 # checks, as a skipped workflow would never report and would block the pull request forever.
 #
-# No job may write to the repository. The actions are pinned to commits, as a tag can be moved.
+# A push to main with a new version also publishes a release, see docs/releases.md. Only the job
+# publish may write to the repository, and it runs no code of the project. The actions are pinned to
+# commits, as a tag can be moved.
 name: CI
 
 on:
@@ -49,6 +51,30 @@ jobs:
             if ! grep -qvE '\.md$|^LICENSE$|^docs/' <<< "$files"; then code=false; fi
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
+
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      new: ${{ steps.version.outputs.new }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check whether the version is new and has its notes
+        id: version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)
+          test -n "$version"
+          # The version of the first pull requests, which was never released
+          if [ "$version" = 0.1.0 ]; then exit 0; fi
+          tags=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [ -n "$tags" ]; then exit 0; fi
+          if ! [ -s "docs/releases/$version.md" ] || grep -n TODO "docs/releases/$version.md"; then
+            echo "::error::Version $version needs its notes in docs/releases/$version.md, see docs/releases.md"
+            exit 1
+          fi
+          echo "new=$version" >> "$GITHUB_OUTPUT"
 
   lint:
     needs: changes
@@ -116,7 +142,7 @@ jobs:
           retention-days: 7
 
   installer:
-    needs: changes
+    needs: [changes, version]
     if: needs.changes.outputs.code == 'true'
     runs-on: windows-2025-vs2026
     timeout-minutes: 30
@@ -138,9 +164,27 @@ jobs:
         run: |
           $installer = Get-ChildItem target/release/bundle/nsis/*-setup.exe
           tests/installer/check-installer.ps1 -Installer $installer -Folder tests/out/files -File covered-name.pdf -ExpectedText 'Erika Muster'
+      # The installer that was just tested is the one that is published
+      - name: Prepare the release
+        if: github.event_name == 'push' && needs.version.outputs.new != ''
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.new }}
+        run: |
+          mkdir release
+          cp "target/release/bundle/nsis/Share Check_${VERSION}_x64-setup.exe" "release/ShareCheck-$VERSION-setup.exe"
+          cp "docs/releases/$VERSION.md" release/notes.md
+          cd release && sha256sum --text *.exe | tee SHA256SUMS
+      - if: github.event_name == 'push' && needs.version.outputs.new != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release
+          if-no-files-found: error
+          retention-days: 7
 
   ci:
-    needs: [changes, lint, rust, e2e, installer]
+    needs: [changes, version, lint, rust, e2e, installer]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -150,12 +194,53 @@ jobs:
         env:
           CODE: ${{ needs.changes.outputs.code }}
           CHANGES: ${{ needs.changes.result }}
+          VERSION: ${{ needs.version.result }}
           RESULTS: ${{ needs.lint.result }} ${{ needs.rust.result }} ${{ needs.e2e.result }} ${{ needs.installer.result }}
         run: |
-          echo "changes: $CHANGES, code: $CODE, lint, rust, e2e, installer: $RESULTS"
+          echo "changes: $CHANGES, version: $VERSION, code: $CODE, lint, rust, e2e, installer: $RESULTS"
           test "$CHANGES" = success
+          test "$VERSION" = success
           if [ "$CODE" = false ]; then
             test "$RESULTS" = "skipped skipped skipped skipped"
           else
             test "$RESULTS" = "success success success success"
           fi
+
+  publish:
+    needs: [version, ci]
+    if: github.event_name == 'push' && needs.version.outputs.new != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      # Both are for the proof of origin
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.version.outputs.new }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Check the checksum
+        run: sha256sum --check SHA256SUMS
+        working-directory: release
+      - name: Prove that the installer comes from this workflow
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/*.exe
+      # Uploads the files to a draft and publishes it last, so the release is complete once it is locked
+      - name: Publish the release
+        run: |
+          # A run that stopped halfway leaves a draft, which would be in the way
+          if [ "$(gh release view "v$VERSION" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
+            gh release delete "v$VERSION" --yes
+          fi
+          gh release create "v$VERSION" release/*.exe release/SHA256SUMS --draft \
+            --target "$GITHUB_SHA" --title "$VERSION" --notes-file release/notes.md
+          # Versions before 1.0.0 are trials
+          case "$VERSION" in 0.*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release edit "v$VERSION" --draft=false "$kind"
