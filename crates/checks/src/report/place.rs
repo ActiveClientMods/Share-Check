@@ -1,0 +1,37 @@
+//! Where in a file something was found.
+
+use serde::Serialize;
+use ts_rs::TS;
+
+/// Where in a file something was found.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, TS)]
+#[serde(
+    tag = "kind",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
+#[ts(export)]
+pub enum Place {
+    /// On a page.
+    Page {
+        /// The number of the page, starting at 1.
+        page: u32,
+        /// Where on the page.
+        area: PageArea,
+    },
+}
+
+/// A rectangle on a page as viewers show it, in millimetres from its upper left corner.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct PageArea {
+    /// The distance of its left edge.
+    pub left: f64,
+    /// The distance of its upper edge.
+    pub top: f64,
+    /// Its width.
+    pub width: f64,
+    /// Its height.
+    pub height: f64,
+}

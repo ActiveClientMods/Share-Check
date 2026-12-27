@@ -1,0 +1,36 @@
+//! Finds what a file would reveal. Knows nothing about the window or how files get here.
+
+mod detect;
+mod error;
+mod pdf;
+mod registry;
+mod report;
+
+use std::path::Path;
+
+pub use detect::FileKind;
+pub use error::{CheckError, FailureKind};
+pub use registry::CheckId;
+pub use report::{Cover, Finding, Findings, Gap, PageArea, Place, Report, Severity};
+
+/// Checks the file at `path`.
+///
+/// # Errors
+///
+/// Fails when the file can't be read, isn't supported, is encrypted or is damaged.
+pub fn check_file(path: &Path) -> Result<Report, CheckError> {
+    check_bytes(std::fs::read(path)?)
+}
+
+/// Checks the content of a file.
+///
+/// # Errors
+///
+/// Fails when the file isn't supported, is encrypted or is damaged.
+pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
+    let kind = FileKind::detect(&content).ok_or(CheckError::Unsupported)?;
+    let findings = match kind {
+        FileKind::Pdf => registry::run_all(registry::PDF_CHECKS, &pdf::PdfDocument::open(content)?),
+    }?;
+    Ok(findings.into_report(kind))
+}

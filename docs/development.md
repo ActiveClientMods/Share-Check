@@ -16,10 +16,17 @@ src/                  the window, in Svelte. It only shows results
   main.ts             starts the interface
   App.svelte          the whole window
   backend/            the one layer that talks to Rust, with types generated from the Rust types
-  components/         parts of the interface
+  components/         parts of the interface that know nothing about files
+  features/           what the user sees and does, one folder each
   state/              what the window knows, in classes with runes
   styles/             style sheets
+crates/checks/        all checks, in Rust. It knows nothing about the window
+  src/registry.rs     which checks run for which kind of file
+  src/report/         what a check can find, and where
+  src/pdf/            the checks of PDF files
+crates/test-files/    builds the files that the tests check
 src-tauri/            the app, in Rust
+  src/checking/       checks files in the background
   src/intake/         how files get into the app
   capabilities/       what the window may use
   tauri.conf.json     the window, its security policy and the build
@@ -47,6 +54,19 @@ TypeScript stays on version 6 until `typescript-eslint` supports version 7.
 ## Comments
 
 Every class, type, function, method and field has a comment that says what it does, also private ones. ESLint and Clippy check this.
+
+## Test files
+
+`crates/test-files` builds them in code, so everyone can see what is in them. They only hold invented names, numbers and addresses. Never add a real document.
+
+## How covered text is found
+
+`crates/checks/src/pdf/covered_text` goes through the painting instructions of each page in their order. It keeps every letter with its place and tests six points of it.
+
+- An opaque shape or image that is painted later covers the points inside it. A letter is covered when all six points are, so several shapes can cover it together.
+- A letter in the colour of its background counts as covered too. This finds black text on a black marker.
+- An image of almost the whole page is a scan. The invisible text of a scan comes from text recognition and is only reported under a bar.
+- When it isn't known what is behind a letter, for example an image or a gradient, nothing is reported.
 
 ## Commits and CI
 

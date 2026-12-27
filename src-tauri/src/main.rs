@@ -3,6 +3,7 @@
 // A release build opens no console window next to the app.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod checking;
 mod intake;
 
 /// Opens the window and runs the app until it is closed.

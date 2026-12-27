@@ -1,0 +1,40 @@
+//! An open PDF document.
+
+use hayro_syntax::object::Dict;
+use hayro_syntax::{LoadPdfError, Pdf};
+
+use crate::error::CheckError;
+
+/// A PDF document that could be opened.
+pub struct PdfDocument {
+    /// The document as the parser sees it.
+    pdf: Pdf,
+}
+
+impl PdfDocument {
+    /// Opens a document from the content of its file.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the document is encrypted with a password or has no readable pages.
+    pub fn open(content: Vec<u8>) -> Result<Self, CheckError> {
+        match Pdf::new(content) {
+            Ok(pdf) if pdf.pages().is_empty() => Err(CheckError::Damaged(LoadPdfError::Invalid)),
+            Ok(pdf) => Ok(Self { pdf }),
+            Err(cause @ LoadPdfError::Decryption(_)) => Err(CheckError::Encrypted(cause)),
+            Err(cause @ LoadPdfError::Invalid) => Err(CheckError::Damaged(cause)),
+        }
+    }
+
+    /// Returns the document as the parser sees it.
+    pub fn pdf(&self) -> &Pdf {
+        &self.pdf
+    }
+
+    /// Returns whether the document has layers, which can be switched off.
+    pub fn has_layers(&self) -> bool {
+        let xref = self.pdf.xref();
+        xref.get::<Dict<'_>>(xref.root_id())
+            .is_some_and(|catalog| catalog.contains_key(b"OCProperties"))
+    }
+}

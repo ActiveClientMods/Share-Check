@@ -1,0 +1,47 @@
+//! Which checks run for which kind of file. A new check needs a file of its own and a line here.
+
+use serde::Serialize;
+use ts_rs::TS;
+
+use crate::error::CheckError;
+use crate::pdf::{CoveredText, PdfDocument};
+use crate::report::Findings;
+
+/// One kind of check on one kind of document.
+pub trait Check<D>: Sync {
+    /// Returns which check this is.
+    fn id(&self) -> CheckId;
+
+    /// Looks through `document` and adds what it finds to `findings`.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the document turns out to be unreadable.
+    fn run(&self, document: &D, findings: &mut Findings) -> Result<(), CheckError>;
+}
+
+/// The checks there are.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum CheckId {
+    /// Text under bars, other shapes and images, or only marked for removal.
+    CoveredText,
+}
+
+/// The checks of PDF documents.
+pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] = &[&CoveredText];
+
+/// Runs `checks` on `document` and returns what they found.
+///
+/// # Errors
+///
+/// Fails when a check fails.
+pub fn run_all<D>(checks: &[&dyn Check<D>], document: &D) -> Result<Findings, CheckError> {
+    let mut findings = Findings::default();
+    for check in checks {
+        check.run(document, &mut findings)?;
+        findings.mark_checked(check.id());
+    }
+    Ok(findings)
+}

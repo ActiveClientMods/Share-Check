@@ -8,6 +8,7 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { browser } from "@wdio/globals";
 import { OUTPUT, PROGRAM } from "./support/paths";
+import { writeBuiltFiles } from "./support/test-files";
 
 mkdirSync(OUTPUT, { recursive: true });
 
@@ -24,6 +25,8 @@ export const config: WebdriverIO.Config = {
   reporters: ["spec"],
   logLevel: "warn",
   outputDir: resolve(OUTPUT, "logs"),
+
+  onPrepare: writeBuiltFiles,
 
   // Without a chosen window, the service asks a plugin the app doesn't have which one is in front,
   // and waits five seconds for it before each lookup of an element
