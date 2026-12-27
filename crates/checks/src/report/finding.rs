@@ -71,6 +71,17 @@ impl ChangeKind {
     }
 }
 
+/// Whether something is about rows or columns.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum Direction {
+    /// Rows.
+    Rows,
+    /// Columns.
+    Columns,
+}
+
 /// What a property of a document tells. They are shown in this order.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -94,6 +105,8 @@ pub enum PropertyName {
     Description,
     /// What it belongs to.
     Category,
+    /// The folder it was saved in, which often has the name of a user in it.
+    Folder,
     /// A program that made it.
     Program,
     /// The template it was made from.
@@ -116,7 +129,9 @@ impl PropertyName {
     #[must_use]
     pub fn severity(&self) -> Severity {
         match self {
-            Self::Author | Self::LastEditor | Self::Company | Self::Manager => Severity::Medium,
+            Self::Author | Self::LastEditor | Self::Company | Self::Manager | Self::Folder => {
+                Severity::Medium
+            }
             _ => Severity::Low,
         }
     }
@@ -164,6 +179,37 @@ pub enum Finding {
         /// Where it is.
         place: Place,
     },
+    /// A sheet that is hidden.
+    HiddenSheet {
+        /// What is in its first cells. An empty sheet has none.
+        text: Option<String>,
+        /// Whether it isn't even in the list of hidden sheets that Excel shows.
+        is_very_hidden: bool,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
+    /// Neighbouring rows or columns that are hidden.
+    HiddenCells {
+        /// What is in the first cells.
+        text: String,
+        /// Whether they are rows or columns.
+        direction: Direction,
+        /// How much it matters.
+        severity: Severity,
+        /// Where they are.
+        place: Place,
+    },
+    /// A link to another file.
+    ExternalLink {
+        /// The place of the other file.
+        target: String,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
     /// A comment, which viewers may not show.
     Comment {
         /// What it says. A very long one is cut.
@@ -205,6 +251,9 @@ impl Finding {
             Self::CoveredText { severity, .. }
             | Self::TrackedChange { severity, .. }
             | Self::HiddenText { severity, .. }
+            | Self::HiddenSheet { severity, .. }
+            | Self::HiddenCells { severity, .. }
+            | Self::ExternalLink { severity, .. }
             | Self::Comment { severity, .. }
             | Self::AttachedFile { severity, .. }
             | Self::Property { severity, .. } => *severity,

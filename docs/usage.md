@@ -1,6 +1,6 @@
 # Using Share Check
 
-Share Check shows what is still in a file although nobody sees it. It only reads files, on your computer, and never changes them. At the moment it checks PDF and Word files.
+Share Check shows what is still in a file although nobody sees it. It only reads files, on your computer, and never changes them. At the moment it checks PDF, Word and Excel files.
 
 ## What it finds
 
@@ -14,6 +14,11 @@ Share Check shows what is still in a file although nobody sees it. It only reads
 | | Hidden text |
 | | Comments and who wrote them |
 | | Document properties, such as author, company, template and editing time |
+| Excel | Hidden sheets, also those that Excel doesn't list as hidden |
+| | Hidden rows and columns with something in them |
+| | Comments and notes, and who wrote them |
+| | Links to other files |
+| | Document properties, such as author, company and the folder it was saved in |
 
 ## Add files
 
@@ -28,6 +33,8 @@ Each file is checked at once. The list on the left shows how far it is and how m
 Select a file to see its findings, in groups with the same problem. Each group says what to do about it. Each finding shows the text and its place. Findings with a blue sign are in most files and rarely matter, such as the program that made the file.
 
 In a Word file the place is a paragraph, with the heading above it and how it starts. Word files hold no page numbers, as Word only works them out when it shows them.
+
+In an Excel file the place is a sheet and its cells. Numbers are shown as they are in the file, so a date can be a number such as 46383.
 
 In a PDF, the page is next to its findings, as the receiver would see it. There is a frame around each thing that was found on it. Press the place of a finding, such as "Page 2", and the page shows it. Press a frame, and the list shows the finding. The arrows above the page go to the other pages, and the magnifier makes it larger. In a small window, "Show page" opens the page and "Findings" leads back.
 

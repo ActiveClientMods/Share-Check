@@ -32,6 +32,14 @@ pub enum Place {
         /// How the paragraph starts for those who read it. It has none when they see nothing.
         excerpt: Option<String>,
     },
+    /// On a sheet of a workbook.
+    Sheet {
+        /// The name of the sheet.
+        name: String,
+        /// The cells as Excel writes them, such as `B4`, `C:D` for columns or `5:9` for rows. It has none
+        /// when it is about the whole sheet.
+        cells: Option<String>,
+    },
     /// It belongs to the document as a whole.
     Document,
 }

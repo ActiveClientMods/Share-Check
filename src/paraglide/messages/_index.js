@@ -7,17 +7,24 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Advicecomments1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Advicedeletedtext2Inputs */
+/** @typedef {{}} Adviceexternallinks2Inputs */
+/** @typedef {{}} Advicehiddencells2Inputs */
+/** @typedef {{}} Advicehiddensheets2Inputs */
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Advicetrackedtext2Inputs */
+/** @typedef {{}} Adviceveryhiddensheets3Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
 /** @typedef {{}} Checkallagain2Inputs */
 /** @typedef {{}} Checkattachedfiles2Inputs */
 /** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
+/** @typedef {{}} Checkexternallinks2Inputs */
+/** @typedef {{}} Checkhiddencells2Inputs */
+/** @typedef {{}} Checkhiddensheets2Inputs */
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{}} Checktrackedchanges2Inputs */
@@ -34,6 +41,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Coversamecolor2Inputs */
 /** @typedef {{}} Drawingpage1Inputs */
 /** @typedef {{}} Droptocheck2Inputs */
+/** @typedef {{}} Emptysheet1Inputs */
 /** @typedef {{}} EnlargeInputs */
 /** @typedef {{}} Failuredamaged1Inputs */
 /** @typedef {{}} Failureencrypted1Inputs */
@@ -50,13 +58,16 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Failureunsupported1Inputs */
 /** @typedef {{}} FilesInputs */
 /** @typedef {{}} Fittowidth2Inputs */
+/** @typedef {{}} Gapdataconnections2Inputs */
 /** @typedef {{}} Gapembeddedfiles2Inputs */
 /** @typedef {{}} Gapfurtherfindings2Inputs */
 /** @typedef {{}} Gaphiddenlayers2Inputs */
+/** @typedef {{}} Gappivotdata2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Gapunreadableproperties2Inputs */
 /** @typedef {{}} Keydelete1Inputs */
+/** @typedef {{}} Kindexcel1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
 /** @typedef {{}} Kindword1Inputs */
 /** @typedef {{}} Nextpage1Inputs */
@@ -78,6 +89,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeparagraph1Inputs */
+/** @typedef {{ name: NonNullable<unknown> }} Placesheet1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
@@ -88,6 +100,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Propertycreated1Inputs */
 /** @typedef {{}} Propertydescription1Inputs */
 /** @typedef {{}} Propertyeditingminutes2Inputs */
+/** @typedef {{}} Propertyfolder1Inputs */
 /** @typedef {{}} Propertykeywords1Inputs */
 /** @typedef {{}} Propertylasteditor2Inputs */
 /** @typedef {{}} Propertymanager1Inputs */
@@ -109,10 +122,15 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Titleattachedfiles2Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
+/** @typedef {{}} Titleexternallinks2Inputs */
+/** @typedef {{}} Titlehiddencolumns2Inputs */
+/** @typedef {{}} Titlehiddenrows2Inputs */
+/** @typedef {{}} Titlehiddensheets2Inputs */
 /** @typedef {{}} Titlehiddentext2Inputs */
 /** @typedef {{}} Titleinsertedtext2Inputs */
 /** @typedef {{}} Titlemovedtext2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titleveryhiddensheets3Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
 import * as __en from "./en.js"
 import * as __de from "./de.js"
@@ -194,6 +212,51 @@ export { advicedeletedtext2 as "adviceDeletedText" }
 /**
 * | output |
 * | --- |
+* | "The path tells where the other file is, and Excel often keeps values from it. To remove a link, choose Data and then Edit Links." |
+*
+* @param {Adviceexternallinks2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceexternallinks2 = /** @type {((inputs?: Adviceexternallinks2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceexternallinks2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceexternallinks2(inputs)
+	return __en.adviceexternallinks2(inputs)
+});
+export { adviceexternallinks2 as "adviceExternalLinks" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can show them again. Delete them if they are not meant for others." |
+*
+* @param {Advicehiddencells2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicehiddencells2 = /** @type {((inputs?: Advicehiddencells2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicehiddencells2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicehiddencells2(inputs)
+	return __en.advicehiddencells2(inputs)
+});
+export { advicehiddencells2 as "adviceHiddenCells" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can show them again. Delete the sheet, or copy what you want to send to a new file." |
+*
+* @param {Advicehiddensheets2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicehiddensheets2 = /** @type {((inputs?: Advicehiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicehiddensheets2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicehiddensheets2(inputs)
+	return __en.advicehiddensheets2(inputs)
+});
+export { advicehiddensheets2 as "adviceHiddenSheets" }
+/**
+* | output |
+* | --- |
 * | "Word doesn't show it, but everyone who gets the file can switch it on. Delete it if it is not meant for others." |
 *
 * @param {Advicehiddentext2Inputs} inputs
@@ -266,6 +329,21 @@ const advicetrackedtext2 = /** @type {((inputs?: Advicetrackedtext2Inputs, optio
 	return __en.advicetrackedtext2(inputs)
 });
 export { advicetrackedtext2 as "adviceTrackedText" }
+/**
+* | output |
+* | --- |
+* | "Excel doesn't even list these as hidden, but other programs show them. Copy what you want to send to a new file." |
+*
+* @param {Adviceveryhiddensheets3Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceveryhiddensheets3 = /** @type {((inputs?: Adviceveryhiddensheets3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceveryhiddensheets3Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceveryhiddensheets3(inputs)
+	return __en.adviceveryhiddensheets3(inputs)
+});
+export { adviceveryhiddensheets3 as "adviceVeryHiddenSheets" }
 /**
 * | output |
 * | --- |
@@ -356,6 +434,51 @@ const checkcoveredtext2 = /** @type {((inputs?: Checkcoveredtext2Inputs, options
 	return __en.checkcoveredtext2(inputs)
 });
 export { checkcoveredtext2 as "checkCoveredText" }
+/**
+* | output |
+* | --- |
+* | "Links to other files" |
+*
+* @param {Checkexternallinks2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkexternallinks2 = /** @type {((inputs?: Checkexternallinks2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkexternallinks2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkexternallinks2(inputs)
+	return __en.checkexternallinks2(inputs)
+});
+export { checkexternallinks2 as "checkExternalLinks" }
+/**
+* | output |
+* | --- |
+* | "Hidden rows and columns" |
+*
+* @param {Checkhiddencells2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkhiddencells2 = /** @type {((inputs?: Checkhiddencells2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkhiddencells2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkhiddencells2(inputs)
+	return __en.checkhiddencells2(inputs)
+});
+export { checkhiddencells2 as "checkHiddenCells" }
+/**
+* | output |
+* | --- |
+* | "Hidden sheets" |
+*
+* @param {Checkhiddensheets2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkhiddensheets2 = /** @type {((inputs?: Checkhiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkhiddensheets2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkhiddensheets2(inputs)
+	return __en.checkhiddensheets2(inputs)
+});
+export { checkhiddensheets2 as "checkHiddenSheets" }
 /**
 * | output |
 * | --- |
@@ -599,6 +722,21 @@ export { droptocheck2 as "dropToCheck" }
 /**
 * | output |
 * | --- |
+* | "An empty sheet" |
+*
+* @param {Emptysheet1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const emptysheet1 = /** @type {((inputs?: Emptysheet1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Emptysheet1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.emptysheet1(inputs)
+	return __en.emptysheet1(inputs)
+});
+export { emptysheet1 as "emptySheet" }
+/**
+* | output |
+* | --- |
 * | "Enlarge" |
 *
 * @param {EnlargeInputs} inputs
@@ -837,6 +975,21 @@ export { fittowidth2 as "fitToWidth" }
 /**
 * | output |
 * | --- |
+* | "Connections to databases" |
+*
+* @param {Gapdataconnections2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const gapdataconnections2 = /** @type {((inputs?: Gapdataconnections2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Gapdataconnections2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.gapdataconnections2(inputs)
+	return __en.gapdataconnections2(inputs)
+});
+export { gapdataconnections2 as "gapDataConnections" }
+/**
+* | output |
+* | --- |
 * | "Files inside the file" |
 *
 * @param {Gapembeddedfiles2Inputs} inputs
@@ -879,6 +1032,21 @@ const gaphiddenlayers2 = /** @type {((inputs?: Gaphiddenlayers2Inputs, options?:
 	return __en.gaphiddenlayers2(inputs)
 });
 export { gaphiddenlayers2 as "gapHiddenLayers" }
+/**
+* | output |
+* | --- |
+* | "Data behind pivot tables" |
+*
+* @param {Gappivotdata2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const gappivotdata2 = /** @type {((inputs?: Gappivotdata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Gappivotdata2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.gappivotdata2(inputs)
+	return __en.gappivotdata2(inputs)
+});
+export { gappivotdata2 as "gapPivotData" }
 /**
 * | output |
 * | --- |
@@ -939,6 +1107,21 @@ const keydelete1 = /** @type {((inputs?: Keydelete1Inputs, options?: { locale?: 
 	return __en.keydelete1(inputs)
 });
 export { keydelete1 as "keyDelete" }
+/**
+* | output |
+* | --- |
+* | "Excel workbook" |
+*
+* @param {Kindexcel1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const kindexcel1 = /** @type {((inputs?: Kindexcel1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Kindexcel1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.kindexcel1(inputs)
+	return __en.kindexcel1(inputs)
+});
+export { kindexcel1 as "kindExcel" }
 /**
 * | output |
 * | --- |
@@ -1256,6 +1439,21 @@ export { placeparagraph1 as "placeParagraph" }
 /**
 * | output |
 * | --- |
+* | "Sheet “{name}”" |
+*
+* @param {Placesheet1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placesheet1 = /** @type {((inputs: Placesheet1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placesheet1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placesheet1(inputs)
+	return __en.placesheet1(inputs)
+});
+export { placesheet1 as "placeSheet" }
+/**
+* | output |
+* | --- |
 * | "Previous page" |
 *
 * @param {Previouspage1Inputs} inputs
@@ -1404,6 +1602,21 @@ const propertyeditingminutes2 = /** @type {((inputs?: Propertyeditingminutes2Inp
 	return __en.propertyeditingminutes2(inputs)
 });
 export { propertyeditingminutes2 as "propertyEditingMinutes" }
+/**
+* | output |
+* | --- |
+* | "Saved in" |
+*
+* @param {Propertyfolder1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertyfolder1 = /** @type {((inputs?: Propertyfolder1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertyfolder1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertyfolder1(inputs)
+	return __en.propertyfolder1(inputs)
+});
+export { propertyfolder1 as "propertyFolder" }
 /**
 * | output |
 * | --- |
@@ -1602,7 +1815,7 @@ export { showpage1 as "showPage" }
 /**
 * | output |
 * | --- |
-* | "Share Check looks for things that are still in a PDF or Word file although nobody sees them. It only reads the file, on this computer." |
+* | "Share Check looks for things that are still in a PDF, Word or Excel file although nobody sees them. It only reads the file, on this computer." |
 *
 * @param {Startexplanation1Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -1721,6 +1934,66 @@ export { titledeletedtext2 as "titleDeletedText" }
 /**
 * | output |
 * | --- |
+* | "Links to other files" |
+*
+* @param {Titleexternallinks2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleexternallinks2 = /** @type {((inputs?: Titleexternallinks2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleexternallinks2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleexternallinks2(inputs)
+	return __en.titleexternallinks2(inputs)
+});
+export { titleexternallinks2 as "titleExternalLinks" }
+/**
+* | output |
+* | --- |
+* | "Hidden columns" |
+*
+* @param {Titlehiddencolumns2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlehiddencolumns2 = /** @type {((inputs?: Titlehiddencolumns2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlehiddencolumns2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlehiddencolumns2(inputs)
+	return __en.titlehiddencolumns2(inputs)
+});
+export { titlehiddencolumns2 as "titleHiddenColumns" }
+/**
+* | output |
+* | --- |
+* | "Hidden rows" |
+*
+* @param {Titlehiddenrows2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlehiddenrows2 = /** @type {((inputs?: Titlehiddenrows2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlehiddenrows2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlehiddenrows2(inputs)
+	return __en.titlehiddenrows2(inputs)
+});
+export { titlehiddenrows2 as "titleHiddenRows" }
+/**
+* | output |
+* | --- |
+* | "Hidden sheets" |
+*
+* @param {Titlehiddensheets2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlehiddensheets2 = /** @type {((inputs?: Titlehiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlehiddensheets2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlehiddensheets2(inputs)
+	return __en.titlehiddensheets2(inputs)
+});
+export { titlehiddensheets2 as "titleHiddenSheets" }
+/**
+* | output |
+* | --- |
 * | "Hidden text" |
 *
 * @param {Titlehiddentext2Inputs} inputs
@@ -1778,6 +2051,21 @@ const titleproperties1 = /** @type {((inputs?: Titleproperties1Inputs, options?:
 	return __en.titleproperties1(inputs)
 });
 export { titleproperties1 as "titleProperties" }
+/**
+* | output |
+* | --- |
+* | "Sheets that Excel keeps secret" |
+*
+* @param {Titleveryhiddensheets3Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleveryhiddensheets3 = /** @type {((inputs?: Titleveryhiddensheets3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleveryhiddensheets3Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleveryhiddensheets3(inputs)
+	return __en.titleveryhiddensheets3(inputs)
+});
+export { titleveryhiddensheets3 as "titleVeryHiddenSheets" }
 /**
 * | output |
 * | --- |

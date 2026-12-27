@@ -11,6 +11,7 @@ import { m } from "../../paraglide/messages";
 export const FILE_KINDS: Readonly<Record<FileKind, () => string>> = {
   pdf: m.kindPdf,
   word: m.kindWord,
+  excel: m.kindExcel,
 };
 
 /** Says what each check looks for. */
@@ -18,6 +19,9 @@ export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   coveredText: m.checkCoveredText,
   trackedChanges: m.checkTrackedChanges,
   hiddenText: m.checkHiddenText,
+  hiddenSheets: m.checkHiddenSheets,
+  hiddenCells: m.checkHiddenCells,
+  externalLinks: m.checkExternalLinks,
   comments: m.checkComments,
   attachedFiles: m.checkAttachedFiles,
   properties: m.checkProperties,
@@ -28,6 +32,8 @@ export const GAPS: Readonly<Record<Gap, () => string>> = {
   textInImages: m.gapTextInImages,
   hiddenLayers: m.gapHiddenLayers,
   embeddedFiles: m.gapEmbeddedFiles,
+  pivotData: m.gapPivotData,
+  dataConnections: m.gapDataConnections,
   unreadableFonts: m.gapUnreadableFonts,
   unreadableProperties: m.gapUnreadableProperties,
   furtherFindings: m.gapFurtherFindings,
@@ -69,6 +75,7 @@ const PROPERTIES: Readonly<Record<Extract<PropertyName, string>, () => string>> 
   keywords: m.propertyKeywords,
   description: m.propertyDescription,
   category: m.propertyCategory,
+  folder: m.propertyFolder,
   program: m.propertyProgram,
   template: m.propertyTemplate,
   editingMinutes: m.propertyEditingMinutes,

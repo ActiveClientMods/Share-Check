@@ -42,6 +42,30 @@ export { advicedeletedtext2 as "adviceDeletedText" };
 /**
 * | output |
 * | --- |
+* | "The path tells where the other file is, and Excel often keeps values from it. To remove a link, choose Data and then Edit Links." |
+*
+*/
+declare const adviceexternallinks2: ((inputs?: Adviceexternallinks2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceexternallinks2Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceexternallinks2 as "adviceExternalLinks" };
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can show them again. Delete them if they are not meant for others." |
+*
+*/
+declare const advicehiddencells2: ((inputs?: Advicehiddencells2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicehiddencells2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicehiddencells2 as "adviceHiddenCells" };
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can show them again. Delete the sheet, or copy what you want to send to a new file." |
+*
+*/
+declare const advicehiddensheets2: ((inputs?: Advicehiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicehiddensheets2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicehiddensheets2 as "adviceHiddenSheets" };
+/**
+* | output |
+* | --- |
 * | "Word doesn't show it, but everyone who gets the file can switch it on. Delete it if it is not meant for others." |
 *
 */
@@ -79,6 +103,14 @@ export { adviceredactionmark2 as "adviceRedactionMark" };
 */
 declare const advicetrackedtext2: ((inputs?: Advicetrackedtext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicetrackedtext2Inputs, { locale?: "en" | "de" }, {}>;
 export { advicetrackedtext2 as "adviceTrackedText" };
+/**
+* | output |
+* | --- |
+* | "Excel doesn't even list these as hidden, but other programs show them. Copy what you want to send to a new file." |
+*
+*/
+declare const adviceveryhiddensheets3: ((inputs?: Adviceveryhiddensheets3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceveryhiddensheets3Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceveryhiddensheets3 as "adviceVeryHiddenSheets" };
 /**
 * | output |
 * | --- |
@@ -127,6 +159,30 @@ export { checkcomments1 as "checkComments" };
 */
 declare const checkcoveredtext2: ((inputs?: Checkcoveredtext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkcoveredtext2Inputs, { locale?: "en" | "de" }, {}>;
 export { checkcoveredtext2 as "checkCoveredText" };
+/**
+* | output |
+* | --- |
+* | "Links to other files" |
+*
+*/
+declare const checkexternallinks2: ((inputs?: Checkexternallinks2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkexternallinks2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkexternallinks2 as "checkExternalLinks" };
+/**
+* | output |
+* | --- |
+* | "Hidden rows and columns" |
+*
+*/
+declare const checkhiddencells2: ((inputs?: Checkhiddencells2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkhiddencells2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkhiddencells2 as "checkHiddenCells" };
+/**
+* | output |
+* | --- |
+* | "Hidden sheets" |
+*
+*/
+declare const checkhiddensheets2: ((inputs?: Checkhiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkhiddensheets2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkhiddensheets2 as "checkHiddenSheets" };
 /**
 * | output |
 * | --- |
@@ -258,6 +314,14 @@ export { droptocheck2 as "dropToCheck" };
 /**
 * | output |
 * | --- |
+* | "An empty sheet" |
+*
+*/
+declare const emptysheet1: ((inputs?: Emptysheet1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Emptysheet1Inputs, { locale?: "en" | "de" }, {}>;
+export { emptysheet1 as "emptySheet" };
+/**
+* | output |
+* | --- |
 * | "Enlarge" |
 *
 */
@@ -384,6 +448,14 @@ export { fittowidth2 as "fitToWidth" };
 /**
 * | output |
 * | --- |
+* | "Connections to databases" |
+*
+*/
+declare const gapdataconnections2: ((inputs?: Gapdataconnections2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapdataconnections2Inputs, { locale?: "en" | "de" }, {}>;
+export { gapdataconnections2 as "gapDataConnections" };
+/**
+* | output |
+* | --- |
 * | "Files inside the file" |
 *
 */
@@ -405,6 +477,14 @@ export { gapfurtherfindings2 as "gapFurtherFindings" };
 */
 declare const gaphiddenlayers2: ((inputs?: Gaphiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gaphiddenlayers2Inputs, { locale?: "en" | "de" }, {}>;
 export { gaphiddenlayers2 as "gapHiddenLayers" };
+/**
+* | output |
+* | --- |
+* | "Data behind pivot tables" |
+*
+*/
+declare const gappivotdata2: ((inputs?: Gappivotdata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gappivotdata2Inputs, { locale?: "en" | "de" }, {}>;
+export { gappivotdata2 as "gapPivotData" };
 /**
 * | output |
 * | --- |
@@ -437,6 +517,14 @@ export { gapunreadableproperties2 as "gapUnreadableProperties" };
 */
 declare const keydelete1: ((inputs?: Keydelete1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Keydelete1Inputs, { locale?: "en" | "de" }, {}>;
 export { keydelete1 as "keyDelete" };
+/**
+* | output |
+* | --- |
+* | "Excel workbook" |
+*
+*/
+declare const kindexcel1: ((inputs?: Kindexcel1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindexcel1Inputs, { locale?: "en" | "de" }, {}>;
+export { kindexcel1 as "kindExcel" };
 /**
 * | output |
 * | --- |
@@ -607,6 +695,14 @@ export { placeparagraph1 as "placeParagraph" };
 /**
 * | output |
 * | --- |
+* | "Sheet “{name}”" |
+*
+*/
+declare const placesheet1: ((inputs: Placesheet1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placesheet1Inputs, { locale?: "en" | "de" }, {}>;
+export { placesheet1 as "placeSheet" };
+/**
+* | output |
+* | --- |
 * | "Previous page" |
 *
 */
@@ -685,6 +781,14 @@ export { propertydescription1 as "propertyDescription" };
 */
 declare const propertyeditingminutes2: ((inputs?: Propertyeditingminutes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertyeditingminutes2Inputs, { locale?: "en" | "de" }, {}>;
 export { propertyeditingminutes2 as "propertyEditingMinutes" };
+/**
+* | output |
+* | --- |
+* | "Saved in" |
+*
+*/
+declare const propertyfolder1: ((inputs?: Propertyfolder1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertyfolder1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertyfolder1 as "propertyFolder" };
 /**
 * | output |
 * | --- |
@@ -792,7 +896,7 @@ export { showpage1 as "showPage" };
 /**
 * | output |
 * | --- |
-* | "Share Check looks for things that are still in a PDF or Word file although nobody sees them. It only reads the file, on this computer." |
+* | "Share Check looks for things that are still in a PDF, Word or Excel file although nobody sees them. It only reads the file, on this computer." |
 *
 */
 declare const startexplanation1: ((inputs?: Startexplanation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Startexplanation1Inputs, { locale?: "en" | "de" }, {}>;
@@ -855,6 +959,38 @@ export { titledeletedtext2 as "titleDeletedText" };
 /**
 * | output |
 * | --- |
+* | "Links to other files" |
+*
+*/
+declare const titleexternallinks2: ((inputs?: Titleexternallinks2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleexternallinks2Inputs, { locale?: "en" | "de" }, {}>;
+export { titleexternallinks2 as "titleExternalLinks" };
+/**
+* | output |
+* | --- |
+* | "Hidden columns" |
+*
+*/
+declare const titlehiddencolumns2: ((inputs?: Titlehiddencolumns2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlehiddencolumns2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlehiddencolumns2 as "titleHiddenColumns" };
+/**
+* | output |
+* | --- |
+* | "Hidden rows" |
+*
+*/
+declare const titlehiddenrows2: ((inputs?: Titlehiddenrows2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlehiddenrows2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlehiddenrows2 as "titleHiddenRows" };
+/**
+* | output |
+* | --- |
+* | "Hidden sheets" |
+*
+*/
+declare const titlehiddensheets2: ((inputs?: Titlehiddensheets2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlehiddensheets2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlehiddensheets2 as "titleHiddenSheets" };
+/**
+* | output |
+* | --- |
 * | "Hidden text" |
 *
 */
@@ -887,6 +1023,14 @@ export { titleproperties1 as "titleProperties" };
 /**
 * | output |
 * | --- |
+* | "Sheets that Excel keeps secret" |
+*
+*/
+declare const titleveryhiddensheets3: ((inputs?: Titleveryhiddensheets3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleveryhiddensheets3Inputs, { locale?: "en" | "de" }, {}>;
+export { titleveryhiddensheets3 as "titleVeryHiddenSheets" };
+/**
+* | output |
+* | --- |
 * | "A file without a name" |
 *
 */
@@ -898,17 +1042,24 @@ export type Adviceattachedfiles2Inputs = {};
 export type Advicecomments1Inputs = {};
 export type Advicecoveredtext2Inputs = {};
 export type Advicedeletedtext2Inputs = {};
+export type Adviceexternallinks2Inputs = {};
+export type Advicehiddencells2Inputs = {};
+export type Advicehiddensheets2Inputs = {};
 export type Advicehiddentext2Inputs = {};
 export type Adviceofficeproperties2Inputs = {};
 export type Adviceproperties1Inputs = {};
 export type Adviceredactionmark2Inputs = {};
 export type Advicetrackedtext2Inputs = {};
+export type Adviceveryhiddensheets3Inputs = {};
 export type Backtofindings2Inputs = {};
 export type Checkagain1Inputs = {};
 export type Checkallagain2Inputs = {};
 export type Checkattachedfiles2Inputs = {};
 export type Checkcomments1Inputs = {};
 export type Checkcoveredtext2Inputs = {};
+export type Checkexternallinks2Inputs = {};
+export type Checkhiddencells2Inputs = {};
+export type Checkhiddensheets2Inputs = {};
 export type Checkhiddentext2Inputs = {};
 export type Checkproperties1Inputs = {};
 export type Checktrackedchanges2Inputs = {};
@@ -925,6 +1076,7 @@ export type Coverredactionmark2Inputs = {};
 export type Coversamecolor2Inputs = {};
 export type Drawingpage1Inputs = {};
 export type Droptocheck2Inputs = {};
+export type Emptysheet1Inputs = {};
 export type EnlargeInputs = {};
 export type Failuredamaged1Inputs = {};
 export type Failureencrypted1Inputs = {};
@@ -941,13 +1093,16 @@ export type Failureunreadable1Inputs = {};
 export type Failureunsupported1Inputs = {};
 export type FilesInputs = {};
 export type Fittowidth2Inputs = {};
+export type Gapdataconnections2Inputs = {};
 export type Gapembeddedfiles2Inputs = {};
 export type Gapfurtherfindings2Inputs = {};
 export type Gaphiddenlayers2Inputs = {};
+export type Gappivotdata2Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
 export type Gapunreadableproperties2Inputs = {};
 export type Keydelete1Inputs = {};
+export type Kindexcel1Inputs = {};
 export type Kindpdf1Inputs = {};
 export type Kindword1Inputs = {};
 export type Nextpage1Inputs = {};
@@ -969,6 +1124,7 @@ export type Placeheader1Inputs = { number: NonNullable<unknown> };
 export type Placeonpage2Inputs = { left: NonNullable<unknown>, top: NonNullable<unknown> };
 export type Placepage1Inputs = { page: NonNullable<unknown> };
 export type Placeparagraph1Inputs = { number: NonNullable<unknown> };
+export type Placesheet1Inputs = { name: NonNullable<unknown> };
 export type Previouspage1Inputs = {};
 export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
 export type Progressrunning1Inputs = { count: NonNullable<unknown> };
@@ -979,6 +1135,7 @@ export type Propertycompany1Inputs = {};
 export type Propertycreated1Inputs = {};
 export type Propertydescription1Inputs = {};
 export type Propertyeditingminutes2Inputs = {};
+export type Propertyfolder1Inputs = {};
 export type Propertykeywords1Inputs = {};
 export type Propertylasteditor2Inputs = {};
 export type Propertymanager1Inputs = {};
@@ -1000,9 +1157,14 @@ export type SummaryInputs = {};
 export type Titleattachedfiles2Inputs = {};
 export type Titlecomments1Inputs = {};
 export type Titledeletedtext2Inputs = {};
+export type Titleexternallinks2Inputs = {};
+export type Titlehiddencolumns2Inputs = {};
+export type Titlehiddenrows2Inputs = {};
+export type Titlehiddensheets2Inputs = {};
 export type Titlehiddentext2Inputs = {};
 export type Titleinsertedtext2Inputs = {};
 export type Titlemovedtext2Inputs = {};
 export type Titleproperties1Inputs = {};
+export type Titleveryhiddensheets3Inputs = {};
 export type Unnamedfile1Inputs = {};
 export {};

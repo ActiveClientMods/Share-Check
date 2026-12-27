@@ -5,6 +5,14 @@ use std::io::{Cursor, Write};
 use zip::ZipWriter;
 use zip::write::SimpleFileOptions;
 
+/// Returns the part with the properties that all kinds of documents have.
+pub fn core_properties(content: &str) -> String {
+    format!(
+        "<cp:coreProperties xmlns:cp='http://schemas.openxmlformats.org/package/2006/metadata/core-properties' \
+         xmlns:dc='http://purl.org/dc/elements/1.1/' xmlns:dcterms='http://purl.org/dc/terms/'>{content}</cp:coreProperties>"
+    )
+}
+
 /// The start of the addresses that say what a part is for.
 const RELATIONSHIPS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 
@@ -28,15 +36,15 @@ impl Package {
         self.types += &format!("<Override PartName='/{name}' ContentType='{content_type}'/>");
     }
 
-    /// Adds the list of what a part leads to, as pairs of a purpose and a target.
+    /// Adds the list of what a part leads to, as pairs of a purpose and a target. Targets
+    /// with a colon and files that formulas use are outside of the file.
     pub fn add_relationships(&mut self, name: &str, targets: &[(&str, &str)]) {
         let entries: String = targets
             .iter()
             .enumerate()
             .map(|(index, (kind, target))| {
-                format!(
-                    "<Relationship Id='r{index}' Type='{RELATIONSHIPS}/{kind}' Target='{target}'/>"
-                )
+                let mode = if target.contains(':') || *kind == "externalLinkPath" { " TargetMode='External'" } else { "" };
+                format!("<Relationship Id='r{index}' Type='{RELATIONSHIPS}/{kind}' Target='{target}'{mode}/>")
             })
             .collect();
         self.add(

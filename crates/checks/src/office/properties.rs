@@ -3,9 +3,37 @@
 use super::Package;
 use crate::date::read_date;
 use crate::error::CheckError;
-use crate::report::PropertyName;
+use crate::registry::{Check, CheckId};
+use crate::report::{Finding, Findings, Place, PropertyName};
 use crate::text::tidy;
 use crate::xml::{Element, Visitor, XmlError};
+
+/// An open file with properties.
+pub trait HasProperties {
+    /// Returns the names and values of the properties.
+    fn properties(&self) -> &[(PropertyName, String)];
+}
+
+/// Finds who made the file, for which company, with what and when.
+pub struct Properties;
+
+impl<D: HasProperties> Check<D> for Properties {
+    fn id(&self) -> CheckId {
+        CheckId::Properties
+    }
+
+    fn run(&self, document: &D, findings: &mut Findings) -> Result<(), CheckError> {
+        for (name, value) in document.properties() {
+            findings.add(Finding::Property {
+                severity: name.severity(),
+                name: name.clone(),
+                value: value.clone(),
+                place: Place::Document,
+            });
+        }
+        Ok(())
+    }
+}
 
 /// Returns the names and values of all properties that tell something.
 ///

@@ -5,17 +5,24 @@
 /** @typedef {{}} Advicecomments1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Advicedeletedtext2Inputs */
+/** @typedef {{}} Adviceexternallinks2Inputs */
+/** @typedef {{}} Advicehiddencells2Inputs */
+/** @typedef {{}} Advicehiddensheets2Inputs */
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Advicetrackedtext2Inputs */
+/** @typedef {{}} Adviceveryhiddensheets3Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
 /** @typedef {{}} Checkallagain2Inputs */
 /** @typedef {{}} Checkattachedfiles2Inputs */
 /** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
+/** @typedef {{}} Checkexternallinks2Inputs */
+/** @typedef {{}} Checkhiddencells2Inputs */
+/** @typedef {{}} Checkhiddensheets2Inputs */
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{}} Checktrackedchanges2Inputs */
@@ -32,6 +39,7 @@
 /** @typedef {{}} Coversamecolor2Inputs */
 /** @typedef {{}} Drawingpage1Inputs */
 /** @typedef {{}} Droptocheck2Inputs */
+/** @typedef {{}} Emptysheet1Inputs */
 /** @typedef {{}} EnlargeInputs */
 /** @typedef {{}} Failuredamaged1Inputs */
 /** @typedef {{}} Failureencrypted1Inputs */
@@ -48,13 +56,16 @@
 /** @typedef {{}} Failureunsupported1Inputs */
 /** @typedef {{}} FilesInputs */
 /** @typedef {{}} Fittowidth2Inputs */
+/** @typedef {{}} Gapdataconnections2Inputs */
 /** @typedef {{}} Gapembeddedfiles2Inputs */
 /** @typedef {{}} Gapfurtherfindings2Inputs */
 /** @typedef {{}} Gaphiddenlayers2Inputs */
+/** @typedef {{}} Gappivotdata2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Gapunreadableproperties2Inputs */
 /** @typedef {{}} Keydelete1Inputs */
+/** @typedef {{}} Kindexcel1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
 /** @typedef {{}} Kindword1Inputs */
 /** @typedef {{}} Nextpage1Inputs */
@@ -76,6 +87,7 @@
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeparagraph1Inputs */
+/** @typedef {{ name: NonNullable<unknown> }} Placesheet1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
@@ -86,6 +98,7 @@
 /** @typedef {{}} Propertycreated1Inputs */
 /** @typedef {{}} Propertydescription1Inputs */
 /** @typedef {{}} Propertyeditingminutes2Inputs */
+/** @typedef {{}} Propertyfolder1Inputs */
 /** @typedef {{}} Propertykeywords1Inputs */
 /** @typedef {{}} Propertylasteditor2Inputs */
 /** @typedef {{}} Propertymanager1Inputs */
@@ -107,10 +120,15 @@
 /** @typedef {{}} Titleattachedfiles2Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
+/** @typedef {{}} Titleexternallinks2Inputs */
+/** @typedef {{}} Titlehiddencolumns2Inputs */
+/** @typedef {{}} Titlehiddenrows2Inputs */
+/** @typedef {{}} Titlehiddensheets2Inputs */
 /** @typedef {{}} Titlehiddentext2Inputs */
 /** @typedef {{}} Titleinsertedtext2Inputs */
 /** @typedef {{}} Titlemovedtext2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titleveryhiddensheets3Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
 import * as __paraglideRegistry from "../registry.js"
 
@@ -135,6 +153,18 @@ export const advicedeletedtext2 = /** @type {(inputs: Advicedeletedtext2Inputs) 
 	return /** @type {LocalizedString} */ (`Word tracks the changes and keeps the text. Accept the changes in Word, then it is gone.`)
 };
 
+export const adviceexternallinks2 = /** @type {(inputs: Adviceexternallinks2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`The path tells where the other file is, and Excel often keeps values from it. To remove a link, choose Data and then Edit Links.`)
+};
+
+export const advicehiddencells2 = /** @type {(inputs: Advicehiddencells2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Everyone who gets the file can show them again. Delete them if they are not meant for others.`)
+};
+
+export const advicehiddensheets2 = /** @type {(inputs: Advicehiddensheets2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Everyone who gets the file can show them again. Delete the sheet, or copy what you want to send to a new file.`)
+};
+
 export const advicehiddentext2 = /** @type {(inputs: Advicehiddentext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Word doesn't show it, but everyone who gets the file can switch it on. Delete it if it is not meant for others.`)
 };
@@ -153,6 +183,10 @@ export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inpu
 
 export const advicetrackedtext2 = /** @type {(inputs: Advicetrackedtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Everyone who gets the file can see this change and who made it. Accept the changes in Word, then nobody sees them.`)
+};
+
+export const adviceveryhiddensheets3 = /** @type {(inputs: Adviceveryhiddensheets3Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Excel doesn't even list these as hidden, but other programs show them. Copy what you want to send to a new file.`)
 };
 
 export const backtofindings2 = /** @type {(inputs: Backtofindings2Inputs) => LocalizedString} */ () => {
@@ -177,6 +211,18 @@ export const checkcomments1 = /** @type {(inputs: Checkcomments1Inputs) => Local
 
 export const checkcoveredtext2 = /** @type {(inputs: Checkcoveredtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Covered text`)
+};
+
+export const checkexternallinks2 = /** @type {(inputs: Checkexternallinks2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Links to other files`)
+};
+
+export const checkhiddencells2 = /** @type {(inputs: Checkhiddencells2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden rows and columns`)
+};
+
+export const checkhiddensheets2 = /** @type {(inputs: Checkhiddensheets2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden sheets`)
 };
 
 export const checkhiddentext2 = /** @type {(inputs: Checkhiddentext2Inputs) => LocalizedString} */ () => {
@@ -249,6 +295,10 @@ export const droptocheck2 = /** @type {(inputs: Droptocheck2Inputs) => Localized
 	return /** @type {LocalizedString} */ (`Drop to check`)
 };
 
+export const emptysheet1 = /** @type {(inputs: Emptysheet1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`An empty sheet`)
+};
+
 export const enlarge = /** @type {(inputs: EnlargeInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Enlarge`)
 };
@@ -313,6 +363,10 @@ export const fittowidth2 = /** @type {(inputs: Fittowidth2Inputs) => LocalizedSt
 	return /** @type {LocalizedString} */ (`Fit to width`)
 };
 
+export const gapdataconnections2 = /** @type {(inputs: Gapdataconnections2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Connections to databases`)
+};
+
 export const gapembeddedfiles2 = /** @type {(inputs: Gapembeddedfiles2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Files inside the file`)
 };
@@ -323,6 +377,10 @@ export const gapfurtherfindings2 = /** @type {(inputs: Gapfurtherfindings2Inputs
 
 export const gaphiddenlayers2 = /** @type {(inputs: Gaphiddenlayers2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Hidden layers`)
+};
+
+export const gappivotdata2 = /** @type {(inputs: Gappivotdata2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Data behind pivot tables`)
 };
 
 export const gaptextinimages3 = /** @type {(inputs: Gaptextinimages3Inputs) => LocalizedString} */ () => {
@@ -339,6 +397,10 @@ export const gapunreadableproperties2 = /** @type {(inputs: Gapunreadablepropert
 
 export const keydelete1 = /** @type {(inputs: Keydelete1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Del`)
+};
+
+export const kindexcel1 = /** @type {(inputs: Kindexcel1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Excel workbook`)
 };
 
 export const kindpdf1 = /** @type {(inputs: Kindpdf1Inputs) => LocalizedString} */ () => {
@@ -425,6 +487,10 @@ export const placeparagraph1 = /** @type {(inputs: Placeparagraph1Inputs) => Loc
 	return /** @type {LocalizedString} */ (`Paragraph ${i?.number}`)
 };
 
+export const placesheet1 = /** @type {(inputs: Placesheet1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Sheet “${i?.name}”`)
+};
+
 export const previouspage1 = /** @type {(inputs: Previouspage1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Previous page`)
 };
@@ -466,6 +532,10 @@ export const propertydescription1 = /** @type {(inputs: Propertydescription1Inpu
 
 export const propertyeditingminutes2 = /** @type {(inputs: Propertyeditingminutes2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Minutes of editing`)
+};
+
+export const propertyfolder1 = /** @type {(inputs: Propertyfolder1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Saved in`)
 };
 
 export const propertykeywords1 = /** @type {(inputs: Propertykeywords1Inputs) => LocalizedString} */ () => {
@@ -521,7 +591,7 @@ export const showpage1 = /** @type {(inputs: Showpage1Inputs) => LocalizedString
 };
 
 export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Share Check looks for things that are still in a PDF or Word file although nobody sees them. It only reads the file, on this computer.`)
+	return /** @type {LocalizedString} */ (`Share Check looks for things that are still in a PDF, Word or Excel file although nobody sees them. It only reads the file, on this computer.`)
 };
 
 export const statechecking1 = /** @type {(inputs: Statechecking1Inputs) => LocalizedString} */ () => {
@@ -552,6 +622,22 @@ export const titledeletedtext2 = /** @type {(inputs: Titledeletedtext2Inputs) =>
 	return /** @type {LocalizedString} */ (`Deleted text that is still there`)
 };
 
+export const titleexternallinks2 = /** @type {(inputs: Titleexternallinks2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Links to other files`)
+};
+
+export const titlehiddencolumns2 = /** @type {(inputs: Titlehiddencolumns2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden columns`)
+};
+
+export const titlehiddenrows2 = /** @type {(inputs: Titlehiddenrows2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden rows`)
+};
+
+export const titlehiddensheets2 = /** @type {(inputs: Titlehiddensheets2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hidden sheets`)
+};
+
 export const titlehiddentext2 = /** @type {(inputs: Titlehiddentext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Hidden text`)
 };
@@ -566,6 +652,10 @@ export const titlemovedtext2 = /** @type {(inputs: Titlemovedtext2Inputs) => Loc
 
 export const titleproperties1 = /** @type {(inputs: Titleproperties1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Document properties`)
+};
+
+export const titleveryhiddensheets3 = /** @type {(inputs: Titleveryhiddensheets3Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Sheets that Excel keeps secret`)
 };
 
 export const unnamedfile1 = /** @type {(inputs: Unnamedfile1Inputs) => LocalizedString} */ () => {

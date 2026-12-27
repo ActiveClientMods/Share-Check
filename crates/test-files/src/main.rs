@@ -4,7 +4,7 @@ use std::path::PathBuf;
 use std::{env, fs, io};
 
 use test_files::pdf::{Annotation, Document, Page, bomb, build};
-use test_files::word;
+use test_files::{excel, word};
 
 /// Writes all files over those of an earlier run.
 ///
@@ -20,6 +20,7 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("comment.pdf"), comment())?;
     fs::write(folder.join("properties.pdf"), properties())?;
     fs::write(folder.join("offer.docx"), offer())?;
+    fs::write(folder.join("prices.xlsx"), prices())?;
     fs::write(folder.join("clean.pdf"), clean())?;
     fs::write(folder.join("bomb.pdf"), bomb()?)?;
     fs::write(folder.join("damaged.pdf"), &clean()[..40])
@@ -76,6 +77,30 @@ fn offer() -> Vec<u8> {
     .core("<dc:creator>Erika Muster</dc:creator>")
     .app("<Application>Invented Writer</Application><Company>Muster GmbH</Company>")
     .build()
+}
+
+/// Returns an Excel workbook with one problem of each kind.
+fn prices() -> Vec<u8> {
+    excel::Workbook::default()
+        .sheet(
+            "Offer",
+            "visible",
+            "<cols><col min='3' max='3' hidden='1'/></cols><sheetData>\
+             <row r='1'><c r='A1' t='str'><v>Screw</v></c><c r='C1'><v>0.12</v></c></row>\
+             <row r='2' hidden='1'><c r='A2' t='str'><v>Discount for Muster GmbH</v></c></row></sheetData>",
+        )
+        .comments(
+            "<authors><author>Erika Muster</author></authors><commentList>\
+             <comment ref='A1' authorId='0'><text><t>Too cheap?</t></text></comment></commentList>",
+        )
+        .sheet(
+            "Margin",
+            "veryHidden",
+            "<sheetData><row r='1'><c r='A1' t='str'><v>Margin</v></c><c r='B1'><v>42</v></c></row></sheetData>",
+        )
+        .link("file:///C:/Users/erika/Purchase.xlsx")
+        .core("<dc:creator>Erika Muster</dc:creator>")
+        .build()
 }
 
 /// Returns a document without anything hidden.

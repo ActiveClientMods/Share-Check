@@ -3,6 +3,7 @@
 mod date;
 mod detect;
 mod error;
+mod excel;
 mod office;
 mod pdf;
 mod read;
@@ -20,8 +21,8 @@ pub use detect::FileKind;
 pub use error::{CheckError, FailureKind};
 pub use registry::CheckId;
 pub use report::{
-    ChangeKind, Cover, Finding, Findings, Gap, PageArea, PageSize, Place, PropertyName, Report,
-    Severity, TextPart,
+    ChangeKind, Cover, Direction, Finding, Findings, Gap, PageArea, PageSize, Place, PropertyName,
+    Report, Severity, TextPart,
 };
 
 /// Checks the file at `path`.
@@ -64,6 +65,12 @@ fn check_package(mut package: office::Package) -> Result<Report, CheckError> {
             let mut findings = registry::run_all(registry::WORD_CHECKS, &document)?;
             document.add_gaps(&mut findings);
             Ok(findings.into_report(FileKind::Word, None))
+        }
+        office::OfficeKind::Excel => {
+            let workbook = excel::Workbook::read(&mut package, &main)?;
+            let mut findings = registry::run_all(registry::EXCEL_CHECKS, &workbook)?;
+            workbook.add_gaps(&mut findings);
+            Ok(findings.into_report(FileKind::Excel, None))
         }
     }
 }
