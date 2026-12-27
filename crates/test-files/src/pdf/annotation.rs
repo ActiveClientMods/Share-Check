@@ -11,13 +11,30 @@ pub enum Annotation {
     Redact(Box),
     /// A mark for two parts of the text inside a larger rectangle, which comes first.
     RedactParts(Box, [Box; 2]),
+    /// Something with a text that belongs to it.
+    Comment {
+        /// Where it lies.
+        area: Box,
+        /// Its kind as PDF files name it, such as `Text` for a sticky note.
+        kind: &'static str,
+        /// The text.
+        text: &'static str,
+        /// Who wrote it. It can be empty.
+        author: &'static str,
+    },
+    /// A file that hangs on the page, with its name.
+    File(Box, &'static str),
 }
 
 impl Annotation {
     /// Returns where it lies on the page.
     pub(super) fn area(self) -> Box {
         match self {
-            Self::Square(area, _) | Self::Redact(area) | Self::RedactParts(area, _) => area,
+            Self::Square(area, _)
+            | Self::Redact(area)
+            | Self::RedactParts(area, _)
+            | Self::File(area, _)
+            | Self::Comment { area, .. } => area,
         }
     }
 }

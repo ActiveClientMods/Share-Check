@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::error::CheckError;
-use crate::pdf::{CoveredText, PdfDocument};
+use crate::pdf::{AttachedFiles, Comments, CoveredText, PdfDocument};
 use crate::report::Findings;
 
 /// One kind of check on one kind of document.
@@ -27,10 +27,14 @@ pub trait Check<D>: Sync {
 pub enum CheckId {
     /// Text under bars, other shapes and images, or only marked for removal.
     CoveredText,
+    /// Comments, also those behind highlights and drawings.
+    Comments,
+    /// Files inside the file.
+    AttachedFiles,
 }
 
 /// The checks of PDF documents.
-pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] = &[&CoveredText];
+pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] = &[&CoveredText, &Comments, &AttachedFiles];
 
 /// Runs `checks` on `document` and returns what they found.
 ///

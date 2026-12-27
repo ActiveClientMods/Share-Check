@@ -26,7 +26,7 @@
 
   const { findings, pageCount, selection, drawPage }: Props = $props();
   const page = $derived(Math.min(selection.page, pageCount));
-  const onPage = $derived(findings.filter(({ place }) => place.page === page));
+  const onPage = $derived(findings.filter(({ place }) => place.kind === "page" && place.page === page));
 
   /** Where the browser finds the picture, `failed`, or nothing while it is drawn. */
   let picture = $state<string>();

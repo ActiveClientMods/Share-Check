@@ -12,6 +12,8 @@ export const FILE_KINDS: Readonly<Record<FileKind, () => string>> = {
 /** Says what each check looks for. */
 export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   coveredText: m.checkCoveredText,
+  comments: m.checkComments,
+  attachedFiles: m.checkAttachedFiles,
 };
 
 /** Says what was not checked. */

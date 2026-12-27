@@ -17,4 +17,4 @@ area: PageArea,
 /**
  * How large the page is.
  */
-pageSize: PageSize, };
+pageSize: PageSize, } | { "kind": "document" };

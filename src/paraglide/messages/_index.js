@@ -3,14 +3,19 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 
 /** @typedef {import('../runtime.js').LocalizedString} LocalizedString */
 /** @typedef {{}} Addfiles1Inputs */
+/** @typedef {{}} Adviceattachedfiles2Inputs */
+/** @typedef {{}} Advicecomments1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
 /** @typedef {{}} Checkallagain2Inputs */
+/** @typedef {{}} Checkattachedfiles2Inputs */
+/** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
+/** @typedef {{ author: NonNullable<unknown> }} Commentby1Inputs */
 /** @typedef {{}} CopyInputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfiles1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfindings1Inputs */
@@ -52,6 +57,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{ page: NonNullable<unknown>, pageCount: NonNullable<unknown> }} Pageof1Inputs */
 /** @typedef {{}} PagesInputs */
 /** @typedef {{ page: NonNullable<unknown> }} Pictureofpage2Inputs */
+/** @typedef {{}} Placedocument1Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
@@ -67,6 +73,9 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Statenotchecked2Inputs */
 /** @typedef {{}} Statenothingfound2Inputs */
 /** @typedef {{}} SummaryInputs */
+/** @typedef {{}} Titleattachedfiles2Inputs */
+/** @typedef {{}} Titlecomments1Inputs */
+/** @typedef {{}} Unnamedfile1Inputs */
 import * as __en from "./en.js"
 import * as __de from "./de.js"
 /**
@@ -84,6 +93,36 @@ const addfiles1 = /** @type {((inputs?: Addfiles1Inputs, options?: { locale?: "e
 	return __en.addfiles1(inputs)
 });
 export { addfiles1 as "addFiles" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file gets these files too. Remove them in your PDF program if they are not meant for others." |
+*
+* @param {Adviceattachedfiles2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceattachedfiles2 = /** @type {((inputs?: Adviceattachedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceattachedfiles2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceattachedfiles2(inputs)
+	return __en.adviceattachedfiles2(inputs)
+});
+export { adviceattachedfiles2 as "adviceAttachedFiles" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can read them. Delete them in your PDF program if they are not meant for others." |
+*
+* @param {Advicecomments1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicecomments1 = /** @type {((inputs?: Advicecomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicecomments1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicecomments1(inputs)
+	return __en.advicecomments1(inputs)
+});
+export { advicecomments1 as "adviceComments" }
 /**
 * | output |
 * | --- |
@@ -162,6 +201,36 @@ export { checkallagain2 as "checkAllAgain" }
 /**
 * | output |
 * | --- |
+* | "Attached files" |
+*
+* @param {Checkattachedfiles2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkattachedfiles2 = /** @type {((inputs?: Checkattachedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkattachedfiles2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkattachedfiles2(inputs)
+	return __en.checkattachedfiles2(inputs)
+});
+export { checkattachedfiles2 as "checkAttachedFiles" }
+/**
+* | output |
+* | --- |
+* | "Comments" |
+*
+* @param {Checkcomments1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkcomments1 = /** @type {((inputs?: Checkcomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkcomments1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkcomments1(inputs)
+	return __en.checkcomments1(inputs)
+});
+export { checkcomments1 as "checkComments" }
+/**
+* | output |
+* | --- |
 * | "Covered text" |
 *
 * @param {Checkcoveredtext2Inputs} inputs
@@ -203,6 +272,21 @@ const choosefiles1 = /** @type {((inputs?: Choosefiles1Inputs, options?: { local
 	return __en.choosefiles1(inputs)
 });
 export { choosefiles1 as "chooseFiles" }
+/**
+* | output |
+* | --- |
+* | "By {author}" |
+*
+* @param {Commentby1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const commentby1 = /** @type {((inputs: Commentby1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Commentby1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.commentby1(inputs)
+	return __en.commentby1(inputs)
+});
+export { commentby1 as "commentBy" }
 /**
 * | output |
 * | --- |
@@ -819,6 +903,21 @@ export { pictureofpage2 as "pictureOfPage" }
 /**
 * | output |
 * | --- |
+* | "Whole document" |
+*
+* @param {Placedocument1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placedocument1 = /** @type {((inputs?: Placedocument1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placedocument1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placedocument1(inputs)
+	return __en.placedocument1(inputs)
+});
+export { placedocument1 as "placeDocument" }
+/**
+* | output |
+* | --- |
 * | "{left} mm from the left, {top} mm from the top" |
 *
 * @param {Placeonpage2Inputs} inputs
@@ -1041,3 +1140,48 @@ export const summary = /** @type {((inputs?: SummaryInputs, options?: { locale?:
 	if (locale === "de") return __de.summary(inputs)
 	return __en.summary(inputs)
 });
+/**
+* | output |
+* | --- |
+* | "Attached files" |
+*
+* @param {Titleattachedfiles2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleattachedfiles2 = /** @type {((inputs?: Titleattachedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleattachedfiles2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleattachedfiles2(inputs)
+	return __en.titleattachedfiles2(inputs)
+});
+export { titleattachedfiles2 as "titleAttachedFiles" }
+/**
+* | output |
+* | --- |
+* | "Comments" |
+*
+* @param {Titlecomments1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlecomments1 = /** @type {((inputs?: Titlecomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlecomments1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlecomments1(inputs)
+	return __en.titlecomments1(inputs)
+});
+export { titlecomments1 as "titleComments" }
+/**
+* | output |
+* | --- |
+* | "A file without a name" |
+*
+* @param {Unnamedfile1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const unnamedfile1 = /** @type {((inputs?: Unnamedfile1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Unnamedfile1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.unnamedfile1(inputs)
+	return __en.unnamedfile1(inputs)
+});
+export { unnamedfile1 as "unnamedFile" }

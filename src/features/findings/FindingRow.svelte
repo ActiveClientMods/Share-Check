@@ -1,7 +1,8 @@
-<!-- One finding: its text, and its place as a button that shows it on the page. -->
+<!-- One finding: its text, and its place. A place on a page is a button that shows it there. -->
 <script lang="ts">
   import type { Finding } from "../../backend/generated/Finding";
   import { m } from "../../paraglide/messages";
+  import { revealedText } from "./groups";
 
   /** What it needs. */
   interface Props {
@@ -14,7 +15,7 @@
   }
 
   const { finding, isSelected, onselect }: Props = $props();
-  const { page, area } = $derived(finding.place);
+  const { place } = $derived(finding);
   let row = $state<HTMLElement>();
 
   $effect(() => {
@@ -23,11 +24,20 @@
 </script>
 
 <li bind:this={row} class={{ "is-selected": isSelected }}>
-  <q>{finding.text}</q>
-  <button type="button" aria-pressed={isSelected} title={m.showOnPage()} onclick={onselect}>
-    {m.placePage({ page })}
-    <small>{m.placeOnPage({ left: Math.round(area.left), top: Math.round(area.top) })}</small>
-  </button>
+  <div>
+    <q>{revealedText(finding)}</q>
+    {#if finding.kind === "comment" && finding.author}
+      <small>{m.commentBy({ author: finding.author })}</small>
+    {/if}
+  </div>
+  {#if place.kind === "page"}
+    <button type="button" aria-pressed={isSelected} title={m.showOnPage()} onclick={onselect}>
+      {m.placePage({ page: place.page })}
+      <small>{m.placeOnPage({ left: Math.round(place.area.left), top: Math.round(place.area.top) })}</small>
+    </button>
+  {:else}
+    <p>{m.placeDocument()}</p>
+  {/if}
 </li>
 
 <style>
@@ -47,15 +57,25 @@
     background: var(--selected);
   }
 
-  q {
-    padding: var(--space-1) 0;
-    font: var(--type-file);
+  div,
+  p,
+  button {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  div {
+    padding-inline: 0;
     overflow-wrap: anywhere;
+  }
+
+  q {
+    font: var(--type-file);
     quotes: none;
+    /* Comments can have several lines */
+    white-space: pre-line;
   }
 
   button {
-    padding: var(--space-1) var(--space-2);
     border: 0;
     border-radius: var(--radius-inner);
     background: none;
@@ -68,8 +88,8 @@
     background: var(--hover);
   }
 
-  button:focus-visible {
-    outline-offset: -2px;
+  p {
+    color: var(--text-muted);
   }
 
   small {
@@ -83,7 +103,7 @@
       grid-template-columns: 1fr;
     }
 
-    q,
+    p,
     button {
       padding-inline: 0;
     }

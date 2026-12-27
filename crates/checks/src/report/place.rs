@@ -21,6 +21,8 @@ pub enum Place {
         /// How large the page is.
         page_size: PageSize,
     },
+    /// It belongs to the document as a whole.
+    Document,
 }
 
 /// A rectangle on a page as viewers show it, in millimetres from its upper left corner.

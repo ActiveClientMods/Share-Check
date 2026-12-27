@@ -1,16 +1,15 @@
 //! Marks for removal that were never applied.
 
 use hayro_interpret::kurbo::{Affine, Point, Rect};
-use hayro_syntax::object::{Array, Dict, Name, Rect as PdfRect};
+use hayro_syntax::object::{Array, Dict, Name};
 use hayro_syntax::page::Page;
+
+use crate::pdf::on_page::{annotations, rectangle};
 
 /// Returns the areas of a page that are marked for removal. `to_page` leads to its upper left corner.
 pub fn marks(page: &Page<'_>, to_page: Affine) -> Vec<Rect> {
-    let Some(annotations) = page.raw().get::<Array<'_>>(b"Annots") else {
-        return Vec::new();
-    };
-    annotations
-        .filter_iter::<Dict<'_>>()
+    annotations(page)
+        .into_iter()
         .filter(|annotation| {
             annotation
                 .get::<Name<'_>>(b"Subtype")
@@ -30,11 +29,7 @@ fn areas(annotation: &Dict<'_>) -> Vec<Rect> {
     // Each area is a list of its four corners, as x and y
     let (quads, _) = numbers.as_chunks::<8>();
     if quads.is_empty() {
-        return annotation
-            .get::<PdfRect>(b"Rect")
-            .map(|area| Rect::new(area.x0, area.y0, area.x1, area.y1))
-            .into_iter()
-            .collect();
+        return rectangle(annotation).into_iter().collect();
     }
     quads.iter().map(around).collect()
 }

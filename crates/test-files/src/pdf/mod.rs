@@ -8,5 +8,5 @@ mod shared;
 
 pub use annotation::Annotation;
 pub use bomb::bomb;
-pub use file::{build, build_with_layers};
+pub use file::{Document, build};
 pub use page::{Box, Page};
