@@ -4,6 +4,7 @@
 /** @typedef {{}} Adviceattachedfiles2Inputs */
 /** @typedef {{}} Advicecomments1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
+/** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
@@ -11,6 +12,7 @@
 /** @typedef {{}} Checkattachedfiles2Inputs */
 /** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
+/** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
 /** @typedef {{ author: NonNullable<unknown> }} Commentby1Inputs */
@@ -43,6 +45,7 @@
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
+/** @typedef {{}} Gapunreadableproperties2Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
 /** @typedef {{}} Nextpage1Inputs */
@@ -61,6 +64,15 @@
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
+/** @typedef {{}} Propertyauthor1Inputs */
+/** @typedef {{}} Propertychanged1Inputs */
+/** @typedef {{}} Propertycompany1Inputs */
+/** @typedef {{}} Propertycreated1Inputs */
+/** @typedef {{}} Propertykeywords1Inputs */
+/** @typedef {{}} Propertymanager1Inputs */
+/** @typedef {{}} Propertyprogram1Inputs */
+/** @typedef {{}} Propertysubject1Inputs */
+/** @typedef {{}} Propertytitle1Inputs */
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
@@ -73,6 +85,7 @@
 /** @typedef {{}} SummaryInputs */
 /** @typedef {{}} Titleattachedfiles2Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
+/** @typedef {{}} Titleproperties1Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
 import * as __paraglideRegistry from "../registry.js"
 
@@ -91,6 +104,10 @@ export const advicecomments1 = /** @type {(inputs: Advicecomments1Inputs) => Loc
 
 export const advicecoveredtext2 = /** @type {(inputs: Advicecoveredtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Der Text steckt noch in der Datei, und jeder kann ihn herauskopieren. Im Original löschen und die Datei neu erstellen.`)
+};
+
+export const adviceproperties1 = /** @type {(inputs: Adviceproperties1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie nachsehen. Das PDF-Programm kann sie entfernen.`)
 };
 
 export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inputs) => LocalizedString} */ () => {
@@ -119,6 +136,10 @@ export const checkcomments1 = /** @type {(inputs: Checkcomments1Inputs) => Local
 
 export const checkcoveredtext2 = /** @type {(inputs: Checkcoveredtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Verdeckter Text`)
+};
+
+export const checkproperties1 = /** @type {(inputs: Checkproperties1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Dokumenteigenschaften`)
 };
 
 export const checked = /** @type {(inputs: CheckedInputs) => LocalizedString} */ (i) => {
@@ -255,6 +276,10 @@ export const gapunreadablefonts2 = /** @type {(inputs: Gapunreadablefonts2Inputs
 	return /** @type {LocalizedString} */ (`Text in einer Schrift, die nicht lesbar ist`)
 };
 
+export const gapunreadableproperties2 = /** @type {(inputs: Gapunreadableproperties2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Beschädigte Dokumenteigenschaften`)
+};
+
 export const keydelete1 = /** @type {(inputs: Keydelete1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Entf`)
 };
@@ -330,6 +355,42 @@ export const progressrunning1 = /** @type {(inputs: Progressrunning1Inputs) => L
 	return /** @type {LocalizedString} */ ("progressRunning");
 };
 
+export const propertyauthor1 = /** @type {(inputs: Propertyauthor1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Autor`)
+};
+
+export const propertychanged1 = /** @type {(inputs: Propertychanged1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Geändert`)
+};
+
+export const propertycompany1 = /** @type {(inputs: Propertycompany1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Firma`)
+};
+
+export const propertycreated1 = /** @type {(inputs: Propertycreated1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Erstellt`)
+};
+
+export const propertykeywords1 = /** @type {(inputs: Propertykeywords1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Stichwörter`)
+};
+
+export const propertymanager1 = /** @type {(inputs: Propertymanager1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Vorgesetzte Person`)
+};
+
+export const propertyprogram1 = /** @type {(inputs: Propertyprogram1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Programm`)
+};
+
+export const propertysubject1 = /** @type {(inputs: Propertysubject1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Thema`)
+};
+
+export const propertytitle1 = /** @type {(inputs: Propertytitle1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Titel`)
+};
+
 export const removeallfiles2 = /** @type {(inputs: Removeallfiles2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Alle aus der Liste entfernen`)
 };
@@ -376,6 +437,10 @@ export const titleattachedfiles2 = /** @type {(inputs: Titleattachedfiles2Inputs
 
 export const titlecomments1 = /** @type {(inputs: Titlecomments1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Kommentare`)
+};
+
+export const titleproperties1 = /** @type {(inputs: Titleproperties1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Dokumenteigenschaften`)
 };
 
 export const unnamedfile1 = /** @type {(inputs: Unnamedfile1Inputs) => LocalizedString} */ () => {

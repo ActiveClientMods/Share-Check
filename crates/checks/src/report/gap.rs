@@ -14,6 +14,8 @@ pub enum Gap {
     HiddenLayers,
     /// Text in a font that can't be read.
     UnreadableFonts,
+    /// Properties of the document that are damaged.
+    UnreadableProperties,
     /// More findings than a report holds. They matter less than those in it, or as much.
     FurtherFindings,
 }

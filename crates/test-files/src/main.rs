@@ -17,6 +17,7 @@ fn main() -> io::Result<()> {
     fs::create_dir_all(&folder)?;
     fs::write(folder.join("covered-name.pdf"), covered_name())?;
     fs::write(folder.join("comment.pdf"), comment())?;
+    fs::write(folder.join("properties.pdf"), properties())?;
     fs::write(folder.join("clean.pdf"), clean())?;
     fs::write(folder.join("bomb.pdf"), bomb()?)?;
     fs::write(folder.join("damaged.pdf"), &clean()[..40])
@@ -44,6 +45,18 @@ fn comment() -> Vec<u8> {
             author: "Erika Muster",
         });
     Document::new(vec![page]).attach("prices.xlsx").build()
+}
+
+/// Returns a document that says who made it, with what and when.
+fn properties() -> Vec<u8> {
+    Document::new(vec![Page::new().text(72.0, 700.0, "Invented overview")])
+        .info("Title", "Offer, second try")
+        .info("Author", "Erika Muster")
+        .info("Company", "Muster GmbH")
+        .info("Creator", "Invented Writer 7")
+        .info("CreationDate", "D:20261227100300+01'00'")
+        .info("Project", "Bluebird")
+        .build()
 }
 
 /// Returns a document without anything hidden.

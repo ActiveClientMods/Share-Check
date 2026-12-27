@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::error::CheckError;
-use crate::pdf::{AttachedFiles, Comments, CoveredText, PdfDocument};
+use crate::pdf::{AttachedFiles, Comments, CoveredText, PdfDocument, Properties};
 use crate::report::Findings;
 
 /// One kind of check on one kind of document.
@@ -31,10 +31,13 @@ pub enum CheckId {
     Comments,
     /// Files inside the file.
     AttachedFiles,
+    /// The properties of the document, such as its author.
+    Properties,
 }
 
 /// The checks of PDF documents.
-pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] = &[&CoveredText, &Comments, &AttachedFiles];
+pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] =
+    &[&CoveredText, &Comments, &AttachedFiles, &Properties];
 
 /// Runs `checks` on `document` and returns what they found.
 ///

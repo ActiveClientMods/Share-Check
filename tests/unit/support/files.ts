@@ -6,6 +6,7 @@
 import type { Cover } from "../../../src/backend/generated/Cover";
 import type { Finding } from "../../../src/backend/generated/Finding";
 import type { Outcome } from "../../../src/backend/generated/Outcome";
+import type { PropertyName } from "../../../src/backend/generated/PropertyName";
 
 /**
  * Returns a finding on a page of 200 by 300 mm.
@@ -49,6 +50,23 @@ export function comment(text: string, author: string): Finding {
  */
 export function attachedFile(name: string | null): Finding {
   return { kind: "attachedFile", name, severity: "medium", place: { kind: "document" } };
+}
+
+/**
+ * Returns a property of the document.
+ *
+ * @param name - What it tells. An author matters more than the others.
+ * @param value - Its value.
+ * @returns The finding.
+ */
+export function property(name: PropertyName, value: string): Finding {
+  return {
+    kind: "property",
+    name,
+    value,
+    severity: name === "author" ? "medium" : "low",
+    place: { kind: "document" },
+  };
 }
 
 /**

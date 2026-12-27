@@ -3,4 +3,4 @@
 /**
  * How much a finding matters. Findings are shown in this order.
  */
-export type Severity = "high" | "medium";
+export type Severity = "high" | "medium" | "low";

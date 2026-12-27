@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { fireEvent, render, within } from "@testing-library/svelte";
 import ReportDetails from "../../../../src/features/findings/ReportDetails.svelte";
 import { Selection } from "../../../../src/features/findings/selection.svelte";
-import { attachedFile, comment, coveredText } from "../../support/files";
+import { attachedFile, comment, coveredText, property } from "../../support/files";
 
 describe("Given the report of a file", () => {
   describe("When it has findings with two problems", () => {
@@ -88,6 +88,32 @@ describe("Given the report of a file", () => {
       ]);
       expect(files.getAllByText("Whole document")).toHaveLength(2);
       expect(files.queryByRole("button")).toBeNull();
+    });
+  });
+
+  describe("When it has properties of the document", () => {
+    test("Then each says what it is, with the name from the file for unusual ones", () => {
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "pdf",
+          pageCount: 2,
+          findings: [
+            property("author", "Erika Muster"),
+            property("program", "Invented Writer 7"),
+            property({ custom: "Project" }, "Bluebird"),
+          ],
+          checked: ["properties"],
+          notChecked: [],
+        },
+        selection: new Selection([]),
+      });
+
+      const rows = within(getByRole("region", { name: "Document properties" })).getAllByRole("listitem");
+      expect(rows.map((row) => [row.querySelector("q")?.textContent, row.querySelector("p")?.textContent])).toEqual([
+        ["Erika Muster", "Author"],
+        ["Invented Writer 7", "Program"],
+        ["Bluebird", "Project"],
+      ]);
     });
   });
 });

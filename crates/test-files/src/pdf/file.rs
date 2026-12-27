@@ -37,6 +37,10 @@ pub struct Document {
     attached: Vec<&'static str>,
     /// Whether the list of attached files leads back to itself.
     has_endless_list: bool,
+    /// The names and values in the older list of properties.
+    info: Vec<(&'static str, &'static str)>,
+    /// The newer list of properties, which is XML.
+    xmp: Option<String>,
 }
 
 impl Document {
@@ -70,6 +74,20 @@ impl Document {
         self
     }
 
+    /// Adds a property to the older list.
+    #[must_use]
+    pub fn info(mut self, name: &'static str, value: &'static str) -> Self {
+        self.info.push((name, value));
+        self
+    }
+
+    /// Adds the newer list of properties with this XML.
+    #[must_use]
+    pub fn xmp(mut self, packet: impl Into<String>) -> Self {
+        self.xmp = Some(packet.into());
+        self
+    }
+
     /// Returns the bytes of the file.
     #[must_use]
     pub fn build(self) -> Vec<u8> {
@@ -91,8 +109,23 @@ impl Document {
             write_file_list(&mut pdf, list, &attached, self.has_endless_list);
         }
 
+        if !self.info.is_empty() {
+            let mut info = pdf.document_info(numbers.next());
+            for (name, value) in self.info {
+                info.pair(Name(name.as_bytes()), TextStr(value));
+            }
+        }
+        let xmp = self.xmp.map(|packet| {
+            let id = numbers.next();
+            pdf.metadata(id, packet.as_bytes());
+            id
+        });
+
         let mut writer = pdf.catalog(catalog);
         writer.pages(tree);
+        if let Some(xmp) = xmp {
+            writer.metadata(xmp);
+        }
         if let Some(layer) = layer {
             let mut layers = writer.insert(Name(b"OCProperties")).dict();
             layers.insert(Name(b"OCGs")).array().item(layer);

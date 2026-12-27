@@ -13,7 +13,7 @@ export interface FileState {
   /** The icon in front of them. */
   readonly icon: Component;
   /** The colour of both. */
-  readonly tone: "muted" | "danger" | "warning";
+  readonly tone: "muted" | "danger" | "warning" | "info";
 }
 
 /**
