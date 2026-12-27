@@ -22,7 +22,7 @@
 
 A black bar in a PDF often only lies on top of the text. A Word file remembers what was deleted, and a photo knows where it was taken. Share Check shows such things and their exact place, so they can be removed before the file is sent.
 
-The current version is a trial before 1.0.0. [Installing Share Check](docs/install.md) says how to get it.
+[Installing Share Check](docs/install.md) says how to get it.
 
 ## What it finds
 
