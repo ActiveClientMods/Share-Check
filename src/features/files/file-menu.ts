@@ -2,6 +2,7 @@ import type { MenuGroup } from "../../components/menu";
 import { m } from "../../paraglide/messages";
 import type { FileList } from "../../state/file-list.svelte";
 import type { FileActions } from "../../state/window-state";
+import { resultText } from "./result-text";
 
 /** What the user clicked with the right button. */
 export interface MenuTarget {
@@ -29,6 +30,9 @@ export function fileMenu(
     text ? [{ text: m.copy(), action: () => void navigator.clipboard.writeText(text) }] : [],
     isFile && selected
       ? [
+          ...(selected.outcome
+            ? [{ text: m.copyResult(), action: () => void navigator.clipboard.writeText(resultText(selected)) }]
+            : []),
           {
             text: m.checkAgain(),
             action: () => {

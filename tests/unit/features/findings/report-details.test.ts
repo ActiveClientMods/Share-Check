@@ -229,7 +229,7 @@ describe("Given the report of a file", () => {
 
       expect(getByRole("region", { name: "Hidden slides" }).textContent).toMatch(/Margin 42\s*Slide 3\s*“Prices”\s*$/);
       expect(getByRole("region", { name: "Hidden objects on slides" }).textContent).toMatch(
-        /An object without readable text\s*Slide 3\s*“Prices”\s*Photo 5/,
+        /An object without readable text\s+Slide 3\s+“Prices”\s+Photo 5/,
       );
       expect(getByRole("region", { name: "Objects beside a slide" }).textContent).toMatch(
         /Ask Erika\s*Slide 3\s*Box 2/,

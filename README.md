@@ -39,7 +39,7 @@ A black bar in a PDF often only lies on top of the text. A Word file remembers w
 
 - <img src="docs/images/icons/mouse-pointer-click.svg" width="18" height="18" align="absmiddle" alt=""> **Three ways in:** drop files on the window, choose them, or right-click them in Explorer
 - <img src="docs/images/icons/scan-text.svg" width="18" height="18" align="absmiddle" alt=""> **The exact place:** the page, paragraph, cell or line of each finding. PDF pages are shown with a frame around what was found
-- <img src="docs/images/icons/eye-off.svg" width="18" height="18" align="absmiddle" alt=""> **Secrets stay masked** until you choose to see one
+- <img src="docs/images/icons/eye-off.svg" width="18" height="18" align="absmiddle" alt=""> **Secrets stay masked** until you choose to see one. The result can be copied as text, and there they are always masked
 - <img src="docs/images/icons/keyboard.svg" width="18" height="18" align="absmiddle" alt=""> **Works with the keyboard,** in light and dark mode
 - <img src="docs/images/icons/languages.svg" width="18" height="18" align="absmiddle" alt=""> **English and German,** as Windows is or as you choose
 

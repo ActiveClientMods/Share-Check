@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, mock, test } from "bun:test";
-import { fireEvent, render } from "@testing-library/svelte";
+import { afterEach, describe, expect, mock, spyOn, test } from "bun:test";
+import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import FileResult from "../../../../src/features/files/FileResult.svelte";
+import { logReport } from "../../support/files";
 import { getLocale, overwriteGetLocale } from "../../../../src/paraglide/runtime";
 
 const usualLocale = getLocale;
@@ -21,6 +22,27 @@ describe("Given a file that was added", () => {
 
       expect(getByRole("article").getAttribute("aria-busy")).toBe("true");
       expect(getByText("Checking")).toBeTruthy();
+    });
+  });
+
+  describe("When its result is copied", () => {
+    test("Then the text is in the clipboard, and it says so", async () => {
+      const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+      const { getByRole } = render(FileResult, {
+        file: { number: 0, name: "server.log", outcome: logReport() },
+        checkAgain: mock(),
+        drawPage: mock(),
+        revealSecret: mock(),
+      });
+      expect(getByRole("status").textContent).toBe("");
+
+      await fireEvent.click(getByRole("button", { name: "Copy result" }));
+
+      expect(write.mock.calls[0]?.[0]).toStartWith("server.log\n");
+      await waitFor(() => {
+        expect(getByRole("status").textContent).toBe("Copied");
+      });
+      write.mockRestore();
     });
   });
 

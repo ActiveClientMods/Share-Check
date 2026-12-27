@@ -58,6 +58,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{ author: NonNullable<unknown> }} Commentby1Inputs */
 /** @typedef {{}} CoordinatesInputs */
 /** @typedef {{}} CopyInputs */
+/** @typedef {{}} Copyresult1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfiles1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfindings1Inputs */
 /** @typedef {{}} Coverdarkshape2Inputs */
@@ -176,6 +177,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
+/** @typedef {{}} Resultcopied1Inputs */
 /** @typedef {{}} Searchpersonaldata2Inputs */
 /** @typedef {{}} Searchpersonaldataexplanation3Inputs */
 /** @typedef {{}} Showonpage2Inputs */
@@ -1058,6 +1060,21 @@ export const copy = /** @type {((inputs?: CopyInputs, options?: { locale?: "en" 
 	if (locale === "de") return __de.copy(inputs)
 	return __en.copy(inputs)
 });
+/**
+* | output |
+* | --- |
+* | "Copy result" |
+*
+* @param {Copyresult1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const copyresult1 = /** @type {((inputs?: Copyresult1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Copyresult1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.copyresult1(inputs)
+	return __en.copyresult1(inputs)
+});
+export { copyresult1 as "copyResult" }
 /**
 * | countPlural | output |
 * | --- | --- |
@@ -2828,6 +2845,21 @@ const removenamedfile2 = /** @type {((inputs: Removenamedfile2Inputs, options?: 
 	return __en.removenamedfile2(inputs)
 });
 export { removenamedfile2 as "removeNamedFile" }
+/**
+* | output |
+* | --- |
+* | "Copied" |
+*
+* @param {Resultcopied1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const resultcopied1 = /** @type {((inputs?: Resultcopied1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Resultcopied1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.resultcopied1(inputs)
+	return __en.resultcopied1(inputs)
+});
+export { resultcopied1 as "resultCopied" }
 /**
 * | output |
 * | --- |

@@ -13,6 +13,8 @@
   "removeNamedFile": "{name} aus der Liste entfernen",
   "removeAllFiles": "Alle aus der Liste entfernen",
   "copy": "Kopieren",
+  "copyResult": "Ergebnis kopieren",
+  "resultCopied": "Kopiert",
   "keyDelete": "Entf",
   "countFiles": [
     {
