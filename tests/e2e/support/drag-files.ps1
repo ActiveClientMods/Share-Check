@@ -61,15 +61,18 @@ public sealed class DragSource : Form {
   protected override void OnShown(EventArgs e) {
     base.OnShown(e);
     Point start = PointToScreen(new Point(40, 40));
+    IntPtr source = Handle;
     // DoDragDrop blocks this thread until the mouse is let go, so another one moves it
-    var mouse = new Thread(() => Drag(start));
+    var mouse = new Thread(() => Drag(source, start));
     mouse.IsBackground = true;
     mouse.Start();
   }
 
-  void Drag(Point start) {
+  void Drag(IntPtr source, Point start) {
     Point before = Cursor.Position;
     SetWindowPos(target, InFront, 0, 0, 0, 0, KeepSizeAndPlace);
+    // On a small screen the target can lie over this window, and would get the click
+    SetWindowPos(source, InFront, 0, 0, 0, 0, KeepSizeAndPlace);
     Box box;
     GetWindowRect(target, out box);
     var end = new Point((box.Left + box.Right) / 2, (box.Top + box.Bottom) / 2);
