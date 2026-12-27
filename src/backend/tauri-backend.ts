@@ -1,3 +1,4 @@
+import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import type { Backend, Unsubscribe } from "./backend";
 import type { AddedFile } from "./generated/AddedFile";
@@ -27,5 +28,14 @@ export class TauriBackend implements Backend {
     return listen<FileChecked>("file-checked", ({ payload }) => {
       listener(payload);
     });
+  }
+
+  /**
+   * Says that the window listens now.
+   *
+   * @returns A promise that is done when the Rust part knows.
+   */
+  windowReady(): Promise<void> {
+    return invoke("window_ready");
   }
 }
