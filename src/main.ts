@@ -5,9 +5,16 @@
  */
 import { mount } from "svelte";
 import App from "./App.svelte";
+import { TauriBackend } from "./backend/tauri-backend";
+import { FileList } from "./state/file-list.svelte";
 import "./styles/base.css";
 
 const target = document.getElementById("app");
 if (!target) throw new Error("The page has no element for the app.");
 
-mount(App, { target });
+const backend = new TauriBackend();
+const fileList = new FileList();
+await backend.onFilesAdded((files) => {
+  fileList.add(files);
+});
+mount(App, { target, props: { fileList } });
