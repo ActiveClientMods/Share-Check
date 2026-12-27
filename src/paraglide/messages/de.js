@@ -2,7 +2,9 @@
 /** @typedef {import('../runtime.js').LocalizedString} LocalizedString */
 /** @typedef {{}} Addfiles1Inputs */
 /** @typedef {{}} Adviceattachedfiles2Inputs */
+/** @typedef {{}} Adviceauthorization1Inputs */
 /** @typedef {{}} Advicecomments1Inputs */
+/** @typedef {{}} Advicecookies1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Advicedeletedtext2Inputs */
 /** @typedef {{}} Adviceexternallinks2Inputs */
@@ -11,9 +13,12 @@
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Advicelocation1Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
+/** @typedef {{}} Advicepasswords1Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
+/** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Advicetokens1Inputs */
 /** @typedef {{}} Advicetrackedtext2Inputs */
 /** @typedef {{}} Adviceveryhiddensheets3Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
@@ -28,6 +33,7 @@
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checklocation1Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
+/** @typedef {{}} Checksecrets1Inputs */
 /** @typedef {{}} Checktrackedchanges2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
@@ -60,22 +66,28 @@
 /** @typedef {{}} Failureunsupported1Inputs */
 /** @typedef {{}} FilesInputs */
 /** @typedef {{}} Fittowidth2Inputs */
+/** @typedef {{ count: NonNullable<unknown> }} Furtherplaces1Inputs */
 /** @typedef {{}} Gapdatabehindimage3Inputs */
 /** @typedef {{}} Gapdataconnections2Inputs */
 /** @typedef {{}} Gapembeddedfiles2Inputs */
+/** @typedef {{}} Gapencodedcontent2Inputs */
 /** @typedef {{}} Gapfurtherfindings2Inputs */
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gapmakernotes2Inputs */
+/** @typedef {{}} Gappersonaldata2Inputs */
 /** @typedef {{}} Gappivotdata2Inputs */
 /** @typedef {{}} Gappressdata2Inputs */
 /** @typedef {{}} Gappreview1Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Gapunreadableproperties2Inputs */
+/** @typedef {{}} Hidesecret1Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindexcel1Inputs */
 /** @typedef {{}} Kindimage1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
+/** @typedef {{}} Kindtext1Inputs */
+/** @typedef {{}} Kindwebrequests2Inputs */
 /** @typedef {{}} Kindword1Inputs */
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
@@ -86,16 +98,25 @@
 /** @typedef {{}} Pagefailed1Inputs */
 /** @typedef {{ page: NonNullable<unknown>, pageCount: NonNullable<unknown> }} Pageof1Inputs */
 /** @typedef {{}} PagesInputs */
+/** @typedef {{}} Partaddress1Inputs */
+/** @typedef {{}} Partmessages1Inputs */
+/** @typedef {{}} Partrequestbody2Inputs */
+/** @typedef {{}} Partrequestheaders2Inputs */
+/** @typedef {{}} Partresponsebody2Inputs */
+/** @typedef {{}} Partresponseheaders2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Pictureofpage2Inputs */
 /** @typedef {{ heading: NonNullable<unknown> }} Placebelow1Inputs */
+/** @typedef {{ column: NonNullable<unknown> }} Placecolumn1Inputs */
 /** @typedef {{}} Placedocument1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeendnotes1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placefooter1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placefootnotes1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeheader1Inputs */
+/** @typedef {{ line: NonNullable<unknown> }} Placeline1Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeparagraph1Inputs */
+/** @typedef {{ number: NonNullable<unknown>, part: NonNullable<unknown> }} Placerequest1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Placesheet1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
@@ -129,13 +150,16 @@
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
 /** @typedef {{}} Showonpage2Inputs */
 /** @typedef {{}} Showpage1Inputs */
+/** @typedef {{}} Showsecret1Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
 /** @typedef {{}} Statenothingfound2Inputs */
 /** @typedef {{}} SummaryInputs */
 /** @typedef {{}} Titleattachedfiles2Inputs */
+/** @typedef {{}} Titleauthorization1Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
+/** @typedef {{}} Titlecookies1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
@@ -145,8 +169,12 @@
 /** @typedef {{}} Titleinsertedtext2Inputs */
 /** @typedef {{}} Titlelocation1Inputs */
 /** @typedef {{}} Titlemovedtext2Inputs */
+/** @typedef {{}} Titlepasswords1Inputs */
+/** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titletokens1Inputs */
 /** @typedef {{}} Titleveryhiddensheets3Inputs */
+/** @typedef {{ count: NonNullable<unknown> }} Uncountedplaces1Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
 import * as __paraglideRegistry from "../registry.js"
 
@@ -159,8 +187,16 @@ export const adviceattachedfiles2 = /** @type {(inputs: Adviceattachedfiles2Inpu
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, bekommt auch diese Dateien. Im PDF-Programm entfernen, wenn sie nicht für andere gedacht sind.`)
 };
 
+export const adviceauthorization1 = /** @type {(inputs: Adviceauthorization1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Sie beweisen, wer eine Anfrage gesendet hat. Andere können damit im selben Namen Anfragen senden. In der Datei ersetzen.`)
+};
+
 export const advicecomments1 = /** @type {(inputs: Advicecomments1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie lesen. Löschen, wenn sie nicht für andere gedacht sind.`)
+};
+
+export const advicecookies1 = /** @type {(inputs: Advicecookies1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ein Cookie kann jemanden angemeldet halten. Andere können die Website dann im selben Namen nutzen. Die Werte ersetzen oder vor dem Senden von der Website abmelden.`)
 };
 
 export const advicecoveredtext2 = /** @type {(inputs: Advicecoveredtext2Inputs) => LocalizedString} */ () => {
@@ -195,8 +231,16 @@ export const adviceofficeproperties2 = /** @type {(inputs: Adviceofficepropertie
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie nachsehen. Zum Entfernen Datei, Informationen und dann Auf Probleme überprüfen wählen.`)
 };
 
+export const advicepasswords1 = /** @type {(inputs: Advicepasswords1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie benutzen. In der Datei ersetzen, zum Beispiel durch ***, und ändern, falls sie schon jemand bekommen hat.`)
+};
+
 export const advicephotoproperties2 = /** @type {(inputs: Advicephotoproperties2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie nachsehen. Im Explorer Eigenschaften und dann Details öffnen und Eigenschaften und persönliche Informationen entfernen wählen.`)
+};
+
+export const adviceprivatekeys2 = /** @type {(inputs: Adviceprivatekeys2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Wer den Schlüssel hat, kann sich als sein Besitzer ausgeben. Aus der Datei löschen und einen neuen erstellen, falls ihn schon jemand bekommen hat.`)
 };
 
 export const adviceproperties1 = /** @type {(inputs: Adviceproperties1Inputs) => LocalizedString} */ () => {
@@ -205,6 +249,10 @@ export const adviceproperties1 = /** @type {(inputs: Adviceproperties1Inputs) =>
 
 export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Der Text ist nur markiert. Die Markierungen im PDF-Programm anwenden, dann ist er weg.`)
+};
+
+export const advicetokens1 = /** @type {(inputs: Advicetokens1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Wer ein Token hat, kann den Dienst damit nutzen. In der Datei ersetzen und sperren, falls es schon jemand bekommen hat.`)
 };
 
 export const advicetrackedtext2 = /** @type {(inputs: Advicetrackedtext2Inputs) => LocalizedString} */ () => {
@@ -261,6 +309,10 @@ export const checklocation1 = /** @type {(inputs: Checklocation1Inputs) => Local
 
 export const checkproperties1 = /** @type {(inputs: Checkproperties1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Eigenschaften`)
+};
+
+export const checksecrets1 = /** @type {(inputs: Checksecrets1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Passwörter, Tokens, Cookies, Anmelde-Header und private Schlüssel`)
 };
 
 export const checktrackedchanges2 = /** @type {(inputs: Checktrackedchanges2Inputs) => LocalizedString} */ () => {
@@ -397,6 +449,13 @@ export const fittowidth2 = /** @type {(inputs: Fittowidth2Inputs) => LocalizedSt
 	return /** @type {LocalizedString} */ (`An Breite anpassen`)
 };
 
+export const furtherplaces1 = /** @type {(inputs: Furtherplaces1Inputs) => LocalizedString} */ (i) => {
+	const countPlural = __paraglideRegistry.plural("de", i?.count, {}, true);
+	if (countPlural === "one") return /** @type {LocalizedString} */ (`${i?.count} weitere Stelle`);
+	if (countPlural === "other") return /** @type {LocalizedString} */ (`${i?.count} weitere Stellen`);
+	return /** @type {LocalizedString} */ ("furtherPlaces");
+};
+
 export const gapdatabehindimage3 = /** @type {(inputs: Gapdatabehindimage3Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Daten hinter dem Ende des Bildes, etwa ein Video`)
 };
@@ -409,6 +468,10 @@ export const gapembeddedfiles2 = /** @type {(inputs: Gapembeddedfiles2Inputs) =>
 	return /** @type {LocalizedString} */ (`Dateien in der Datei`)
 };
 
+export const gapencodedcontent2 = /** @type {(inputs: Gapencodedcontent2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Inhalte, die in Base64 geschrieben sind`)
+};
+
 export const gapfurtherfindings2 = /** @type {(inputs: Gapfurtherfindings2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Funde nach den ersten 1000`)
 };
@@ -419,6 +482,10 @@ export const gaphiddenlayers2 = /** @type {(inputs: Gaphiddenlayers2Inputs) => L
 
 export const gapmakernotes2 = /** @type {(inputs: Gapmakernotes2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Notizen, die nur der Kamerahersteller lesen kann`)
+};
+
+export const gappersonaldata2 = /** @type {(inputs: Gappersonaldata2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Namen, Adressen und andere Daten über Personen`)
 };
 
 export const gappivotdata2 = /** @type {(inputs: Gappivotdata2Inputs) => LocalizedString} */ () => {
@@ -445,6 +512,10 @@ export const gapunreadableproperties2 = /** @type {(inputs: Gapunreadablepropert
 	return /** @type {LocalizedString} */ (`Beschädigte Eigenschaften`)
 };
 
+export const hidesecret1 = /** @type {(inputs: Hidesecret1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Verbergen`)
+};
+
 export const keydelete1 = /** @type {(inputs: Keydelete1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Entf`)
 };
@@ -459,6 +530,14 @@ export const kindimage1 = /** @type {(inputs: Kindimage1Inputs) => LocalizedStri
 
 export const kindpdf1 = /** @type {(inputs: Kindpdf1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`PDF-Dokument`)
+};
+
+export const kindtext1 = /** @type {(inputs: Kindtext1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Protokoll oder anderer Text`)
+};
+
+export const kindwebrequests2 = /** @type {(inputs: Kindwebrequests2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Aufgezeichnete Webanfragen (HAR)`)
 };
 
 export const kindword1 = /** @type {(inputs: Kindword1Inputs) => LocalizedString} */ () => {
@@ -501,12 +580,40 @@ export const pages = /** @type {(inputs: PagesInputs) => LocalizedString} */ () 
 	return /** @type {LocalizedString} */ (`Seiten`)
 };
 
+export const partaddress1 = /** @type {(inputs: Partaddress1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Adresse`)
+};
+
+export const partmessages1 = /** @type {(inputs: Partmessages1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Nachrichten`)
+};
+
+export const partrequestbody2 = /** @type {(inputs: Partrequestbody2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`gesendeter Inhalt`)
+};
+
+export const partrequestheaders2 = /** @type {(inputs: Partrequestheaders2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`gesendete Header`)
+};
+
+export const partresponsebody2 = /** @type {(inputs: Partresponsebody2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Inhalt der Antwort`)
+};
+
+export const partresponseheaders2 = /** @type {(inputs: Partresponseheaders2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Header der Antwort`)
+};
+
 export const pictureofpage2 = /** @type {(inputs: Pictureofpage2Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Bild von Seite ${i?.page}`)
 };
 
 export const placebelow1 = /** @type {(inputs: Placebelow1Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Unter „${i?.heading}“`)
+};
+
+export const placecolumn1 = /** @type {(inputs: Placecolumn1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Spalte ${i?.column}`)
 };
 
 export const placedocument1 = /** @type {(inputs: Placedocument1Inputs) => LocalizedString} */ () => {
@@ -529,6 +636,10 @@ export const placeheader1 = /** @type {(inputs: Placeheader1Inputs) => Localized
 	return /** @type {LocalizedString} */ (`Kopfzeile, Absatz ${i?.number}`)
 };
 
+export const placeline1 = /** @type {(inputs: Placeline1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Zeile ${i?.line}`)
+};
+
 export const placeonpage2 = /** @type {(inputs: Placeonpage2Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`${i?.left} mm von links, ${i?.top} mm von oben`)
 };
@@ -539,6 +650,10 @@ export const placepage1 = /** @type {(inputs: Placepage1Inputs) => LocalizedStri
 
 export const placeparagraph1 = /** @type {(inputs: Placeparagraph1Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Absatz ${i?.number}`)
+};
+
+export const placerequest1 = /** @type {(inputs: Placerequest1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Anfrage ${i?.number}, ${i?.part}`)
 };
 
 export const placesheet1 = /** @type {(inputs: Placesheet1Inputs) => LocalizedString} */ (i) => {
@@ -676,8 +791,12 @@ export const showpage1 = /** @type {(inputs: Showpage1Inputs) => LocalizedString
 	return /** @type {LocalizedString} */ (`Seite zeigen`)
 };
 
+export const showsecret1 = /** @type {(inputs: Showsecret1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Anzeigen`)
+};
+
 export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Share Check sucht nach Dingen, die noch in Dokumenten und Fotos stecken, obwohl sie niemand sieht. Die Dateien werden nur gelesen, und zwar auf diesem Computer.`)
+	return /** @type {LocalizedString} */ (`Share Check sucht nach Dingen, die noch in Dokumenten und Fotos stecken, obwohl sie niemand sieht, und nach Passwörtern und anderen Geheimnissen in Protokollen. Die Dateien werden nur gelesen, und zwar auf diesem Computer.`)
 };
 
 export const statechecking1 = /** @type {(inputs: Statechecking1Inputs) => LocalizedString} */ () => {
@@ -700,8 +819,16 @@ export const titleattachedfiles2 = /** @type {(inputs: Titleattachedfiles2Inputs
 	return /** @type {LocalizedString} */ (`Angehängte Dateien`)
 };
 
+export const titleauthorization1 = /** @type {(inputs: Titleauthorization1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Anmelde-Header`)
+};
+
 export const titlecomments1 = /** @type {(inputs: Titlecomments1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Kommentare`)
+};
+
+export const titlecookies1 = /** @type {(inputs: Titlecookies1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Cookies`)
 };
 
 export const titledeletedtext2 = /** @type {(inputs: Titledeletedtext2Inputs) => LocalizedString} */ () => {
@@ -740,12 +867,28 @@ export const titlemovedtext2 = /** @type {(inputs: Titlemovedtext2Inputs) => Loc
 	return /** @type {LocalizedString} */ (`Verschobener Text`)
 };
 
+export const titlepasswords1 = /** @type {(inputs: Titlepasswords1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Passwörter`)
+};
+
+export const titleprivatekeys2 = /** @type {(inputs: Titleprivatekeys2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Private Schlüssel`)
+};
+
 export const titleproperties1 = /** @type {(inputs: Titleproperties1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Eigenschaften`)
 };
 
+export const titletokens1 = /** @type {(inputs: Titletokens1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Tokens und Schlüssel für Dienste`)
+};
+
 export const titleveryhiddensheets3 = /** @type {(inputs: Titleveryhiddensheets3Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Blätter, die Excel verschweigt`)
+};
+
+export const uncountedplaces1 = /** @type {(inputs: Uncountedplaces1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`und ${i?.count} mehr`)
 };
 
 export const unnamedfile1 = /** @type {(inputs: Unnamedfile1Inputs) => LocalizedString} */ () => {

@@ -64,6 +64,15 @@ export interface Backend {
   drawPage(number: number, page: number): Promise<Blob | undefined>;
 
   /**
+   * Gets a secret that was found in a file. A report only has it masked.
+   *
+   * @param number - The number of the file.
+   * @param secret - The number of the secret, as its finding has it.
+   * @returns A promise of the secret, or of nothing when the file was checked again or removed meanwhile.
+   */
+  revealSecret(number: number, secret: number): Promise<string | undefined>;
+
+  /**
    * Forgets files and stops their checks. The files on the disk stay as they are.
    *
    * @param numbers - The numbers of the files.

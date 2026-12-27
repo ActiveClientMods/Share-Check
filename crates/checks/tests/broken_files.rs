@@ -24,7 +24,7 @@ mod given_a_file_of_another_kind {
     #[test]
     fn when_it_is_checked_then_it_is_not_supported() {
         assert!(matches!(
-            check_bytes(b"just some text".to_vec()),
+            check_bytes(b"MZ\x90\x00\x03".to_vec()),
             Err(CheckError::Unsupported)
         ));
     }

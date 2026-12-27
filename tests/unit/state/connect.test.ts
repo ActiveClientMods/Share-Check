@@ -82,6 +82,17 @@ class FakeBackend implements Backend {
   }
 
   /**
+   * Returns an invented secret that has both numbers.
+   *
+   * @param number - The number of the file.
+   * @param secret - The number of the secret.
+   * @returns A promise of the secret.
+   */
+  revealSecret(number: number, secret: number): Promise<string> {
+    return Promise.resolve(`secret ${secret} of file ${number}`);
+  }
+
+  /**
    * Notes the call.
    *
    * @param numbers - The numbers of the files.
@@ -139,7 +150,7 @@ describe("Given a window that is connected to the Rust part", () => {
     });
   });
 
-  describe("When two checked files are checked again and one of them is removed", () => {
+  describe("When a secret is shown, two checked files are checked again and one of them is removed", () => {
     test("Then the Rust part hears of it, and the list forgets the old outcome and the file", async () => {
       const backend = new FakeBackend();
       const { actions, fileList } = await connect(backend);
@@ -150,6 +161,7 @@ describe("Given a window that is connected to the Rust part", () => {
       backend.finish?.({ number: 3, outcome: reportOf() });
       backend.finish?.({ number: 4, outcome: reportOf() });
 
+      expect(await actions.revealSecret(3, 1)).toBe("secret 1 of file 3");
       actions.checkAgain([3, 4]);
       actions.remove([3]);
 

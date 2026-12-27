@@ -12,6 +12,7 @@ mod waiting;
 
 use std::path::PathBuf;
 
+use checks::Secrets;
 use tauri::{AppHandle, Emitter, Manager, Runtime, State};
 use tracing::{error, info};
 
@@ -39,6 +40,11 @@ impl Intake {
     pub fn path(&self, number: u32) -> Option<PathBuf> {
         self.files.path(number)
     }
+
+    /// Keeps the secrets that a check found in the file with this number.
+    pub fn keep_secrets(&self, number: u32, secrets: Secrets) {
+        self.files.keep_secrets(number, secrets);
+    }
 }
 
 /// Tells the app that the window listens now, so it gets the files that came before.
@@ -60,6 +66,17 @@ pub fn window_ready<R: Runtime>(app: AppHandle<R>, intake: State<'_, Intake>) {
 pub fn check_again<R: Runtime>(app: AppHandle<R>, numbers: Vec<u32>) {
     info!(count = numbers.len(), "Files are checked again");
     start_checks(&app, numbers);
+}
+
+/// Returns one secret of a file, as the user wants to see it. There is none when the file was checked again
+/// or removed meanwhile.
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "commands get their arguments by value"
+)]
+pub fn reveal_secret(intake: State<'_, Intake>, number: u32, secret: u32) -> Option<String> {
+    intake.files.secret(number, secret)
 }
 
 /// Forgets files that the user removed from the list. The files on the disk stay as they are.

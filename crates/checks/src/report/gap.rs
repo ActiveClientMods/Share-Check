@@ -26,6 +26,10 @@ pub enum Gap {
     MakerNotes,
     /// Data for newspapers and agencies.
     PressData,
+    /// Names, addresses and other data about people in a text. Only people can tell them.
+    PersonalData,
+    /// Contents in recorded web requests that are written in Base64.
+    EncodedContent,
     /// Text in a font that can't be read.
     UnreadableFonts,
     /// Properties of the document that are damaged.

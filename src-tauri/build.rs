@@ -9,6 +9,7 @@ const COMMANDS: &[&str] = &[
     "draw_page",
     "open_log",
     "remove_files",
+    "reveal_secret",
     "window_ready",
     "write_log",
 ];

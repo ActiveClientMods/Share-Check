@@ -11,6 +11,7 @@
     "allow-draw-page",
     "allow-open-log",
     "allow-remove-files",
+    "allow-reveal-secret",
     "allow-window-ready",
     "allow-write-log"
   ]

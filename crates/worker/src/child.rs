@@ -8,6 +8,7 @@ use windows::Win32::System::Diagnostics::Debug::{
     SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode,
 };
 
+use crate::answer::Answer;
 use crate::message::decode_path;
 use crate::outcome::Outcome;
 use crate::picture::encode_picture;
@@ -34,7 +35,7 @@ pub fn serve(
         return Ok(());
     };
     let answer = match task {
-        Task::Check => serde_json::to_vec(&Outcome::from(check(&path))),
+        Task::Check => serde_json::to_vec(&Answer::from(Outcome::from(check(&path)))),
         Task::DrawPage(number) => encode_picture(draw_page(&path, number)),
     }?;
     let mut output = io::stdout().lock();

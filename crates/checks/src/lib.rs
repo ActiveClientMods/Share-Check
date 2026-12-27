@@ -11,11 +11,13 @@ mod properties;
 mod read;
 mod registry;
 mod report;
+mod secrets;
 mod text;
 mod word;
 mod xml;
 mod xmp;
 
+use std::io::{Cursor, Read};
 use std::path::Path;
 
 use detect::Container;
@@ -24,7 +26,7 @@ pub use error::{CheckError, FailureKind};
 pub use registry::CheckId;
 pub use report::{
     ChangeKind, Cover, Direction, Finding, Findings, Gap, PageArea, PageSize, Place, PropertyName,
-    Report, Severity, TextPart,
+    Report, RequestPart, SecretKind, Secrets, Severity, TextPart,
 };
 
 /// Checks the file at `path`.
@@ -33,7 +35,11 @@ pub use report::{
 ///
 /// Fails when the file can't be read, is too large, isn't supported, is encrypted or is damaged.
 pub fn check_file(path: &Path) -> Result<Report, CheckError> {
-    check_bytes(read::read_file(path)?)
+    let (start, content) = read::open_file(path, detect::START)?;
+    match Container::detect(&start).ok_or(CheckError::Unsupported)? {
+        Container::Text(encoding) => check_text(content, encoding),
+        container => check_document(container, read::read_file(path)?),
+    }
 }
 
 /// Checks the content of a file.
@@ -43,6 +49,29 @@ pub fn check_file(path: &Path) -> Result<Report, CheckError> {
 /// Fails when the file isn't supported, is encrypted or is damaged.
 pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
     match Container::detect(&content).ok_or(CheckError::Unsupported)? {
+        Container::Text(encoding) => check_text(Cursor::new(content), encoding),
+        container => check_document(container, content),
+    }
+}
+
+/// Checks a log or another text. It can be of any size, as only parts of it are in memory.
+///
+/// # Errors
+///
+/// Fails when it can't be read or is damaged.
+fn check_text(content: impl Read, encoding: secrets::Encoding) -> Result<Report, CheckError> {
+    let (found, file_kind) = secrets::read_text(content, encoding)?;
+    let findings = registry::run_all(registry::TEXT_CHECKS, &found)?;
+    Ok(findings.into_report(file_kind, None))
+}
+
+/// Checks a file that has to be in memory as a whole.
+///
+/// # Errors
+///
+/// Fails when it isn't supported, is encrypted or is damaged.
+fn check_document(container: Container, content: Vec<u8>) -> Result<Report, CheckError> {
+    match container {
         Container::Pdf => {
             let document = pdf::PdfDocument::open(content)?;
             let findings = registry::run_all(registry::PDF_CHECKS, &document)?;
@@ -56,7 +85,7 @@ pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
         }
         Container::Zip => check_package(office::Package::open(content)?),
         Container::Compound if office::is_encrypted(&content) => Err(CheckError::Encrypted(None)),
-        Container::Compound => Err(CheckError::Unsupported),
+        Container::Compound | Container::Text(_) => Err(CheckError::Unsupported),
     }
 }
 

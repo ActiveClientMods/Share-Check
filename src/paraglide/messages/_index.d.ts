@@ -18,11 +18,27 @@ export { adviceattachedfiles2 as "adviceAttachedFiles" };
 /**
 * | output |
 * | --- |
+* | "They prove who sent a request, so others can send requests in the same name. Replace them in the file." |
+*
+*/
+declare const adviceauthorization1: ((inputs?: Adviceauthorization1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceauthorization1Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceauthorization1 as "adviceAuthorization" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can read them. Delete them if they are not meant for others." |
 *
 */
 declare const advicecomments1: ((inputs?: Advicecomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicecomments1Inputs, { locale?: "en" | "de" }, {}>;
 export { advicecomments1 as "adviceComments" };
+/**
+* | output |
+* | --- |
+* | "A cookie can keep someone signed in, so others can use the website in the same name. Replace the values, or sign out of the website before you send the file." |
+*
+*/
+declare const advicecookies1: ((inputs?: Advicecookies1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicecookies1Inputs, { locale?: "en" | "de" }, {}>;
+export { advicecookies1 as "adviceCookies" };
 /**
 * | output |
 * | --- |
@@ -90,11 +106,27 @@ export { adviceofficeproperties2 as "adviceOfficeProperties" };
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can use them. Replace them in the file, for example with ***, and change them if someone got them already." |
+*
+*/
+declare const advicepasswords1: ((inputs?: Advicepasswords1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicepasswords1Inputs, { locale?: "en" | "de" }, {}>;
+export { advicepasswords1 as "advicePasswords" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can look them up. In Explorer, open Properties, then Details, and choose Remove Properties and Personal Information." |
 *
 */
 declare const advicephotoproperties2: ((inputs?: Advicephotoproperties2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicephotoproperties2Inputs, { locale?: "en" | "de" }, {}>;
 export { advicephotoproperties2 as "advicePhotoProperties" };
+/**
+* | output |
+* | --- |
+* | "Whoever has the key can act as its owner. Delete it from the file, and make a new one if someone got it already." |
+*
+*/
+declare const adviceprivatekeys2: ((inputs?: Adviceprivatekeys2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceprivatekeys2Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceprivatekeys2 as "advicePrivateKeys" };
 /**
 * | output |
 * | --- |
@@ -111,6 +143,14 @@ export { adviceproperties1 as "adviceProperties" };
 */
 declare const adviceredactionmark2: ((inputs?: Adviceredactionmark2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceredactionmark2Inputs, { locale?: "en" | "de" }, {}>;
 export { adviceredactionmark2 as "adviceRedactionMark" };
+/**
+* | output |
+* | --- |
+* | "Whoever has a token can use the service with it. Replace it in the file, and revoke it if someone got it already." |
+*
+*/
+declare const advicetokens1: ((inputs?: Advicetokens1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicetokens1Inputs, { locale?: "en" | "de" }, {}>;
+export { advicetokens1 as "adviceTokens" };
 /**
 * | output |
 * | --- |
@@ -223,6 +263,14 @@ export { checklocation1 as "checkLocation" };
 */
 declare const checkproperties1: ((inputs?: Checkproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkproperties1Inputs, { locale?: "en" | "de" }, {}>;
 export { checkproperties1 as "checkProperties" };
+/**
+* | output |
+* | --- |
+* | "Passwords, tokens, cookies, authorization headers and private keys" |
+*
+*/
+declare const checksecrets1: ((inputs?: Checksecrets1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checksecrets1Inputs, { locale?: "en" | "de" }, {}>;
+export { checksecrets1 as "checkSecrets" };
 /**
 * | output |
 * | --- |
@@ -477,6 +525,15 @@ export const files: ((inputs?: FilesInputs, options?: { locale?: "en" | "de" }) 
 declare const fittowidth2: ((inputs?: Fittowidth2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Fittowidth2Inputs, { locale?: "en" | "de" }, {}>;
 export { fittowidth2 as "fitToWidth" };
 /**
+* | countPlural | output |
+* | --- | --- |
+* | "one" | "{count} further place" |
+* | "other" | "{count} further places" |
+*
+*/
+declare const furtherplaces1: ((inputs: Furtherplaces1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Furtherplaces1Inputs, { locale?: "en" | "de" }, {}>;
+export { furtherplaces1 as "furtherPlaces" };
+/**
 * | output |
 * | --- |
 * | "Data after the end of the image, such as a video" |
@@ -503,6 +560,14 @@ export { gapembeddedfiles2 as "gapEmbeddedFiles" };
 /**
 * | output |
 * | --- |
+* | "Contents that are written in Base64" |
+*
+*/
+declare const gapencodedcontent2: ((inputs?: Gapencodedcontent2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapencodedcontent2Inputs, { locale?: "en" | "de" }, {}>;
+export { gapencodedcontent2 as "gapEncodedContent" };
+/**
+* | output |
+* | --- |
 * | "Findings after the first 1000" |
 *
 */
@@ -524,6 +589,14 @@ export { gaphiddenlayers2 as "gapHiddenLayers" };
 */
 declare const gapmakernotes2: ((inputs?: Gapmakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapmakernotes2Inputs, { locale?: "en" | "de" }, {}>;
 export { gapmakernotes2 as "gapMakerNotes" };
+/**
+* | output |
+* | --- |
+* | "Names, addresses and other data about people" |
+*
+*/
+declare const gappersonaldata2: ((inputs?: Gappersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gappersonaldata2Inputs, { locale?: "en" | "de" }, {}>;
+export { gappersonaldata2 as "gapPersonalData" };
 /**
 * | output |
 * | --- |
@@ -575,6 +648,14 @@ export { gapunreadableproperties2 as "gapUnreadableProperties" };
 /**
 * | output |
 * | --- |
+* | "Hide" |
+*
+*/
+declare const hidesecret1: ((inputs?: Hidesecret1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Hidesecret1Inputs, { locale?: "en" | "de" }, {}>;
+export { hidesecret1 as "hideSecret" };
+/**
+* | output |
+* | --- |
 * | "Del" |
 *
 */
@@ -604,6 +685,22 @@ export { kindimage1 as "kindImage" };
 */
 declare const kindpdf1: ((inputs?: Kindpdf1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindpdf1Inputs, { locale?: "en" | "de" }, {}>;
 export { kindpdf1 as "kindPdf" };
+/**
+* | output |
+* | --- |
+* | "Log or other text" |
+*
+*/
+declare const kindtext1: ((inputs?: Kindtext1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindtext1Inputs, { locale?: "en" | "de" }, {}>;
+export { kindtext1 as "kindText" };
+/**
+* | output |
+* | --- |
+* | "Recorded web requests (HAR)" |
+*
+*/
+declare const kindwebrequests2: ((inputs?: Kindwebrequests2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindwebrequests2Inputs, { locale?: "en" | "de" }, {}>;
+export { kindwebrequests2 as "kindWebRequests" };
 /**
 * | output |
 * | --- |
@@ -686,6 +783,54 @@ export const pages: ((inputs?: PagesInputs, options?: { locale?: "en" | "de" }) 
 /**
 * | output |
 * | --- |
+* | "address" |
+*
+*/
+declare const partaddress1: ((inputs?: Partaddress1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Partaddress1Inputs, { locale?: "en" | "de" }, {}>;
+export { partaddress1 as "partAddress" };
+/**
+* | output |
+* | --- |
+* | "messages" |
+*
+*/
+declare const partmessages1: ((inputs?: Partmessages1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Partmessages1Inputs, { locale?: "en" | "de" }, {}>;
+export { partmessages1 as "partMessages" };
+/**
+* | output |
+* | --- |
+* | "sent content" |
+*
+*/
+declare const partrequestbody2: ((inputs?: Partrequestbody2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Partrequestbody2Inputs, { locale?: "en" | "de" }, {}>;
+export { partrequestbody2 as "partRequestBody" };
+/**
+* | output |
+* | --- |
+* | "sent headers" |
+*
+*/
+declare const partrequestheaders2: ((inputs?: Partrequestheaders2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Partrequestheaders2Inputs, { locale?: "en" | "de" }, {}>;
+export { partrequestheaders2 as "partRequestHeaders" };
+/**
+* | output |
+* | --- |
+* | "content of the answer" |
+*
+*/
+declare const partresponsebody2: ((inputs?: Partresponsebody2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Partresponsebody2Inputs, { locale?: "en" | "de" }, {}>;
+export { partresponsebody2 as "partResponseBody" };
+/**
+* | output |
+* | --- |
+* | "headers of the answer" |
+*
+*/
+declare const partresponseheaders2: ((inputs?: Partresponseheaders2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Partresponseheaders2Inputs, { locale?: "en" | "de" }, {}>;
+export { partresponseheaders2 as "partResponseHeaders" };
+/**
+* | output |
+* | --- |
 * | "Picture of page {page}" |
 *
 */
@@ -699,6 +844,14 @@ export { pictureofpage2 as "pictureOfPage" };
 */
 declare const placebelow1: ((inputs: Placebelow1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placebelow1Inputs, { locale?: "en" | "de" }, {}>;
 export { placebelow1 as "placeBelow" };
+/**
+* | output |
+* | --- |
+* | "Column {column}" |
+*
+*/
+declare const placecolumn1: ((inputs: Placecolumn1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placecolumn1Inputs, { locale?: "en" | "de" }, {}>;
+export { placecolumn1 as "placeColumn" };
 /**
 * | output |
 * | --- |
@@ -742,6 +895,14 @@ export { placeheader1 as "placeHeader" };
 /**
 * | output |
 * | --- |
+* | "Line {line}" |
+*
+*/
+declare const placeline1: ((inputs: Placeline1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placeline1Inputs, { locale?: "en" | "de" }, {}>;
+export { placeline1 as "placeLine" };
+/**
+* | output |
+* | --- |
 * | "{left} mm from the left, {top} mm from the top" |
 *
 */
@@ -763,6 +924,14 @@ export { placepage1 as "placePage" };
 */
 declare const placeparagraph1: ((inputs: Placeparagraph1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placeparagraph1Inputs, { locale?: "en" | "de" }, {}>;
 export { placeparagraph1 as "placeParagraph" };
+/**
+* | output |
+* | --- |
+* | "Request {number}, {part}" |
+*
+*/
+declare const placerequest1: ((inputs: Placerequest1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placerequest1Inputs, { locale?: "en" | "de" }, {}>;
+export { placerequest1 as "placeRequest" };
 /**
 * | output |
 * | --- |
@@ -1031,7 +1200,15 @@ export { showpage1 as "showPage" };
 /**
 * | output |
 * | --- |
-* | "Share Check looks for things that are still in documents and photos although nobody sees them. It only reads the files, on this computer." |
+* | "Show" |
+*
+*/
+declare const showsecret1: ((inputs?: Showsecret1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Showsecret1Inputs, { locale?: "en" | "de" }, {}>;
+export { showsecret1 as "showSecret" };
+/**
+* | output |
+* | --- |
+* | "Share Check looks for things that are still in documents and photos although nobody sees them, and for passwords and other secrets in logs. It only reads the..." |
 *
 */
 declare const startexplanation1: ((inputs?: Startexplanation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Startexplanation1Inputs, { locale?: "en" | "de" }, {}>;
@@ -1078,11 +1255,27 @@ export { titleattachedfiles2 as "titleAttachedFiles" };
 /**
 * | output |
 * | --- |
+* | "Authorization headers" |
+*
+*/
+declare const titleauthorization1: ((inputs?: Titleauthorization1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleauthorization1Inputs, { locale?: "en" | "de" }, {}>;
+export { titleauthorization1 as "titleAuthorization" };
+/**
+* | output |
+* | --- |
 * | "Comments" |
 *
 */
 declare const titlecomments1: ((inputs?: Titlecomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlecomments1Inputs, { locale?: "en" | "de" }, {}>;
 export { titlecomments1 as "titleComments" };
+/**
+* | output |
+* | --- |
+* | "Cookies" |
+*
+*/
+declare const titlecookies1: ((inputs?: Titlecookies1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlecookies1Inputs, { locale?: "en" | "de" }, {}>;
+export { titlecookies1 as "titleCookies" };
 /**
 * | output |
 * | --- |
@@ -1158,11 +1351,35 @@ export { titlemovedtext2 as "titleMovedText" };
 /**
 * | output |
 * | --- |
+* | "Passwords" |
+*
+*/
+declare const titlepasswords1: ((inputs?: Titlepasswords1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlepasswords1Inputs, { locale?: "en" | "de" }, {}>;
+export { titlepasswords1 as "titlePasswords" };
+/**
+* | output |
+* | --- |
+* | "Private keys" |
+*
+*/
+declare const titleprivatekeys2: ((inputs?: Titleprivatekeys2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleprivatekeys2Inputs, { locale?: "en" | "de" }, {}>;
+export { titleprivatekeys2 as "titlePrivateKeys" };
+/**
+* | output |
+* | --- |
 * | "Properties" |
 *
 */
 declare const titleproperties1: ((inputs?: Titleproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleproperties1Inputs, { locale?: "en" | "de" }, {}>;
 export { titleproperties1 as "titleProperties" };
+/**
+* | output |
+* | --- |
+* | "Tokens and keys for services" |
+*
+*/
+declare const titletokens1: ((inputs?: Titletokens1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titletokens1Inputs, { locale?: "en" | "de" }, {}>;
+export { titletokens1 as "titleTokens" };
 /**
 * | output |
 * | --- |
@@ -1174,6 +1391,14 @@ export { titleveryhiddensheets3 as "titleVeryHiddenSheets" };
 /**
 * | output |
 * | --- |
+* | "and {count} more" |
+*
+*/
+declare const uncountedplaces1: ((inputs: Uncountedplaces1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Uncountedplaces1Inputs, { locale?: "en" | "de" }, {}>;
+export { uncountedplaces1 as "uncountedPlaces" };
+/**
+* | output |
+* | --- |
 * | "A file without a name" |
 *
 */
@@ -1182,7 +1407,9 @@ export { unnamedfile1 as "unnamedFile" };
 export type LocalizedString = import("../runtime.js").LocalizedString;
 export type Addfiles1Inputs = {};
 export type Adviceattachedfiles2Inputs = {};
+export type Adviceauthorization1Inputs = {};
 export type Advicecomments1Inputs = {};
+export type Advicecookies1Inputs = {};
 export type Advicecoveredtext2Inputs = {};
 export type Advicedeletedtext2Inputs = {};
 export type Adviceexternallinks2Inputs = {};
@@ -1191,9 +1418,12 @@ export type Advicehiddensheets2Inputs = {};
 export type Advicehiddentext2Inputs = {};
 export type Advicelocation1Inputs = {};
 export type Adviceofficeproperties2Inputs = {};
+export type Advicepasswords1Inputs = {};
 export type Advicephotoproperties2Inputs = {};
+export type Adviceprivatekeys2Inputs = {};
 export type Adviceproperties1Inputs = {};
 export type Adviceredactionmark2Inputs = {};
+export type Advicetokens1Inputs = {};
 export type Advicetrackedtext2Inputs = {};
 export type Adviceveryhiddensheets3Inputs = {};
 export type Backtofindings2Inputs = {};
@@ -1208,6 +1438,7 @@ export type Checkhiddensheets2Inputs = {};
 export type Checkhiddentext2Inputs = {};
 export type Checklocation1Inputs = {};
 export type Checkproperties1Inputs = {};
+export type Checksecrets1Inputs = {};
 export type Checktrackedchanges2Inputs = {};
 export type CheckedInputs = { checks: NonNullable<unknown> };
 export type Choosefiles1Inputs = {};
@@ -1240,22 +1471,28 @@ export type Failureunreadable1Inputs = {};
 export type Failureunsupported1Inputs = {};
 export type FilesInputs = {};
 export type Fittowidth2Inputs = {};
+export type Furtherplaces1Inputs = { count: NonNullable<unknown> };
 export type Gapdatabehindimage3Inputs = {};
 export type Gapdataconnections2Inputs = {};
 export type Gapembeddedfiles2Inputs = {};
+export type Gapencodedcontent2Inputs = {};
 export type Gapfurtherfindings2Inputs = {};
 export type Gaphiddenlayers2Inputs = {};
 export type Gapmakernotes2Inputs = {};
+export type Gappersonaldata2Inputs = {};
 export type Gappivotdata2Inputs = {};
 export type Gappressdata2Inputs = {};
 export type Gappreview1Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
 export type Gapunreadableproperties2Inputs = {};
+export type Hidesecret1Inputs = {};
 export type Keydelete1Inputs = {};
 export type Kindexcel1Inputs = {};
 export type Kindimage1Inputs = {};
 export type Kindpdf1Inputs = {};
+export type Kindtext1Inputs = {};
+export type Kindwebrequests2Inputs = {};
 export type Kindword1Inputs = {};
 export type Nextpage1Inputs = {};
 export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
@@ -1266,16 +1503,25 @@ export type Ordrop1Inputs = {};
 export type Pagefailed1Inputs = {};
 export type Pageof1Inputs = { page: NonNullable<unknown>, pageCount: NonNullable<unknown> };
 export type PagesInputs = {};
+export type Partaddress1Inputs = {};
+export type Partmessages1Inputs = {};
+export type Partrequestbody2Inputs = {};
+export type Partrequestheaders2Inputs = {};
+export type Partresponsebody2Inputs = {};
+export type Partresponseheaders2Inputs = {};
 export type Pictureofpage2Inputs = { page: NonNullable<unknown> };
 export type Placebelow1Inputs = { heading: NonNullable<unknown> };
+export type Placecolumn1Inputs = { column: NonNullable<unknown> };
 export type Placedocument1Inputs = {};
 export type Placeendnotes1Inputs = { number: NonNullable<unknown> };
 export type Placefooter1Inputs = { number: NonNullable<unknown> };
 export type Placefootnotes1Inputs = { number: NonNullable<unknown> };
 export type Placeheader1Inputs = { number: NonNullable<unknown> };
+export type Placeline1Inputs = { line: NonNullable<unknown> };
 export type Placeonpage2Inputs = { left: NonNullable<unknown>, top: NonNullable<unknown> };
 export type Placepage1Inputs = { page: NonNullable<unknown> };
 export type Placeparagraph1Inputs = { number: NonNullable<unknown> };
+export type Placerequest1Inputs = { number: NonNullable<unknown>, part: NonNullable<unknown> };
 export type Placesheet1Inputs = { name: NonNullable<unknown> };
 export type Previouspage1Inputs = {};
 export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
@@ -1309,13 +1555,16 @@ export type Removefile1Inputs = {};
 export type Removenamedfile2Inputs = { name: NonNullable<unknown> };
 export type Showonpage2Inputs = {};
 export type Showpage1Inputs = {};
+export type Showsecret1Inputs = {};
 export type Startexplanation1Inputs = {};
 export type Statechecking1Inputs = {};
 export type Statenotchecked2Inputs = {};
 export type Statenothingfound2Inputs = {};
 export type SummaryInputs = {};
 export type Titleattachedfiles2Inputs = {};
+export type Titleauthorization1Inputs = {};
 export type Titlecomments1Inputs = {};
+export type Titlecookies1Inputs = {};
 export type Titledeletedtext2Inputs = {};
 export type Titleexternallinks2Inputs = {};
 export type Titlehiddencolumns2Inputs = {};
@@ -1325,7 +1574,11 @@ export type Titlehiddentext2Inputs = {};
 export type Titleinsertedtext2Inputs = {};
 export type Titlelocation1Inputs = {};
 export type Titlemovedtext2Inputs = {};
+export type Titlepasswords1Inputs = {};
+export type Titleprivatekeys2Inputs = {};
 export type Titleproperties1Inputs = {};
+export type Titletokens1Inputs = {};
 export type Titleveryhiddensheets3Inputs = {};
+export type Uncountedplaces1Inputs = { count: NonNullable<unknown> };
 export type Unnamedfile1Inputs = {};
 export {};

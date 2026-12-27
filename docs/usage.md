@@ -1,6 +1,6 @@
 # Using Share Check
 
-Share Check shows what is still in a file although nobody sees it. It only reads files, on your computer, and never changes them. At the moment it checks PDF, Word and Excel files and photos (JPEG and PNG).
+Share Check shows what is still in a file although nobody sees it, and finds passwords and other secrets in logs. It only reads files, on your computer, and never changes them. At the moment it checks PDF, Word and Excel files, photos (JPEG and PNG), logs and other texts, and recorded web requests (HAR).
 
 ## What it finds
 
@@ -22,6 +22,11 @@ Share Check shows what is still in a file although nobody sees it. It only reads
 | Photos | The place where it was taken |
 | | Serial numbers and owner of the camera |
 | | Other properties, such as camera, date, author and program |
+| Logs and other texts | Passwords, also in addresses such as `https://user:password@example.com` |
+| | Tokens and keys for services, such as GitHub, Slack, Stripe and AWS |
+| | Authorization headers and cookies |
+| | Private keys |
+| Recorded web requests | The same, in the addresses, headers and contents of requests and answers |
 
 ## Add files
 
@@ -37,11 +42,23 @@ Select a file to see its findings, in groups with the same problem. Each group s
 
 In a Word file the place is a paragraph, with the heading above it and how it starts. Word files hold no page numbers, as Word only works them out when it shows them.
 
+In a log the place is a line and a column. In recorded web requests it is the number of the request, its address and the part that has the secret.
+
 In an Excel file the place is a sheet and its cells. Numbers are shown as they are in the file, so a date can be a number such as 46383.
 
 In a PDF, the page is next to its findings, as the receiver would see it. There is a frame around each thing that was found on it. Press the place of a finding, such as "Page 2", and the page shows it. Press a frame, and the list shows the finding. The arrows above the page go to the other pages, and the magnifier makes it larger. In a small window, "Show page" opens the page and "Findings" leads back.
 
 Above the findings you see what was checked and what was not. "Nothing found" only speaks for what was checked. It doesn't say that the file is safe.
+
+## Secrets
+
+Passwords, tokens and other secrets are masked, so nobody next to you can read them. Of long ones you see the first four letters. Press the eye to show a secret, and once more to hide it. Shown secrets are masked again when you go to another file.
+
+A secret that is in a file many times is one finding. "Further places" opens the other places. The first 20 are listed, and the rest are counted.
+
+Secrets are found by how they look, or by a name in front of them, such as `password=` or `Cookie:`. A password in the middle of a sentence can't be told from other words. Texts such as `password=***` don't count. What looks less certain has a yellow or blue sign.
+
+Logs can be of any size. Names, addresses and other data about people are not searched for, and the result says so.
 
 ## Check a file again
 

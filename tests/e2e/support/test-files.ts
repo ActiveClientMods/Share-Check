@@ -34,7 +34,7 @@ export function copyBuiltFile(name: string, copy: string): string {
 }
 
 /**
- * Writes a text file for a test, over the one of an earlier run.
+ * Writes a file for a test, over the one of an earlier run.
  *
  * @param name - The name of the file.
  * @param text - What it holds.

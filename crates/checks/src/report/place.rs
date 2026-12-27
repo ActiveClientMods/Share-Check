@@ -40,8 +40,45 @@ pub enum Place {
         /// when it is about the whole sheet.
         cells: Option<String>,
     },
+    /// In a line of a text.
+    Line {
+        /// The number of the line, starting at 1.
+        line: u32,
+        /// The number of the letter in the line, starting at 1.
+        column: u32,
+    },
+    /// In a recorded web request.
+    Request {
+        /// The number of the request in the file, starting at 1.
+        number: u32,
+        /// How the request was made, such as `GET`.
+        method: String,
+        /// Where it went, without the parts that can be secret.
+        address: String,
+        /// The part of the request or of its answer.
+        part: RequestPart,
+    },
     /// It belongs to the document as a whole.
     Document,
+}
+
+/// A part of a recorded web request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum RequestPart {
+    /// The address.
+    Address,
+    /// The headers that were sent, which also hold the cookies.
+    RequestHeaders,
+    /// What was sent.
+    RequestBody,
+    /// The headers of the answer.
+    ResponseHeaders,
+    /// The answer.
+    ResponseBody,
+    /// Messages over a connection that stayed open.
+    Messages,
 }
 
 /// A part of a document with its own text.

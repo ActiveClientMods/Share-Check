@@ -5,7 +5,7 @@ use std::{env, fs, io};
 
 use test_files::exif::Tag;
 use test_files::pdf::{Annotation, Document, Page, bomb, build};
-use test_files::{excel, image, word};
+use test_files::{excel, image, text, word};
 
 /// Writes all files over those of an earlier run.
 ///
@@ -23,6 +23,8 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("offer.docx"), offer())?;
     fs::write(folder.join("prices.xlsx"), prices())?;
     fs::write(folder.join("photo.jpg"), photo())?;
+    fs::write(folder.join("server.log"), server_log())?;
+    fs::write(folder.join("session.har"), session())?;
     fs::write(folder.join("clean.pdf"), clean())?;
     fs::write(folder.join("bomb.pdf"), bomb()?)?;
     fs::write(folder.join("damaged.pdf"), &clean()[..40])
@@ -114,6 +116,30 @@ fn photo() -> Vec<u8> {
         .field(image::text(Tag::DateTimeOriginal, "2026:12:27 10:03:00"))
         .location(([54, 30, 0], "N"), ([7, 15, 0], "E"))
         .build()
+}
+
+/// Returns the log of a server with the same password twice and a token.
+fn server_log() -> String {
+    let token = text::token("ghp_", 36);
+    format!(
+        "2026-12-27 10:03:00 INFO  Server started\n\
+         2026-12-27 10:03:01 DEBUG login of erika password=Sommer-2026\n\
+         2026-12-27 10:03:02 DEBUG cloning with {token}\n\
+         2026-12-27 10:03:03 WARN  Invalid password: attempt 1 of 5\n\
+         2026-12-27 10:03:04 DEBUG login of erika password=Sommer-2026\n"
+    )
+}
+
+/// Returns two recorded web requests with a token, a cookie and a password.
+fn session() -> Vec<u8> {
+    let token = text::token("", 40);
+    let first = format!(
+        r#"{{"request":{{"method":"GET","url":"https://shop.example/api/orders?page=2","headers":[
+            {{"name":"Authorization","value":"Bearer {token}"}},{{"name":"Cookie","value":"session=a1b2c3d4e5f6g7h8"}}]}}}}"#
+    );
+    let second = r#"{"request":{"method":"POST","url":"https://shop.example/login","headers":[],
+        "postData":{"mimeType":"application/x-www-form-urlencoded","text":"user=erika&password=Sommer-2026"}}}"#;
+    text::recording(&[&first, second])
 }
 
 /// Returns a document without anything hidden.

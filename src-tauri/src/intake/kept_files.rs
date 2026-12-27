@@ -4,6 +4,8 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
+use checks::Secrets;
+
 use super::added_file::AddedFile;
 use crate::checking::RunningCheck;
 
@@ -26,6 +28,8 @@ struct KeptFile {
     path: PathBuf,
     /// Its latest check. Dropping it stops it.
     check: Option<RunningCheck>,
+    /// The secrets that its latest check found.
+    secrets: Secrets,
 }
 
 impl KeptFiles {
@@ -38,7 +42,12 @@ impl KeptFiles {
                 let number = kept.next_number;
                 kept.next_number += 1;
                 let name = display_name(&path);
-                kept.files.insert(number, KeptFile { path, check: None });
+                let file = KeptFile {
+                    path,
+                    check: None,
+                    secrets: Secrets::default(),
+                };
+                kept.files.insert(number, file);
                 AddedFile { number, name }
             })
             .collect()
@@ -49,11 +58,27 @@ impl KeptFiles {
         self.lock().files.get(&number).map(|file| file.path.clone())
     }
 
-    /// Starts a check with `start`, which gets the path of the file. An earlier check of it is stopped.
+    /// Keeps the secrets of a file until it is checked again or removed.
+    pub fn keep_secrets(&self, number: u32, secrets: Secrets) {
+        if let Some(file) = self.lock().files.get_mut(&number) {
+            file.secrets = secrets;
+        }
+    }
+
+    /// Returns one secret of a file, if both are still kept.
+    pub fn secret(&self, number: u32, secret: u32) -> Option<String> {
+        let kept = self.lock();
+        let secret = kept.files.get(&number)?.secrets.get(secret)?;
+        Some(secret.to_owned())
+    }
+
+    /// Starts a check with `start`, which gets the path of the file. An earlier check of it is stopped, and
+    /// the secrets it found are forgotten.
     ///
     /// Nothing happens when the file was removed meanwhile.
     pub fn check(&self, number: u32, start: impl FnOnce(PathBuf) -> RunningCheck) {
         if let Some(file) = self.lock().files.get_mut(&number) {
+            file.secrets = Secrets::default();
             file.check = Some(start(file.path.clone()));
         }
     }
@@ -139,6 +164,40 @@ mod tests {
                 KeptFiles::default().add(vec![r"C:\".into()])[0].name,
                 r"C:\"
             );
+        }
+    }
+
+    /// A file with a secret.
+    mod given_a_file_with_a_secret {
+        use super::*;
+
+        /// Returns the kept file and its number.
+        fn kept_file() -> (KeptFiles, u32) {
+            let report = checks::check_bytes(b"password=hunter2".to_vec()).unwrap();
+            let files = KeptFiles::default();
+            let number = files.add(vec!["server.log".into()])[0].number;
+            files.keep_secrets(number, report.secrets);
+            (files, number)
+        }
+
+        #[test]
+        fn when_it_is_asked_for_then_only_this_one_is_there() {
+            let (files, number) = kept_file();
+
+            assert_eq!(files.secret(number, 0).as_deref(), Some("hunter2"));
+            assert_eq!(files.secret(number, 1), None);
+            assert_eq!(files.secret(number + 1, 0), None);
+        }
+
+        #[test]
+        fn when_the_file_is_removed_or_checked_again_then_it_is_forgotten() {
+            let (files, number) = kept_file();
+            files.check(number, |_| endless_check().0);
+            assert_eq!(files.secret(number, 0), None);
+
+            let (files, number) = kept_file();
+            files.remove(&[number]);
+            assert_eq!(files.secret(number, 0), None);
         }
     }
 

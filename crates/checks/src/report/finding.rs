@@ -3,10 +3,10 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::Place;
+use super::{Place, SecretKind};
 
 /// How much a finding matters. Findings are shown in this order.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum Severity {
@@ -263,6 +263,25 @@ pub enum Finding {
         /// Where it is.
         place: Place,
     },
+    /// A password, a token or another secret. It is one finding however often it is in the file.
+    Secret {
+        /// What it is for.
+        secret: SecretKind,
+        /// How the file calls it, or whose it is.
+        name: Option<String>,
+        /// What is shown until the user wants to see the secret.
+        masked: String,
+        /// Its number among the secrets of the file.
+        number: u32,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is first.
+        place: Place,
+        /// Where else it is. Very many places are cut.
+        further_places: Vec<Place>,
+        /// How often it is there, also at places that were cut.
+        count: u32,
+    },
     /// A property of the document, such as its author.
     Property {
         /// What it tells.
@@ -290,6 +309,7 @@ impl Finding {
             | Self::ExternalLink { severity, .. }
             | Self::Comment { severity, .. }
             | Self::AttachedFile { severity, .. }
+            | Self::Secret { severity, .. }
             | Self::Property { severity, .. } => *severity,
         }
     }

@@ -1,8 +1,9 @@
-import { describe, expect, test } from "bun:test";
-import { fireEvent, render, within } from "@testing-library/svelte";
+import { describe, expect, mock, test } from "bun:test";
+import { fireEvent, render, within, type RenderResult } from "@testing-library/svelte";
 import ReportDetails from "../../../../src/features/findings/ReportDetails.svelte";
 import { Selection } from "../../../../src/features/findings/selection.svelte";
-import { attachedFile, comment, coveredText, property } from "../../support/files";
+import type { RevealSecret } from "../../../../src/state/window-state";
+import { attachedFile, comment, coveredText, property, secret } from "../../support/files";
 
 describe("Given the report of a file", () => {
   describe("When it has findings with two problems", () => {
@@ -20,6 +21,7 @@ describe("Given the report of a file", () => {
           notChecked: [],
         },
         selection: new Selection([]),
+        revealSecret: mock(),
       });
 
       expect(getAllByRole("region").map((group) => group.getAttribute("aria-label"))).toEqual([
@@ -41,6 +43,7 @@ describe("Given the report of a file", () => {
       const { container } = render(ReportDetails, {
         report: { fileKind: "pdf", pageCount: 2, findings: [], checked: ["coveredText"], notChecked: [] },
         selection: new Selection([]),
+        revealSecret: mock(),
       });
 
       expect(container.textContent).toContain("Nothing found in what was checked.");
@@ -55,6 +58,7 @@ describe("Given the report of a file", () => {
       const { getByRole } = render(ReportDetails, {
         report: { fileKind: "pdf", pageCount: 9, findings: [first, second], checked: [], notChecked: [] },
         selection,
+        revealSecret: mock(),
       });
       expect(selection.page).toBe(2);
 
@@ -78,6 +82,7 @@ describe("Given the report of a file", () => {
           notChecked: [],
         },
         selection: new Selection([]),
+        revealSecret: mock(),
       });
 
       expect(getByRole("region", { name: "Comments" }).textContent).toMatch(/Too expensive\s*By Erika Muster/);
@@ -106,6 +111,7 @@ describe("Given the report of a file", () => {
           notChecked: [],
         },
         selection: new Selection([]),
+        revealSecret: mock(),
       });
 
       const rows = within(getByRole("region", { name: "Properties" })).getAllByRole("listitem");
@@ -143,6 +149,7 @@ describe("Given the report of a file", () => {
           notChecked: [],
         },
         selection: new Selection([]),
+        revealSecret: mock(),
       });
 
       expect(getByRole("region", { name: "Deleted text that is still there" }).textContent).toMatch(
@@ -178,6 +185,7 @@ describe("Given the report of a file", () => {
           notChecked: ["pivotData"],
         },
         selection: new Selection([]),
+        revealSecret: mock(),
       });
 
       expect(getByRole("region", { name: "Hidden rows" }).textContent).toMatch(/Discount \| 7\s*Sheet “Offer”\s*5:9/);
@@ -200,11 +208,83 @@ describe("Given the report of a file", () => {
           notChecked: [],
         },
         selection: new Selection([]),
+        revealSecret: mock(),
       });
 
       expect(getByRole("region", { name: "Place where it was taken" }).textContent).toMatch(
         /54\.50000, -7\.12346\s*Coordinates/,
       );
+    });
+  });
+
+  describe("When a log has a password at three places", () => {
+    /**
+     * Shows the report of a log.
+     *
+     * @param revealSecret - Gets the password.
+     * @returns What was drawn.
+     */
+    function renderLog(revealSecret: RevealSecret): RenderResult<typeof ReportDetails> {
+      return render(ReportDetails, {
+        report: {
+          fileKind: "text",
+          pageCount: null,
+          findings: [secret("password", 4, [12, 40])],
+          checked: ["secrets"],
+          notChecked: ["personalData"],
+        },
+        selection: new Selection([]),
+        revealSecret,
+      });
+    }
+
+    test("Then it is masked, with its name, its first place and the others behind it", () => {
+      const { getByRole } = renderLog(mock());
+
+      const row = getByRole("region", { name: "Passwords" }).querySelector("li");
+      expect(row?.querySelector("q")?.textContent).toBe("••••••••");
+      expect(row?.textContent).toMatch(/password.*Line 12\s+Column 5/s);
+      expect(row?.querySelector("details")?.textContent).toMatch(/2 further places\s+Line 40\s+Column 5\s+and 1 more/);
+    });
+
+    test("Then a button shows it, and hides it again", async () => {
+      const revealSecret = mock(() => Promise.resolve("hunter2"));
+      const { getByRole, findByText, queryByText } = renderLog(revealSecret);
+
+      await fireEvent.click(getByRole("button", { name: "Show" }));
+      expect(await findByText("hunter2")).toBeTruthy();
+      expect(revealSecret).toHaveBeenCalledWith(4);
+
+      await fireEvent.click(getByRole("button", { name: "Hide" }));
+      expect(queryByText("hunter2")).toBeNull();
+    });
+  });
+
+  describe("When a recorded web request has a cookie", () => {
+    test("Then its place is the request with its address and part", () => {
+      const cookie = secret("sid", 0, []);
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "webRequests",
+          pageCount: null,
+          findings: [
+            {
+              ...cookie,
+              secret: "cookie",
+              count: 1,
+              place: { kind: "request", number: 3, method: "GET", address: "shop.example/", part: "requestHeaders" },
+            },
+          ],
+          checked: ["secrets"],
+          notChecked: [],
+        },
+        selection: new Selection([]),
+        revealSecret: mock(),
+      });
+
+      const row = getByRole("region", { name: "Cookies" }).querySelector("li");
+      expect(row?.textContent).toMatch(/Request 3, sent headers\s+GET shop\.example\//);
+      expect(row?.querySelector("details")).toBeNull();
     });
   });
 });

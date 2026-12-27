@@ -1,6 +1,8 @@
 //! How the check of a file ended.
 
-use checks::{CheckError, FailureKind, Report};
+use std::mem;
+
+use checks::{CheckError, FailureKind, Report, Secrets};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -19,6 +21,16 @@ pub enum Outcome {
         /// Why not.
         failure: FailureKind,
     },
+}
+
+impl Outcome {
+    /// Takes the secrets out of the report. A file that could not be checked has none.
+    pub fn take_secrets(&mut self) -> Secrets {
+        match self {
+            Self::Report { report } => mem::take(&mut report.secrets),
+            Self::Failure { .. } => Secrets::default(),
+        }
+    }
 }
 
 impl From<Result<Report, CheckError>> for Outcome {

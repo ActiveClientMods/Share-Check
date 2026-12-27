@@ -4,8 +4,11 @@ mod finding;
 mod findings;
 mod gap;
 mod place;
+mod secret;
 
 pub use finding::{ChangeKind, Cover, Direction, Finding, PropertyName, Severity};
+pub(crate) use findings::MOST_FINDINGS;
 pub use findings::{Findings, Report};
 pub use gap::Gap;
-pub use place::{PageArea, PageSize, Place, TextPart};
+pub use place::{PageArea, PageSize, Place, RequestPart, TextPart};
+pub use secret::{SecretKind, Secrets};

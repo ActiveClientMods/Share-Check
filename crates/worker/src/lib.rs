@@ -6,6 +6,7 @@
 //! The app starts itself again with a [`Task`] for each file and sends the path. This worker checks
 //! the file or draws one of its pages, answers and ends.
 
+mod answer;
 mod child;
 mod error;
 mod job;

@@ -3,8 +3,11 @@
 <script lang="ts">
   import type { Finding } from "../../backend/generated/Finding";
   import { m } from "../../paraglide/messages";
+  import type { RevealSecret } from "../../state/window-state";
   import { documentPlace, revealedText } from "./groups";
-  import { TEXT_PARTS } from "./labels";
+  import FurtherPlaces from "./FurtherPlaces.svelte";
+  import PlaceText from "./PlaceText.svelte";
+  import SecretText from "./SecretText.svelte";
 
   /** What it needs. */
   interface Props {
@@ -14,9 +17,11 @@
     isSelected: boolean;
     /** Shows it on the page. */
     onselect: () => void;
+    /** Gets the secret with this number. */
+    revealSecret: RevealSecret;
   }
 
-  const { finding, isSelected, onselect }: Props = $props();
+  const { finding, isSelected, onselect, revealSecret }: Props = $props();
   const { place } = $derived(finding);
   const text = $derived(revealedText(finding));
   let row = $state<HTMLElement>();
@@ -27,30 +32,26 @@
 </script>
 
 <li bind:this={row} class={{ "is-selected": isSelected }}>
-  <div>
-    <q>{text}</q>
-    {#if "author" in finding && finding.author}
-      <small>{m.commentBy({ author: finding.author })}</small>
-    {/if}
-  </div>
+  {#if finding.kind === "secret"}
+    <SecretText name={finding.name} masked={finding.masked} reveal={() => revealSecret(finding.number)} />
+  {:else}
+    <div>
+      <q>{text}</q>
+      {#if "author" in finding && finding.author}
+        <small>{m.commentBy({ author: finding.author })}</small>
+      {/if}
+    </div>
+  {/if}
   {#if place.kind === "page"}
     <button type="button" aria-pressed={isSelected} title={m.showOnPage()} onclick={onselect}>
       {m.placePage({ page: place.page })}
       <small>{m.placeOnPage({ left: Math.round(place.area.left), top: Math.round(place.area.top) })}</small>
     </button>
-  {:else if place.kind === "paragraph"}
-    <p>
-      {TEXT_PARTS[place.part]({ number: place.number })}
-      {#if place.heading}<small>{m.placeBelow({ heading: place.heading })}</small>{/if}
-      {#if place.excerpt && place.excerpt !== text}<small class="excerpt">{place.excerpt}</small>{/if}
-    </p>
-  {:else if place.kind === "sheet"}
-    <p>
-      {m.placeSheet({ name: place.name })}
-      {#if place.cells}<small>{place.cells}</small>{/if}
-    </p>
   {:else}
-    <p>{documentPlace(finding)}</p>
+    <p><PlaceText {place} documentLabel={documentPlace(finding)} {text} /></p>
+  {/if}
+  {#if finding.kind === "secret" && finding.count > 1}
+    <FurtherPlaces places={finding.furtherPlaces} count={finding.count - 1} />
   {/if}
 </li>
 
@@ -112,15 +113,18 @@
     font: var(--type-small);
   }
 
-  .excerpt {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  /* Further places belong below the first one */
+  li > :global(details) {
+    grid-column: 2;
   }
 
   @container findings (width < 34rem) {
     li {
       grid-template-columns: 1fr;
+    }
+
+    li > :global(details) {
+      grid-column: 1;
     }
 
     p,

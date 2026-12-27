@@ -6,6 +6,7 @@
 import type { Cover } from "../../../src/backend/generated/Cover";
 import type { Finding } from "../../../src/backend/generated/Finding";
 import type { Outcome } from "../../../src/backend/generated/Outcome";
+import type { Place } from "../../../src/backend/generated/Place";
 import type { PropertyName } from "../../../src/backend/generated/PropertyName";
 
 /**
@@ -66,6 +67,30 @@ export function property(name: PropertyName, value: string): Finding {
     value,
     severity: name === "author" ? "medium" : "low",
     place: { kind: "document" },
+  };
+}
+
+/**
+ * Returns a password in a log. It is there once more than there are lines for it.
+ *
+ * @param name - How the log calls it.
+ * @param number - Its number among the secrets of the file.
+ * @param lines - The lines it is in. It starts at the fifth letter of each.
+ * @returns The finding.
+ */
+export function secret(name: string, number: number, lines: readonly number[]): Extract<Finding, { kind: "secret" }> {
+  const [first = 1, ...others] = lines;
+  const placeOf = (line: number): Place => ({ kind: "line", line, column: 5 });
+  return {
+    kind: "secret",
+    secret: "password",
+    name,
+    masked: "••••••••",
+    number,
+    severity: "high",
+    place: placeOf(first),
+    furtherPlaces: others.map(placeOf),
+    count: lines.length + 1,
   };
 }
 

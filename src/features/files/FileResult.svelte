@@ -5,6 +5,7 @@
   import Button from "../../components/Button.svelte";
   import { m } from "../../paraglide/messages";
   import type { ListedFile } from "../../state/file-list.svelte";
+  import type { RevealSecret } from "../../state/window-state";
   import CheckScope from "../findings/CheckScope.svelte";
   import { FILE_KINDS } from "../findings/labels";
   import ReportDetails from "../findings/ReportDetails.svelte";
@@ -21,9 +22,11 @@
     checkAgain: () => void;
     /** Draws the page with this number. The promise has no picture when that didn't work. */
     drawPage: (page: number) => Promise<Blob | undefined>;
+    /** Gets the secret with this number. */
+    revealSecret: RevealSecret;
   }
 
-  const { file, checkAgain, drawPage }: Props = $props();
+  const { file, checkAgain, drawPage, revealSecret }: Props = $props();
   const { outcome } = $derived(file);
   const report = $derived(outcome?.status === "report" ? outcome.report : undefined);
   const pageCount = $derived(report?.pageCount);
@@ -59,7 +62,7 @@
     {#if outcome?.status === "failure"}
       <p class="failure">{FAILURES[outcome.failure]()}</p>
     {:else if report}
-      <ReportDetails {report} {selection} />
+      <ReportDetails {report} {selection} {revealSecret} />
     {/if}
   </article>
   {#if report && pageCount}

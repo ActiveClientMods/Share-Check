@@ -10,19 +10,19 @@ const LONGEST_CHECK = 30_000;
 const FAILURES = [
   ["damaged.pdf", /This file is damaged/],
   ["bomb.pdf", /The check stopped before its end/],
-  ["Übersicht für März.txt", /can't check files of this kind/],
+  ["Übersicht für März.bin", /can't check files of this kind/],
 ] as const;
 
 describe("Given the open app without files", () => {
   describe("When a file with a covered name is dropped together with files that can't be checked", () => {
     it("Then each file has its own result", async () => {
-      const text = writeTestFile("Übersicht für März.txt", "Invented overview");
+      const other = writeTestFile("Übersicht für März.bin", "\0Invented overview");
       await expect($("h1")).toHaveText(/Shows what a file would reveal/);
 
       dropFiles(
         builtFile("covered-name.pdf"),
         builtFile("damaged.pdf"),
-        text,
+        other,
         builtFile("bomb.pdf"),
         builtFile("clean.pdf"),
       );

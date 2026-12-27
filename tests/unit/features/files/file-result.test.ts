@@ -16,6 +16,7 @@ describe("Given a file that was added", () => {
         file: { number: 0, name: "offer.pdf" },
         checkAgain: mock(),
         drawPage: mock(),
+        revealSecret: mock(),
       });
 
       expect(getByRole("article").getAttribute("aria-busy")).toBe("true");
@@ -29,6 +30,7 @@ describe("Given a file that was added", () => {
         file: { number: 0, name: "offer.pdf", outcome: { status: "failure", failure: "damaged" } },
         checkAgain: mock(),
         drawPage: mock(),
+        revealSecret: mock(),
       });
 
       expect(getByText(/damaged, so nothing in it was checked/)).toBeTruthy();
@@ -43,6 +45,7 @@ describe("Given a file that was added", () => {
         file: { number: 0, name: "Angebot.pdf", outcome: { status: "failure", failure: "encrypted" } },
         checkAgain: mock(),
         drawPage: mock(),
+        revealSecret: mock(),
       });
 
       expect(getByText(/mit einem Passwort geschützt/)).toBeTruthy();
@@ -56,6 +59,7 @@ describe("Given a file that was added", () => {
         file: { number: 0, name: "offer.pdf" },
         checkAgain,
         drawPage: mock(),
+        revealSecret: mock(),
       });
 
       await fireEvent.click(getByRole("button", { name: "Check again" }));

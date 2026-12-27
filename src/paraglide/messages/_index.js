@@ -4,7 +4,9 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {import('../runtime.js').LocalizedString} LocalizedString */
 /** @typedef {{}} Addfiles1Inputs */
 /** @typedef {{}} Adviceattachedfiles2Inputs */
+/** @typedef {{}} Adviceauthorization1Inputs */
 /** @typedef {{}} Advicecomments1Inputs */
+/** @typedef {{}} Advicecookies1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Advicedeletedtext2Inputs */
 /** @typedef {{}} Adviceexternallinks2Inputs */
@@ -13,9 +15,12 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Advicelocation1Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
+/** @typedef {{}} Advicepasswords1Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
+/** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Advicetokens1Inputs */
 /** @typedef {{}} Advicetrackedtext2Inputs */
 /** @typedef {{}} Adviceveryhiddensheets3Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
@@ -30,6 +35,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checklocation1Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
+/** @typedef {{}} Checksecrets1Inputs */
 /** @typedef {{}} Checktrackedchanges2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
@@ -62,22 +68,28 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Failureunsupported1Inputs */
 /** @typedef {{}} FilesInputs */
 /** @typedef {{}} Fittowidth2Inputs */
+/** @typedef {{ count: NonNullable<unknown> }} Furtherplaces1Inputs */
 /** @typedef {{}} Gapdatabehindimage3Inputs */
 /** @typedef {{}} Gapdataconnections2Inputs */
 /** @typedef {{}} Gapembeddedfiles2Inputs */
+/** @typedef {{}} Gapencodedcontent2Inputs */
 /** @typedef {{}} Gapfurtherfindings2Inputs */
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gapmakernotes2Inputs */
+/** @typedef {{}} Gappersonaldata2Inputs */
 /** @typedef {{}} Gappivotdata2Inputs */
 /** @typedef {{}} Gappressdata2Inputs */
 /** @typedef {{}} Gappreview1Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Gapunreadableproperties2Inputs */
+/** @typedef {{}} Hidesecret1Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindexcel1Inputs */
 /** @typedef {{}} Kindimage1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
+/** @typedef {{}} Kindtext1Inputs */
+/** @typedef {{}} Kindwebrequests2Inputs */
 /** @typedef {{}} Kindword1Inputs */
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
@@ -88,16 +100,25 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Pagefailed1Inputs */
 /** @typedef {{ page: NonNullable<unknown>, pageCount: NonNullable<unknown> }} Pageof1Inputs */
 /** @typedef {{}} PagesInputs */
+/** @typedef {{}} Partaddress1Inputs */
+/** @typedef {{}} Partmessages1Inputs */
+/** @typedef {{}} Partrequestbody2Inputs */
+/** @typedef {{}} Partrequestheaders2Inputs */
+/** @typedef {{}} Partresponsebody2Inputs */
+/** @typedef {{}} Partresponseheaders2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Pictureofpage2Inputs */
 /** @typedef {{ heading: NonNullable<unknown> }} Placebelow1Inputs */
+/** @typedef {{ column: NonNullable<unknown> }} Placecolumn1Inputs */
 /** @typedef {{}} Placedocument1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeendnotes1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placefooter1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placefootnotes1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeheader1Inputs */
+/** @typedef {{ line: NonNullable<unknown> }} Placeline1Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeparagraph1Inputs */
+/** @typedef {{ number: NonNullable<unknown>, part: NonNullable<unknown> }} Placerequest1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Placesheet1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
@@ -131,13 +152,16 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
 /** @typedef {{}} Showonpage2Inputs */
 /** @typedef {{}} Showpage1Inputs */
+/** @typedef {{}} Showsecret1Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
 /** @typedef {{}} Statenothingfound2Inputs */
 /** @typedef {{}} SummaryInputs */
 /** @typedef {{}} Titleattachedfiles2Inputs */
+/** @typedef {{}} Titleauthorization1Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
+/** @typedef {{}} Titlecookies1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
@@ -147,8 +171,12 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Titleinsertedtext2Inputs */
 /** @typedef {{}} Titlelocation1Inputs */
 /** @typedef {{}} Titlemovedtext2Inputs */
+/** @typedef {{}} Titlepasswords1Inputs */
+/** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titletokens1Inputs */
 /** @typedef {{}} Titleveryhiddensheets3Inputs */
+/** @typedef {{ count: NonNullable<unknown> }} Uncountedplaces1Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
 import * as __en from "./en.js"
 import * as __de from "./de.js"
@@ -185,6 +213,21 @@ export { adviceattachedfiles2 as "adviceAttachedFiles" }
 /**
 * | output |
 * | --- |
+* | "They prove who sent a request, so others can send requests in the same name. Replace them in the file." |
+*
+* @param {Adviceauthorization1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceauthorization1 = /** @type {((inputs?: Adviceauthorization1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceauthorization1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceauthorization1(inputs)
+	return __en.adviceauthorization1(inputs)
+});
+export { adviceauthorization1 as "adviceAuthorization" }
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can read them. Delete them if they are not meant for others." |
 *
 * @param {Advicecomments1Inputs} inputs
@@ -197,6 +240,21 @@ const advicecomments1 = /** @type {((inputs?: Advicecomments1Inputs, options?: {
 	return __en.advicecomments1(inputs)
 });
 export { advicecomments1 as "adviceComments" }
+/**
+* | output |
+* | --- |
+* | "A cookie can keep someone signed in, so others can use the website in the same name. Replace the values, or sign out of the website before you send the file." |
+*
+* @param {Advicecookies1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicecookies1 = /** @type {((inputs?: Advicecookies1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicecookies1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicecookies1(inputs)
+	return __en.advicecookies1(inputs)
+});
+export { advicecookies1 as "adviceCookies" }
 /**
 * | output |
 * | --- |
@@ -320,6 +378,21 @@ export { adviceofficeproperties2 as "adviceOfficeProperties" }
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can use them. Replace them in the file, for example with ***, and change them if someone got them already." |
+*
+* @param {Advicepasswords1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicepasswords1 = /** @type {((inputs?: Advicepasswords1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicepasswords1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicepasswords1(inputs)
+	return __en.advicepasswords1(inputs)
+});
+export { advicepasswords1 as "advicePasswords" }
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can look them up. In Explorer, open Properties, then Details, and choose Remove Properties and Personal Information." |
 *
 * @param {Advicephotoproperties2Inputs} inputs
@@ -332,6 +405,21 @@ const advicephotoproperties2 = /** @type {((inputs?: Advicephotoproperties2Input
 	return __en.advicephotoproperties2(inputs)
 });
 export { advicephotoproperties2 as "advicePhotoProperties" }
+/**
+* | output |
+* | --- |
+* | "Whoever has the key can act as its owner. Delete it from the file, and make a new one if someone got it already." |
+*
+* @param {Adviceprivatekeys2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceprivatekeys2 = /** @type {((inputs?: Adviceprivatekeys2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceprivatekeys2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceprivatekeys2(inputs)
+	return __en.adviceprivatekeys2(inputs)
+});
+export { adviceprivatekeys2 as "advicePrivateKeys" }
 /**
 * | output |
 * | --- |
@@ -362,6 +450,21 @@ const adviceredactionmark2 = /** @type {((inputs?: Adviceredactionmark2Inputs, o
 	return __en.adviceredactionmark2(inputs)
 });
 export { adviceredactionmark2 as "adviceRedactionMark" }
+/**
+* | output |
+* | --- |
+* | "Whoever has a token can use the service with it. Replace it in the file, and revoke it if someone got it already." |
+*
+* @param {Advicetokens1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicetokens1 = /** @type {((inputs?: Advicetokens1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicetokens1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicetokens1(inputs)
+	return __en.advicetokens1(inputs)
+});
+export { advicetokens1 as "adviceTokens" }
 /**
 * | output |
 * | --- |
@@ -572,6 +675,21 @@ const checkproperties1 = /** @type {((inputs?: Checkproperties1Inputs, options?:
 	return __en.checkproperties1(inputs)
 });
 export { checkproperties1 as "checkProperties" }
+/**
+* | output |
+* | --- |
+* | "Passwords, tokens, cookies, authorization headers and private keys" |
+*
+* @param {Checksecrets1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checksecrets1 = /** @type {((inputs?: Checksecrets1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checksecrets1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checksecrets1(inputs)
+	return __en.checksecrets1(inputs)
+});
+export { checksecrets1 as "checkSecrets" }
 /**
 * | output |
 * | --- |
@@ -1050,6 +1168,22 @@ const fittowidth2 = /** @type {((inputs?: Fittowidth2Inputs, options?: { locale?
 });
 export { fittowidth2 as "fitToWidth" }
 /**
+* | countPlural | output |
+* | --- | --- |
+* | "one" | "{count} further place" |
+* | "other" | "{count} further places" |
+*
+* @param {Furtherplaces1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const furtherplaces1 = /** @type {((inputs: Furtherplaces1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Furtherplaces1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.furtherplaces1(inputs)
+	return __en.furtherplaces1(inputs)
+});
+export { furtherplaces1 as "furtherPlaces" }
+/**
 * | output |
 * | --- |
 * | "Data after the end of the image, such as a video" |
@@ -1097,6 +1231,21 @@ export { gapembeddedfiles2 as "gapEmbeddedFiles" }
 /**
 * | output |
 * | --- |
+* | "Contents that are written in Base64" |
+*
+* @param {Gapencodedcontent2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const gapencodedcontent2 = /** @type {((inputs?: Gapencodedcontent2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Gapencodedcontent2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.gapencodedcontent2(inputs)
+	return __en.gapencodedcontent2(inputs)
+});
+export { gapencodedcontent2 as "gapEncodedContent" }
+/**
+* | output |
+* | --- |
 * | "Findings after the first 1000" |
 *
 * @param {Gapfurtherfindings2Inputs} inputs
@@ -1139,6 +1288,21 @@ const gapmakernotes2 = /** @type {((inputs?: Gapmakernotes2Inputs, options?: { l
 	return __en.gapmakernotes2(inputs)
 });
 export { gapmakernotes2 as "gapMakerNotes" }
+/**
+* | output |
+* | --- |
+* | "Names, addresses and other data about people" |
+*
+* @param {Gappersonaldata2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const gappersonaldata2 = /** @type {((inputs?: Gappersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Gappersonaldata2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.gappersonaldata2(inputs)
+	return __en.gappersonaldata2(inputs)
+});
+export { gappersonaldata2 as "gapPersonalData" }
 /**
 * | output |
 * | --- |
@@ -1232,6 +1396,21 @@ export { gapunreadableproperties2 as "gapUnreadableProperties" }
 /**
 * | output |
 * | --- |
+* | "Hide" |
+*
+* @param {Hidesecret1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const hidesecret1 = /** @type {((inputs?: Hidesecret1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Hidesecret1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.hidesecret1(inputs)
+	return __en.hidesecret1(inputs)
+});
+export { hidesecret1 as "hideSecret" }
+/**
+* | output |
+* | --- |
 * | "Del" |
 *
 * @param {Keydelete1Inputs} inputs
@@ -1289,6 +1468,36 @@ const kindpdf1 = /** @type {((inputs?: Kindpdf1Inputs, options?: { locale?: "en"
 	return __en.kindpdf1(inputs)
 });
 export { kindpdf1 as "kindPdf" }
+/**
+* | output |
+* | --- |
+* | "Log or other text" |
+*
+* @param {Kindtext1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const kindtext1 = /** @type {((inputs?: Kindtext1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Kindtext1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.kindtext1(inputs)
+	return __en.kindtext1(inputs)
+});
+export { kindtext1 as "kindText" }
+/**
+* | output |
+* | --- |
+* | "Recorded web requests (HAR)" |
+*
+* @param {Kindwebrequests2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const kindwebrequests2 = /** @type {((inputs?: Kindwebrequests2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Kindwebrequests2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.kindwebrequests2(inputs)
+	return __en.kindwebrequests2(inputs)
+});
+export { kindwebrequests2 as "kindWebRequests" }
 /**
 * | output |
 * | --- |
@@ -1441,6 +1650,96 @@ export const pages = /** @type {((inputs?: PagesInputs, options?: { locale?: "en
 /**
 * | output |
 * | --- |
+* | "address" |
+*
+* @param {Partaddress1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const partaddress1 = /** @type {((inputs?: Partaddress1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Partaddress1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.partaddress1(inputs)
+	return __en.partaddress1(inputs)
+});
+export { partaddress1 as "partAddress" }
+/**
+* | output |
+* | --- |
+* | "messages" |
+*
+* @param {Partmessages1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const partmessages1 = /** @type {((inputs?: Partmessages1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Partmessages1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.partmessages1(inputs)
+	return __en.partmessages1(inputs)
+});
+export { partmessages1 as "partMessages" }
+/**
+* | output |
+* | --- |
+* | "sent content" |
+*
+* @param {Partrequestbody2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const partrequestbody2 = /** @type {((inputs?: Partrequestbody2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Partrequestbody2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.partrequestbody2(inputs)
+	return __en.partrequestbody2(inputs)
+});
+export { partrequestbody2 as "partRequestBody" }
+/**
+* | output |
+* | --- |
+* | "sent headers" |
+*
+* @param {Partrequestheaders2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const partrequestheaders2 = /** @type {((inputs?: Partrequestheaders2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Partrequestheaders2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.partrequestheaders2(inputs)
+	return __en.partrequestheaders2(inputs)
+});
+export { partrequestheaders2 as "partRequestHeaders" }
+/**
+* | output |
+* | --- |
+* | "content of the answer" |
+*
+* @param {Partresponsebody2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const partresponsebody2 = /** @type {((inputs?: Partresponsebody2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Partresponsebody2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.partresponsebody2(inputs)
+	return __en.partresponsebody2(inputs)
+});
+export { partresponsebody2 as "partResponseBody" }
+/**
+* | output |
+* | --- |
+* | "headers of the answer" |
+*
+* @param {Partresponseheaders2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const partresponseheaders2 = /** @type {((inputs?: Partresponseheaders2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Partresponseheaders2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.partresponseheaders2(inputs)
+	return __en.partresponseheaders2(inputs)
+});
+export { partresponseheaders2 as "partResponseHeaders" }
+/**
+* | output |
+* | --- |
 * | "Picture of page {page}" |
 *
 * @param {Pictureofpage2Inputs} inputs
@@ -1468,6 +1767,21 @@ const placebelow1 = /** @type {((inputs: Placebelow1Inputs, options?: { locale?:
 	return __en.placebelow1(inputs)
 });
 export { placebelow1 as "placeBelow" }
+/**
+* | output |
+* | --- |
+* | "Column {column}" |
+*
+* @param {Placecolumn1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placecolumn1 = /** @type {((inputs: Placecolumn1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placecolumn1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placecolumn1(inputs)
+	return __en.placecolumn1(inputs)
+});
+export { placecolumn1 as "placeColumn" }
 /**
 * | output |
 * | --- |
@@ -1546,6 +1860,21 @@ export { placeheader1 as "placeHeader" }
 /**
 * | output |
 * | --- |
+* | "Line {line}" |
+*
+* @param {Placeline1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placeline1 = /** @type {((inputs: Placeline1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placeline1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placeline1(inputs)
+	return __en.placeline1(inputs)
+});
+export { placeline1 as "placeLine" }
+/**
+* | output |
+* | --- |
 * | "{left} mm from the left, {top} mm from the top" |
 *
 * @param {Placeonpage2Inputs} inputs
@@ -1588,6 +1917,21 @@ const placeparagraph1 = /** @type {((inputs: Placeparagraph1Inputs, options?: { 
 	return __en.placeparagraph1(inputs)
 });
 export { placeparagraph1 as "placeParagraph" }
+/**
+* | output |
+* | --- |
+* | "Request {number}, {part}" |
+*
+* @param {Placerequest1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placerequest1 = /** @type {((inputs: Placerequest1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placerequest1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placerequest1(inputs)
+	return __en.placerequest1(inputs)
+});
+export { placerequest1 as "placeRequest" }
 /**
 * | output |
 * | --- |
@@ -2087,7 +2431,22 @@ export { showpage1 as "showPage" }
 /**
 * | output |
 * | --- |
-* | "Share Check looks for things that are still in documents and photos although nobody sees them. It only reads the files, on this computer." |
+* | "Show" |
+*
+* @param {Showsecret1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const showsecret1 = /** @type {((inputs?: Showsecret1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Showsecret1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.showsecret1(inputs)
+	return __en.showsecret1(inputs)
+});
+export { showsecret1 as "showSecret" }
+/**
+* | output |
+* | --- |
+* | "Share Check looks for things that are still in documents and photos although nobody sees them, and for passwords and other secrets in logs. It only reads the..." |
 *
 * @param {Startexplanation1Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -2176,6 +2535,21 @@ export { titleattachedfiles2 as "titleAttachedFiles" }
 /**
 * | output |
 * | --- |
+* | "Authorization headers" |
+*
+* @param {Titleauthorization1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleauthorization1 = /** @type {((inputs?: Titleauthorization1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleauthorization1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleauthorization1(inputs)
+	return __en.titleauthorization1(inputs)
+});
+export { titleauthorization1 as "titleAuthorization" }
+/**
+* | output |
+* | --- |
 * | "Comments" |
 *
 * @param {Titlecomments1Inputs} inputs
@@ -2188,6 +2562,21 @@ const titlecomments1 = /** @type {((inputs?: Titlecomments1Inputs, options?: { l
 	return __en.titlecomments1(inputs)
 });
 export { titlecomments1 as "titleComments" }
+/**
+* | output |
+* | --- |
+* | "Cookies" |
+*
+* @param {Titlecookies1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlecookies1 = /** @type {((inputs?: Titlecookies1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlecookies1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlecookies1(inputs)
+	return __en.titlecookies1(inputs)
+});
+export { titlecookies1 as "titleCookies" }
 /**
 * | output |
 * | --- |
@@ -2326,6 +2715,36 @@ export { titlemovedtext2 as "titleMovedText" }
 /**
 * | output |
 * | --- |
+* | "Passwords" |
+*
+* @param {Titlepasswords1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlepasswords1 = /** @type {((inputs?: Titlepasswords1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlepasswords1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlepasswords1(inputs)
+	return __en.titlepasswords1(inputs)
+});
+export { titlepasswords1 as "titlePasswords" }
+/**
+* | output |
+* | --- |
+* | "Private keys" |
+*
+* @param {Titleprivatekeys2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleprivatekeys2 = /** @type {((inputs?: Titleprivatekeys2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleprivatekeys2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleprivatekeys2(inputs)
+	return __en.titleprivatekeys2(inputs)
+});
+export { titleprivatekeys2 as "titlePrivateKeys" }
+/**
+* | output |
+* | --- |
 * | "Properties" |
 *
 * @param {Titleproperties1Inputs} inputs
@@ -2341,6 +2760,21 @@ export { titleproperties1 as "titleProperties" }
 /**
 * | output |
 * | --- |
+* | "Tokens and keys for services" |
+*
+* @param {Titletokens1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titletokens1 = /** @type {((inputs?: Titletokens1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titletokens1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titletokens1(inputs)
+	return __en.titletokens1(inputs)
+});
+export { titletokens1 as "titleTokens" }
+/**
+* | output |
+* | --- |
 * | "Sheets that Excel keeps secret" |
 *
 * @param {Titleveryhiddensheets3Inputs} inputs
@@ -2353,6 +2787,21 @@ const titleveryhiddensheets3 = /** @type {((inputs?: Titleveryhiddensheets3Input
 	return __en.titleveryhiddensheets3(inputs)
 });
 export { titleveryhiddensheets3 as "titleVeryHiddenSheets" }
+/**
+* | output |
+* | --- |
+* | "and {count} more" |
+*
+* @param {Uncountedplaces1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const uncountedplaces1 = /** @type {((inputs: Uncountedplaces1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Uncountedplaces1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.uncountedplaces1(inputs)
+	return __en.uncountedplaces1(inputs)
+});
+export { uncountedplaces1 as "uncountedPlaces" }
 /**
 * | output |
 * | --- |

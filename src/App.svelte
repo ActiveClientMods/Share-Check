@@ -77,6 +77,7 @@
               actions.checkAgain([number]);
             }}
             drawPage={(page: number) => actions.drawPage(number, page)}
+            revealSecret={(secret: number) => actions.revealSecret(number, secret)}
           />
         {/key}
       </main>

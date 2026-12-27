@@ -12,6 +12,7 @@ use tokio::time::timeout;
 use tracing::warn;
 use windows::Win32::System::Threading::CREATE_NO_WINDOW;
 
+use crate::answer::Answer;
 use crate::error::WorkerError;
 use crate::job::Job;
 use crate::message::encode_path;
@@ -96,7 +97,9 @@ impl Workers {
     async fn answer_check(&self, path: &Path) -> Result<Outcome, WorkerError> {
         let _permit = self.free.acquire().await?;
         let answer = self.run(Task::Check, path).await?;
-        serde_json::from_slice(&answer).map_err(WorkerError::Answer)
+        serde_json::from_slice::<Answer>(&answer)
+            .map(Outcome::from)
+            .map_err(WorkerError::Answer)
     }
 
     /// Lets a worker draw a page and reads its answer.

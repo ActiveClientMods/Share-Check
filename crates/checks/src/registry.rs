@@ -9,6 +9,7 @@ use crate::pdf::{self, AttachedFiles, Comments, CoveredText, PdfDocument};
 use crate::photo::{Location, Photo};
 use crate::properties::Properties;
 use crate::report::Findings;
+use crate::secrets::{FoundSecrets, Secrets};
 use crate::word::{self, WordDocument};
 
 /// One kind of check on one kind of document.
@@ -49,6 +50,8 @@ pub enum CheckId {
     AttachedFiles,
     /// The properties of the document, such as its author.
     Properties,
+    /// Tokens, passwords, cookies and other secrets.
+    Secrets,
 }
 
 /// The checks of PDF documents.
@@ -74,6 +77,9 @@ pub const EXCEL_CHECKS: &[&dyn Check<Workbook>] = &[
 
 /// The checks of photos and other images.
 pub const PHOTO_CHECKS: &[&dyn Check<Photo>] = &[&Location, &Properties];
+
+/// The checks of logs, other texts and recorded web requests.
+pub const TEXT_CHECKS: &[&dyn Check<FoundSecrets>] = &[&Secrets];
 
 /// Runs `checks` on `document` and returns what they found.
 ///

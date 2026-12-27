@@ -1,5 +1,8 @@
 import type { FileList } from "./file-list.svelte";
 
+/** Gets the secret with this number in a file. There is none when the file was checked again meanwhile. */
+export type RevealSecret = (secret: number) => Promise<string | undefined>;
+
 /** What the user can do with files. */
 export interface FileActions {
   /** Lets the user choose files. */
@@ -8,6 +11,8 @@ export interface FileActions {
   readonly checkAgain: (numbers: readonly number[]) => void;
   /** Draws a page of the file with this number. There is no picture when that didn't work. */
   readonly drawPage: (number: number, page: number) => Promise<Blob | undefined>;
+  /** Gets one secret of the file with this number. There is none when the file was checked again meanwhile. */
+  readonly revealSecret: (number: number, secret: number) => Promise<string | undefined>;
   /** Takes the files with these numbers off the list. */
   readonly remove: (numbers: readonly number[]) => void;
 }
