@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="" width="72">
+
 # Share Check
 
 A Windows app that shows what a file would reveal before you send it, such as text under black bars, tracked changes, hidden sheets, photo locations and tokens.

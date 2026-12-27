@@ -12,6 +12,15 @@ The values are in `src/styles/tokens.css`. Components use only these tokens and 
 4. **Lines before boxes.** Space and thin lines separate things. A box is only there when it groups something, and never lies in another box.
 5. **One ink.** Petrol marks what can be done and what is chosen. Nothing else uses it.
 
+## Logo
+
+A page with a folded corner. Two lines cut it into an S, for Share. The lines stand for the lines of text that someone covered.
+
+- It has two flat colours, `#17808f` and `#8fd3dc`. They work on light and dark, so there is only one version. There is no gradient, shadow or tile behind it.
+- `scripts/icon.ts` draws it. Each size of the app icon is drawn on its own with edges on whole pixels, so it stays sharp at 16 pixels.
+- It is on the program, the window, the installer, the entry in the Explorer menu, the empty window and the README. Once there are files, the window doesn't show it, as the findings come first.
+- Leave free space around it of at least the thickness of the S.
+
 ## Colours
 
 Each colour is a pair in OKLCH, written once with `light-dark()`. The window follows Windows. The greys lean a little towards the petrol, so both belong together.

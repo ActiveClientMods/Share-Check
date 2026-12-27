@@ -24,7 +24,7 @@ src/                  the window, in Svelte. It only shows results
   styles/             tokens.css with all colours, sizes and times, and base.css for plain elements
 messages/             the texts of the window, one file per language
 project.inlang/       names the languages
-scripts/              compiles the messages
+scripts/              compiles the messages and draws the logo
 crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
@@ -39,7 +39,7 @@ src-tauri/            the app, in Rust
   installer/          what the installer does besides copying the app
   tauri.conf.json     the window, its security policy and the build
   tauri.e2e.conf.json what the build for the end-to-end tests may do besides
-assets/icon.svg       the source of the app icon
+assets/logo.svg       the logo, made by `bun run icon`
 tests/unit/           unit tests of the interface, in the same folders as the code they test
 tests/e2e/            end-to-end tests of the real app
 tests/installer/      the test of the finished installer
@@ -52,6 +52,7 @@ tests/installer/      the test of the finished installer
 | `bun run dev` | Starts the app and reloads it after changes |
 | `bun run build` | Builds the app into `target/release` and its installer into `target/release/bundle/nsis` |
 | `bun run i18n` | Compiles `messages` into `src/paraglide`. The result is committed |
+| `bun run icon` | Draws the logo and makes the app icon from it. Both are committed |
 | `bun run lint` | Checks types, ESLint rules and formatting |
 | `bun run lint:rust` | Checks the formatting of Rust code and runs Clippy |
 | `bun run format` | Formats all code and fixes what ESLint can |

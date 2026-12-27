@@ -1,0 +1,126 @@
+/**
+ * Draws the logo and makes the icon of the app from it. Run it with `bun run icon` after a change.
+ *
+ * @remarks
+ * The logo is a page with a folded corner. Two lines cut it into an S. Windows shows it in many
+ * sizes, and each one is drawn on its own with edges on whole pixels, so small icons stay sharp.
+ *
+ * @packageDocumentation
+ */
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+/** The logo at one size, in pixels. */
+interface Drawing {
+  /** The width and height of the whole picture. */
+  readonly size: number;
+  /** How thick the S is. */
+  readonly stroke: number;
+  /** How wide the lines are that cut the page. */
+  readonly line: number;
+  /** The width of the page. */
+  readonly width: number;
+  /** The radius of the corners. */
+  readonly radius: number;
+}
+
+const PAGE = "#17808f";
+const FOLD = "#8fd3dc";
+const ROOT = resolve(import.meta.dirname, "..");
+
+/** The logo for everything that isn't an icon of Windows. */
+const LOGO: Drawing = { size: 48, stroke: 10, line: 5, width: 32, radius: 2 };
+
+/** The icon in each size that Windows asks for, from 16 pixels to 256, also on screens with scaling. */
+const ICONS: readonly Drawing[] = [
+  { size: 16, stroke: 3, line: 2, width: 10, radius: 0.5 },
+  { size: 20, stroke: 4, line: 2, width: 12, radius: 1 },
+  { size: 24, stroke: 5, line: 3, width: 15, radius: 1 },
+  { size: 32, stroke: 7, line: 3, width: 20, radius: 1 },
+  { size: 40, stroke: 9, line: 4, width: 27, radius: 2 },
+  LOGO,
+  { size: 64, stroke: 14, line: 7, width: 44, radius: 3 },
+  { size: 256, stroke: 54, line: 27, width: 172, radius: 11 },
+];
+
+/**
+ * Draws the logo.
+ *
+ * @param drawing - The logo at one size.
+ * @returns The picture as SVG.
+ */
+function draw({ size, stroke, line, width, radius: r }: Drawing): string {
+  const left = Math.floor((size - width) / 2);
+  const top = Math.floor((size - 3 * stroke - 2 * line) / 2);
+  const right = left + width;
+  // The upper and lower edges of both lines, and the lower edge of the page
+  const [a, b, c, d, bottom] = [stroke, line, stroke, line, stroke].map(
+    (_, index, heights) => top + heights.slice(0, index + 1).reduce((sum, height) => sum + height),
+  ) as [number, number, number, number, number];
+  const fold = right - stroke;
+  const page = [
+    `M${left + r} ${top}H${fold}V${a - r}a${r} ${r} 0 0 0 ${r} ${r}H${left + stroke}V${b}H${right - r}a${r} ${r} 0 0 1 ${r} ${r}`,
+    `V${bottom - r}a${r} ${r} 0 0 1-${r} ${r}H${left + r}a${r} ${r} 0 0 1-${r}-${r}V${d}H${fold}V${c}`,
+    `H${left + r}a${r} ${r} 0 0 1-${r}-${r}V${top + r}a${r} ${r} 0 0 1 ${r}-${r}Z`,
+  ].join("");
+  const corner = `M${fold} ${top}L${right} ${a}H${fold + r}a${r} ${r} 0 0 1-${r}-${r}Z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
+  <path fill="${PAGE}" d="${page}" />
+  <path fill="${FOLD}" d="${corner}" />
+</svg>
+`;
+}
+
+/**
+ * Turns the logo into a PNG file.
+ *
+ * @param drawing - The logo at one size.
+ * @returns The content of the file.
+ */
+function render(drawing: Drawing): Buffer {
+  const folder = mkdtempSync(join(tmpdir(), "share-check-icon-"));
+  const source = join(folder, "icon.svg");
+  writeFileSync(source, draw(drawing));
+  const tauri = resolve(ROOT, "node_modules/@tauri-apps/cli/tauri.js");
+  const size = drawing.size.toString();
+  // Its warnings are about fonts of this computer, which the logo doesn't use. A failure still throws
+  execFileSync(process.execPath, [tauri, "icon", source, "--output", folder, "--png", size], {
+    cwd: ROOT,
+    stdio: "pipe",
+  });
+  return readFileSync(join(folder, `${size}x${size}.png`));
+}
+
+/**
+ * Puts pictures into one icon file of Windows.
+ *
+ * @param pictures - The size and the PNG file of each picture.
+ * @returns The content of the icon file.
+ */
+function pack(pictures: readonly { readonly size: number; readonly png: Buffer }[]): Buffer {
+  const header = Buffer.alloc(6 + 16 * pictures.length);
+  // The kind of the file, 1 for icons, and the number of pictures
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(pictures.length, 4);
+  let offset = header.length;
+  for (const [index, { size, png }] of pictures.entries()) {
+    const entry = 6 + 16 * index;
+    // The size has one byte, in which 0 stands for 256
+    header.writeUInt8(size % 256, entry);
+    header.writeUInt8(size % 256, entry + 1);
+    // One plane with 32 bits per pixel
+    header.writeUInt16LE(1, entry + 4);
+    header.writeUInt16LE(32, entry + 6);
+    header.writeUInt32LE(png.length, entry + 8);
+    header.writeUInt32LE(offset, entry + 12);
+    offset += png.length;
+  }
+  return Buffer.concat([header, ...pictures.map(({ png }) => png)]);
+}
+
+writeFileSync(resolve(ROOT, "assets/logo.svg"), draw(LOGO));
+const icon = pack(ICONS.map((drawing) => ({ size: drawing.size, png: render(drawing) })));
+writeFileSync(resolve(ROOT, "src-tauri/icons/icon.ico"), icon);
+console.log("Drew assets/logo.svg and src-tauri/icons/icon.ico");
