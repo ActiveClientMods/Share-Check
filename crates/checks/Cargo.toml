@@ -7,9 +7,11 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+flate2 = { version = "1.1.11", default-features = false, features = ["zlib-rs"] }
 hayro = "0.10.0"
 hayro-interpret = "0.10.0"
 hayro-syntax = "0.10.0"
+kamadak-exif = "0.6.2"
 quick-xml = "0.43.0"
 serde = { version = "1.0.230", features = ["derive"] }
 thiserror = "2.0.24"

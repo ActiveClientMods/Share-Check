@@ -18,6 +18,16 @@ pub fn read_date(text: &str) -> Option<String> {
     Some(format!("{day} {hour}:{minute}{}", read_zone(zone)?))
 }
 
+/// Does the same with a date from a camera, `2026:12:27 10:03:00`. Its time zone is written apart from it.
+/// Cameras that don't know the date write zeros, which is no date either.
+pub fn read_exif_date(text: &str, zone: Option<&str>) -> Option<String> {
+    let (day, clock) = text.split_once(' ')?;
+    if day.starts_with("0000") {
+        return None;
+    }
+    read_date(&format!("{day}T{clock}{}", zone.unwrap_or_default()))
+}
+
 /// Returns the difference to the time in Greenwich, with a space in front. An unknown one is empty.
 fn read_zone(zone: &str) -> Option<String> {
     let numbers = digits(zone);
@@ -67,6 +77,31 @@ mod tests {
                 read_date("D:202612271003").as_deref(),
                 Some("2026-12-27 10:03")
             );
+        }
+    }
+
+    /// Dates from a camera.
+    mod given_the_date_of_a_photo {
+        use super::*;
+
+        #[test]
+        fn when_it_is_read_then_the_time_zone_is_added_if_it_is_known() {
+            let date = "2026:12:27 10:03:00";
+
+            assert_eq!(
+                read_exif_date(date, None).as_deref(),
+                Some("2026-12-27 10:03")
+            );
+            assert_eq!(
+                read_exif_date(date, Some("+01:00")).as_deref(),
+                Some("2026-12-27 10:03 +01:00")
+            );
+        }
+
+        #[test]
+        fn when_the_camera_did_not_know_it_then_there_is_none() {
+            assert_eq!(read_exif_date("0000:00:00 00:00:00", None), None);
+            assert_eq!(read_exif_date("    :  :     :  :  ", None), None);
         }
     }
 

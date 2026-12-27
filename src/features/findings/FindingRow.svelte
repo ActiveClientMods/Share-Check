@@ -3,8 +3,8 @@
 <script lang="ts">
   import type { Finding } from "../../backend/generated/Finding";
   import { m } from "../../paraglide/messages";
-  import { revealedText } from "./groups";
-  import { propertyLabel, TEXT_PARTS } from "./labels";
+  import { documentPlace, revealedText } from "./groups";
+  import { TEXT_PARTS } from "./labels";
 
   /** What it needs. */
   interface Props {
@@ -50,7 +50,7 @@
       {#if place.cells}<small>{place.cells}</small>{/if}
     </p>
   {:else}
-    <p>{finding.kind === "property" ? propertyLabel(finding.name) : m.placeDocument()}</p>
+    <p>{documentPlace(finding)}</p>
   {/if}
 </li>
 

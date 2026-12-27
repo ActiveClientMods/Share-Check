@@ -4,16 +4,12 @@ use hayro_syntax::object::{Dict, ObjectIdentifier, Stream, String as PdfString};
 
 use super::PdfDocument;
 use super::text::read_text;
-use crate::date::read_date;
 use crate::error::CheckError;
+use crate::properties::{custom_name, from_xmp, readable};
 use crate::registry::{Check, CheckId};
 use crate::report::{Finding, Findings, Gap, Place, PropertyName};
-use crate::text::tidy;
 use crate::xml::decode_xml;
-use crate::xmp::{XmpProperty, read_xmp};
-
-/// The namespace that XMP uses for properties PDF programs or their users made up.
-const CUSTOM: &str = "http://ns.adobe.com/pdfx/1.3/";
+use crate::xmp::read_xmp;
 
 /// Finds who made the document, with what, when, and what else its properties tell.
 pub struct Properties;
@@ -97,36 +93,4 @@ fn read_info(list: &Dict<'_>) -> Vec<(PropertyName, String)> {
             Some((name, readable(value)))
         })
         .collect()
-}
-
-/// Returns the name and the value of a property in XMP, or `None` for technical ones.
-fn from_xmp(property: XmpProperty) -> Option<(PropertyName, String)> {
-    let name = match (property.namespace.as_str(), property.name.as_str()) {
-        ("http://purl.org/dc/elements/1.1/", "title") => PropertyName::Title,
-        ("http://purl.org/dc/elements/1.1/", "creator") => PropertyName::Author,
-        ("http://purl.org/dc/elements/1.1/", "description") => PropertyName::Subject,
-        ("http://purl.org/dc/elements/1.1/", "subject")
-        | ("http://ns.adobe.com/pdf/1.3/", "Keywords") => PropertyName::Keywords,
-        ("http://ns.adobe.com/pdf/1.3/", "Producer")
-        | ("http://ns.adobe.com/xap/1.0/", "CreatorTool") => PropertyName::Program,
-        ("http://ns.adobe.com/xap/1.0/", "CreateDate") => PropertyName::Created,
-        ("http://ns.adobe.com/xap/1.0/", "ModifyDate") => PropertyName::Changed,
-        (CUSTOM, name) => custom_name(name)?,
-        _ => return None,
-    };
-    Some((name, readable(tidy(&property.value)?)))
-}
-
-/// Returns the name of a property that isn't in the standard. Office programs write some of them.
-fn custom_name(name: &str) -> Option<PropertyName> {
-    Some(match name {
-        "Company" => PropertyName::Company,
-        "Manager" => PropertyName::Manager,
-        name => PropertyName::Custom(tidy(name)?),
-    })
-}
-
-/// Returns a date the way the window shows it, and any other text as it is.
-fn readable(value: String) -> String {
-    read_date(&value).unwrap_or(value)
 }

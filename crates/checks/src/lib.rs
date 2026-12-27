@@ -6,6 +6,8 @@ mod error;
 mod excel;
 mod office;
 mod pdf;
+mod photo;
+mod properties;
 mod read;
 mod registry;
 mod report;
@@ -45,6 +47,12 @@ pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
             let document = pdf::PdfDocument::open(content)?;
             let findings = registry::run_all(registry::PDF_CHECKS, &document)?;
             Ok(findings.into_report(FileKind::Pdf, Some(document.page_count())))
+        }
+        Container::Image => {
+            let photo = photo::Photo::read(&content)?;
+            let mut findings = registry::run_all(registry::PHOTO_CHECKS, &photo)?;
+            photo.add_gaps(&mut findings);
+            Ok(findings.into_report(FileKind::Image, None))
         }
         Container::Zip => check_package(office::Package::open(content)?),
         Container::Compound if office::is_encrypted(&content) => Err(CheckError::Encrypted(None)),

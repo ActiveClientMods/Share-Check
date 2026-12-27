@@ -3,8 +3,9 @@
 use std::path::PathBuf;
 use std::{env, fs, io};
 
+use test_files::exif::Tag;
 use test_files::pdf::{Annotation, Document, Page, bomb, build};
-use test_files::{excel, word};
+use test_files::{excel, image, word};
 
 /// Writes all files over those of an earlier run.
 ///
@@ -21,6 +22,7 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("properties.pdf"), properties())?;
     fs::write(folder.join("offer.docx"), offer())?;
     fs::write(folder.join("prices.xlsx"), prices())?;
+    fs::write(folder.join("photo.jpg"), photo())?;
     fs::write(folder.join("clean.pdf"), clean())?;
     fs::write(folder.join("bomb.pdf"), bomb()?)?;
     fs::write(folder.join("damaged.pdf"), &clean()[..40])
@@ -100,6 +102,17 @@ fn prices() -> Vec<u8> {
         )
         .link("file:///C:/Users/erika/Purchase.xlsx")
         .core("<dc:creator>Erika Muster</dc:creator>")
+        .build()
+}
+
+/// Returns a photo that tells where, when and with what it was taken. The place is in the open sea.
+fn photo() -> Vec<u8> {
+    image::Jpeg::default()
+        .field(image::text(Tag::Make, "Invented"))
+        .field(image::text(Tag::Model, "Phone 9"))
+        .field(image::text(Tag::BodySerialNumber, "SN-000123"))
+        .field(image::text(Tag::DateTimeOriginal, "2026:12:27 10:03:00"))
+        .location(([54, 30, 0], "N"), ([7, 15, 0], "E"))
         .build()
 }
 

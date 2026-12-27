@@ -10,7 +10,7 @@ use super::Place;
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum Severity {
-    /// Someone meant to hide this, and it is still there.
+    /// Someone meant to hide this and it is still there, or it tells where someone was.
     High,
     /// It may be there by accident.
     Medium,
@@ -107,6 +107,22 @@ pub enum PropertyName {
     Category,
     /// The folder it was saved in, which often has the name of a user in it.
     Folder,
+    /// The number of a camera or lens. It connects all photos taken with it.
+    SerialNumber,
+    /// Whose camera it is.
+    CameraOwner,
+    /// The name of the computer it was edited on.
+    Computer,
+    /// The name of the place where a photo was taken.
+    PlaceName,
+    /// The camera or phone.
+    Camera,
+    /// The lens of the camera.
+    Lens,
+    /// When a photo was taken.
+    Taken,
+    /// Who has the rights.
+    Copyright,
     /// A program that made it.
     Program,
     /// The template it was made from.
@@ -129,9 +145,15 @@ impl PropertyName {
     #[must_use]
     pub fn severity(&self) -> Severity {
         match self {
-            Self::Author | Self::LastEditor | Self::Company | Self::Manager | Self::Folder => {
-                Severity::Medium
-            }
+            Self::Author
+            | Self::LastEditor
+            | Self::Company
+            | Self::Manager
+            | Self::Folder
+            | Self::SerialNumber
+            | Self::CameraOwner
+            | Self::Computer
+            | Self::PlaceName => Severity::Medium,
             _ => Severity::Low,
         }
     }
@@ -201,6 +223,17 @@ pub enum Finding {
         /// Where they are.
         place: Place,
     },
+    /// Where a photo was taken.
+    Location {
+        /// How far north, in degrees. It is negative in the south.
+        latitude: f64,
+        /// How far east, in degrees. It is negative in the west.
+        longitude: f64,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
     /// A link to another file.
     ExternalLink {
         /// The place of the other file.
@@ -253,6 +286,7 @@ impl Finding {
             | Self::HiddenText { severity, .. }
             | Self::HiddenSheet { severity, .. }
             | Self::HiddenCells { severity, .. }
+            | Self::Location { severity, .. }
             | Self::ExternalLink { severity, .. }
             | Self::Comment { severity, .. }
             | Self::AttachedFile { severity, .. }

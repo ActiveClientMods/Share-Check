@@ -89,6 +89,22 @@ severity: Severity,
 /**
  * Where they are.
  */
+place: Place, } | { "kind": "location", 
+/**
+ * How far north, in degrees. It is negative in the south.
+ */
+latitude: number, 
+/**
+ * How far east, in degrees. It is negative in the west.
+ */
+longitude: number, 
+/**
+ * How much it matters.
+ */
+severity: Severity, 
+/**
+ * Where it is.
+ */
 place: Place, } | { "kind": "externalLink", 
 /**
  * The place of the other file.

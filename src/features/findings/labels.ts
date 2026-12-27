@@ -12,6 +12,7 @@ export const FILE_KINDS: Readonly<Record<FileKind, () => string>> = {
   pdf: m.kindPdf,
   word: m.kindWord,
   excel: m.kindExcel,
+  image: m.kindImage,
 };
 
 /** Says what each check looks for. */
@@ -21,6 +22,7 @@ export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   hiddenText: m.checkHiddenText,
   hiddenSheets: m.checkHiddenSheets,
   hiddenCells: m.checkHiddenCells,
+  location: m.checkLocation,
   externalLinks: m.checkExternalLinks,
   comments: m.checkComments,
   attachedFiles: m.checkAttachedFiles,
@@ -34,9 +36,21 @@ export const GAPS: Readonly<Record<Gap, () => string>> = {
   embeddedFiles: m.gapEmbeddedFiles,
   pivotData: m.gapPivotData,
   dataConnections: m.gapDataConnections,
+  dataBehindImage: m.gapDataBehindImage,
+  preview: m.gapPreview,
+  makerNotes: m.gapMakerNotes,
+  pressData: m.gapPressData,
   unreadableFonts: m.gapUnreadableFonts,
   unreadableProperties: m.gapUnreadableProperties,
   furtherFindings: m.gapFurtherFindings,
+};
+
+/** Says how to remove the properties of each kind of file. */
+export const PROPERTY_ADVICE: Readonly<Record<FileKind, () => string>> = {
+  pdf: m.adviceProperties,
+  word: m.adviceOfficeProperties,
+  excel: m.adviceOfficeProperties,
+  image: m.advicePhotoProperties,
 };
 
 /** Says what a tracked change did, and what to do about it. */
@@ -76,6 +90,14 @@ const PROPERTIES: Readonly<Record<Extract<PropertyName, string>, () => string>> 
   description: m.propertyDescription,
   category: m.propertyCategory,
   folder: m.propertyFolder,
+  serialNumber: m.propertySerialNumber,
+  cameraOwner: m.propertyCameraOwner,
+  computer: m.propertyComputer,
+  placeName: m.propertyPlaceName,
+  camera: m.propertyCamera,
+  lens: m.propertyLens,
+  taken: m.propertyTaken,
+  copyright: m.propertyCopyright,
   program: m.propertyProgram,
   template: m.propertyTemplate,
   editingMinutes: m.propertyEditingMinutes,
