@@ -27,4 +27,11 @@ export interface Backend {
    * @returns A promise of the function that ends the subscription.
    */
   onFileChecked(listener: (file: FileChecked) => void): Promise<Unsubscribe>;
+
+  /**
+   * Says that the window listens now. Only then the Rust part sends files, also those from before.
+   *
+   * @returns A promise that is done when the Rust part knows.
+   */
+  windowReady(): Promise<void>;
 }

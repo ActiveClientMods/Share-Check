@@ -26,6 +26,20 @@
     }
   },
   "bundle": {
-    "active": false
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "ActiveClientMods",
+    "homepage": "https://github.com/ActiveClientMods/Share-Check",
+    "shortDescription": "Shows what a file would reveal before you send it",
+    "copyright": "MIT License",
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "German"],
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "installer/hooks.nsh"
+      }
+    }
   }
 }

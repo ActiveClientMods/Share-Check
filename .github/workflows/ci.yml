@@ -1,4 +1,4 @@
-# Checks pull requests and what lands on main. The jobs lint, rust, e2e and build run
+# Checks pull requests and what lands on main. The jobs lint, rust, e2e and installer run
 # at the same time.
 #
 # The rules for main require only the last job, ci. It always runs and reports the result of all
@@ -109,7 +109,7 @@ jobs:
           path: tests/out
           retention-days: 7
 
-  build:
+  installer:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: windows-2025-vs2026
@@ -126,9 +126,15 @@ jobs:
       - name: Check that the test driver is not in the app
         shell: bash
         run: "! grep -q TAURI_WEBDRIVER_PORT target/release/share-check.exe"
+      - run: cargo run --locked --package test-files -- tests/out/files
+      - name: Install the app, check files from the Explorer menu and uninstall it
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem target/release/bundle/nsis/*-setup.exe
+          tests/installer/check-installer.ps1 -Installer $installer -Folder tests/out/files -ExpectedText 'Erika Muster'
 
   ci:
-    needs: [changes, lint, rust, e2e, build]
+    needs: [changes, lint, rust, e2e, installer]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -138,9 +144,9 @@ jobs:
         env:
           CODE: ${{ needs.changes.outputs.code }}
           CHANGES: ${{ needs.changes.result }}
-          RESULTS: ${{ needs.lint.result }} ${{ needs.rust.result }} ${{ needs.e2e.result }} ${{ needs.build.result }}
+          RESULTS: ${{ needs.lint.result }} ${{ needs.rust.result }} ${{ needs.e2e.result }} ${{ needs.installer.result }}
         run: |
-          echo "changes: $CHANGES, code: $CODE, lint, rust, e2e, build: $RESULTS"
+          echo "changes: $CHANGES, code: $CODE, lint, rust, e2e, installer: $RESULTS"
           test "$CHANGES" = success
           if [ "$CODE" = false ]; then
             test "$RESULTS" = "skipped skipped skipped skipped"

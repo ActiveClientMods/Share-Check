@@ -6,6 +6,8 @@
 mod checking;
 mod intake;
 
+use std::path::Path;
+
 /// Opens the window and runs the app until it is closed.
 ///
 /// # Errors
@@ -15,8 +17,16 @@ fn main() -> tauri::Result<()> {
     tracing_subscriber::fmt().init();
 
     let builder = tauri::Builder::default()
-        .manage(intake::FileNumbers::default())
-        .on_window_event(intake::on_window_event);
+        // Has to be the first plugin, as it ends a second start before anything else happens
+        .plugin(tauri_plugin_single_instance::init(
+            |app, arguments, folder| {
+                intake::on_second_start(app, arguments, Path::new(&folder));
+            },
+        ))
+        .manage(intake::Intake::default())
+        .invoke_handler(tauri::generate_handler![intake::window_ready])
+        .on_window_event(intake::on_window_event)
+        .setup(|app| Ok(intake::on_first_start(app.handle())?));
 
     #[cfg(feature = "e2e")]
     let builder = builder.plugin(tauri_plugin_wdio_webdriver::init());

@@ -21,3 +21,4 @@ await backend.onFileChecked(({ number, outcome }) => {
   fileList.finish(number, outcome);
 });
 mount(App, { target, props: { fileList } });
+await backend.windowReady();
