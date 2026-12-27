@@ -12,6 +12,8 @@ pub enum Gap {
     TextInImages,
     /// Layers that are switched off.
     HiddenLayers,
+    /// Files inside the file, such as the table behind a chart.
+    EmbeddedFiles,
     /// Text in a font that can't be read.
     UnreadableFonts,
     /// Properties of the document that are damaged.

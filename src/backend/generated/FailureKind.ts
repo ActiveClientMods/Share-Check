@@ -3,4 +3,4 @@
 /**
  * Why a file could not be checked, as the window learns it. The window has a sentence for each.
  */
-export type FailureKind = "notFound" | "noAccess" | "inUse" | "unreadable" | "folder" | "tooLarge" | "unsupported" | "encrypted" | "damaged" | "timedOut" | "stopped" | "internal";
+export type FailureKind = "notFound" | "noAccess" | "inUse" | "unreadable" | "folder" | "tooLarge" | "unpacksTooLarge" | "unsupported" | "encrypted" | "damaged" | "timedOut" | "stopped" | "internal";

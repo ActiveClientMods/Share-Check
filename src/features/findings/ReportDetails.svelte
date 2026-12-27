@@ -17,7 +17,7 @@
   const { report, selection }: Props = $props();
 </script>
 
-{#each groupFindings(report.findings) as group (group.title)}
+{#each groupFindings(report) as group (group.title)}
   <FindingGroup {group} {selection} />
 {:else}
   <p>{m.nothingFound()}</p>

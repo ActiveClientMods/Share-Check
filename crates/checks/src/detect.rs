@@ -3,6 +3,8 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+use crate::office::COMPOUND_FILE;
+
 /// How far into the file the header of a PDF may start. Readers accept some bytes in front of it.
 const PDF_HEADER_RANGE: usize = 1024;
 
@@ -13,14 +15,31 @@ const PDF_HEADER_RANGE: usize = 1024;
 pub enum FileKind {
     /// A PDF document.
     Pdf,
+    /// A Word document.
+    Word,
 }
 
-impl FileKind {
-    /// Returns the kind of a file with this content, if it is one that can be checked.
-    #[must_use]
+/// How the content of a file is packed. Several kinds of files can share this.
+#[derive(Clone, Copy)]
+pub enum Container {
+    /// A PDF document.
+    Pdf,
+    /// A ZIP file, as newer Office files are.
+    Zip,
+    /// The older kind of Office file.
+    Compound,
+}
+
+impl Container {
+    /// Tells it by the first bytes of the file.
     pub fn detect(content: &[u8]) -> Option<Self> {
-        let start = &content[..content.len().min(PDF_HEADER_RANGE)];
-        start
+        if content.starts_with(b"PK\x03\x04") {
+            return Some(Self::Zip);
+        }
+        if content.starts_with(COMPOUND_FILE) {
+            return Some(Self::Compound);
+        }
+        content[..content.len().min(PDF_HEADER_RANGE)]
             .windows(b"%PDF-".len())
             .any(|bytes| bytes == b"%PDF-")
             .then_some(Self::Pdf)

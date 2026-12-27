@@ -1,0 +1,262 @@
+//! An Office file, which is a ZIP file with many parts.
+
+use std::io::{Cursor, Read};
+
+use zip::ZipArchive;
+use zip::result::ZipError;
+
+use crate::error::CheckError;
+use crate::xml::{Element, Visitor, XmlError, decode_xml, read_xml};
+
+/// The most bytes that all parts of a file may unpack to. More of them don't fit into the memory of a
+/// worker, and a small file that unpacks to so much is meant to do harm.
+const MOST_UNPACKED: u64 = 500 * 1024 * 1024;
+
+/// An open Office file.
+pub struct Package {
+    /// The parts.
+    archive: ZipArchive<Cursor<Vec<u8>>>,
+    /// How many bytes may still be unpacked.
+    left: u64,
+}
+
+/// Leads from one part to another.
+pub struct Relationship {
+    /// What the other part is for, such as `comments`.
+    pub kind: String,
+    /// The name of the other part.
+    pub target: String,
+}
+
+impl Package {
+    /// Opens a file from its content.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the list of its parts is damaged.
+    pub fn open(content: Vec<u8>) -> Result<Self, CheckError> {
+        Self::with_limit(content, MOST_UNPACKED)
+    }
+
+    /// Does what [`Self::open`] says, with a limit for the unpacked bytes.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the list of its parts is damaged.
+    fn with_limit(content: Vec<u8>, left: u64) -> Result<Self, CheckError> {
+        let archive = ZipArchive::new(Cursor::new(content))
+            .map_err(|cause| CheckError::Damaged(cause.into()))?;
+        Ok(Self { archive, left })
+    }
+
+    /// Returns whether there is a part whose name starts like this.
+    pub fn has_part_in(&self, folder: &str) -> bool {
+        self.archive
+            .file_names_raw()
+            .any(|name| name.starts_with(folder.as_bytes()) && !name.ends_with(b"/"))
+    }
+
+    /// Returns the XML of a part, or `None` when there is no such part.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the part is damaged or unpacks to too much.
+    pub fn read(&mut self, part: &str) -> Result<Option<String>, CheckError> {
+        let file = match self.archive.by_name(part) {
+            Ok(file) => file,
+            Err(ZipError::FileNotFound) => return Ok(None),
+            Err(cause) => return Err(CheckError::Damaged(cause.into())),
+        };
+        let mut content = Vec::new();
+        // The size in the list of parts may be a lie
+        file.take(self.left + 1)
+            .read_to_end(&mut content)
+            .map_err(|cause| CheckError::Damaged(cause.into()))?;
+        self.left = self
+            .left
+            .checked_sub(content.len() as u64)
+            .ok_or(CheckError::UnpacksTooLarge)?;
+        Ok(Some(decode_xml(content)))
+    }
+
+    /// Shows `visitor` everything in a part. Does nothing when there is no such part.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the part is damaged or unpacks to too much.
+    pub fn visit(&mut self, part: &str, visitor: &mut impl Visitor) -> Result<(), CheckError> {
+        if let Some(xml) = self.read(part)? {
+            read_xml(&xml, visitor).map_err(|cause| CheckError::Damaged(cause.into()))?;
+        }
+        Ok(())
+    }
+
+    /// Returns to which other parts a part leads. The name of the file itself is empty.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the list is damaged or unpacks to too much.
+    pub fn relationships(&mut self, part: &str) -> Result<Vec<Relationship>, CheckError> {
+        let (folder, name) = part.rsplit_once('/').unwrap_or(("", part));
+        let list = if folder.is_empty() {
+            format!("_rels/{name}.rels")
+        } else {
+            format!("{folder}/_rels/{name}.rels")
+        };
+        let mut reader = Relationships {
+            folder,
+            found: Vec::new(),
+        };
+        self.visit(&list, &mut reader)?;
+        Ok(reader.found)
+    }
+
+    /// Returns the name of the part with the document itself and what kind of document it is, or `None`
+    /// for other ZIP files.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the lists that say so are damaged.
+    pub fn main_part(&mut self) -> Result<Option<(String, String)>, CheckError> {
+        let main = self
+            .relationships("")?
+            .into_iter()
+            .find(|relationship| relationship.kind == "officeDocument");
+        let Some(main) = main else {
+            return Ok(None);
+        };
+        let mut types = ContentTypes {
+            part: &main.target,
+            by_name: None,
+            by_extension: None,
+        };
+        self.visit("[Content_Types].xml", &mut types)?;
+        let kind = types.by_name.or(types.by_extension);
+        Ok(kind.map(|kind| (main.target, kind)))
+    }
+}
+
+/// Reads where a part leads to.
+struct Relationships<'a> {
+    /// The folder of the part.
+    folder: &'a str,
+    /// What was read so far.
+    found: Vec<Relationship>,
+}
+
+impl Visitor for Relationships<'_> {
+    fn open(&mut self, element: &Element<'_>) -> Result<(), XmlError> {
+        // Others lead out of the file, such as links
+        let is_external = element.attribute("TargetMode")?.as_deref() == Some("External");
+        if element.name().1 != "Relationship" || is_external {
+            return Ok(());
+        }
+        let text = |name| Ok::<_, XmlError>(element.attribute(name)?.unwrap_or_default());
+        self.found.push(Relationship {
+            // Both versions of the standard have their own addresses that end alike
+            kind: text("Type")?
+                .rsplit('/')
+                .next()
+                .unwrap_or_default()
+                .to_owned(),
+            target: resolve(self.folder, &text("Target")?),
+        });
+        Ok(())
+    }
+
+    fn text(&mut self, _text: &str) {}
+
+    fn close(&mut self) {}
+}
+
+/// Looks up what kind of content a part has.
+struct ContentTypes<'a> {
+    /// The name of the part.
+    part: &'a str,
+    /// What the list says about this part.
+    by_name: Option<String>,
+    /// What the list says about parts with this extension.
+    by_extension: Option<String>,
+}
+
+impl Visitor for ContentTypes<'_> {
+    fn open(&mut self, element: &Element<'_>) -> Result<(), XmlError> {
+        let is_about = |name: &str, own: &str| {
+            Ok::<_, XmlError>(
+                element
+                    .attribute(name)?
+                    .is_some_and(|value| value.trim_start_matches('/').eq_ignore_ascii_case(own)),
+            )
+        };
+        let extension = self.part.rsplit('.').next().unwrap_or_default();
+        match element.name().1 {
+            "Override" if is_about("PartName", self.part)? => {
+                self.by_name = element.attribute("ContentType")?;
+            }
+            "Default" if is_about("Extension", extension)? => {
+                self.by_extension = element.attribute("ContentType")?;
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    fn text(&mut self, _text: &str) {}
+
+    fn close(&mut self) {}
+}
+
+/// Returns the name of the part that `target` means in a part in `folder`.
+fn resolve(folder: &str, target: &str) -> String {
+    if let Some(target) = target.strip_prefix('/') {
+        return target.to_owned();
+    }
+    let mut path: Vec<&str> = folder.split('/').filter(|name| !name.is_empty()).collect();
+    for name in target.split('/') {
+        match name {
+            ".." => {
+                path.pop();
+            }
+            "." | "" => {}
+            name => path.push(name),
+        }
+    }
+    path.join("/")
+}
+
+#[cfg(test)]
+mod tests {
+    //! Tests how parts are found and how much is unpacked.
+
+    use test_files::word::Document;
+
+    use super::*;
+
+    /// Targets as programs write them.
+    mod given_the_target_of_a_relationship {
+        use super::*;
+
+        #[test]
+        fn when_it_is_resolved_then_it_is_the_name_of_a_part() {
+            assert_eq!(resolve("word", "header1.xml"), "word/header1.xml");
+            assert_eq!(resolve("word", "/word/header1.xml"), "word/header1.xml");
+            assert_eq!(resolve("word", "../docProps/app.xml"), "docProps/app.xml");
+            assert_eq!(resolve("", "word/document.xml"), "word/document.xml");
+        }
+    }
+
+    /// A file whose parts are larger than the limit.
+    mod given_a_file_that_unpacks_to_too_much {
+        use super::*;
+
+        #[test]
+        fn when_a_part_is_read_then_it_stops_at_the_limit() {
+            let content = Document::new(&"<w:p/>".repeat(1000)).build();
+            let mut package = Package::with_limit(content, 1000).unwrap();
+
+            let result = package.read("word/document.xml");
+
+            assert!(matches!(result, Err(CheckError::UnpacksTooLarge)));
+        }
+    }
+}

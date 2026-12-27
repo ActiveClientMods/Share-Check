@@ -47,6 +47,30 @@ impl Cover {
     }
 }
 
+/// What a tracked change did.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum ChangeKind {
+    /// Text was deleted. It is still in the file.
+    Deleted,
+    /// Text was added.
+    Inserted,
+    /// Text came here from another place.
+    Moved,
+}
+
+impl ChangeKind {
+    /// Returns how much a change of this kind matters.
+    #[must_use]
+    pub fn severity(self) -> Severity {
+        match self {
+            Self::Deleted => Severity::High,
+            Self::Inserted | Self::Moved => Severity::Medium,
+        }
+    }
+}
+
 /// What a property of a document tells. They are shown in this order.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -54,6 +78,8 @@ impl Cover {
 pub enum PropertyName {
     /// Who wrote it.
     Author,
+    /// Who changed it last.
+    LastEditor,
     /// For which company.
     Company,
     /// Who is in charge of the author.
@@ -64,12 +90,22 @@ pub enum PropertyName {
     Subject,
     /// Words to find it by.
     Keywords,
+    /// What someone wrote about it.
+    Description,
+    /// What it belongs to.
+    Category,
     /// A program that made it.
     Program,
+    /// The template it was made from.
+    Template,
+    /// How many minutes someone worked on it.
+    EditingMinutes,
     /// When it was made.
     Created,
     /// When it was changed for the last time.
     Changed,
+    /// When it was printed for the last time.
+    Printed,
     /// Something else, with the name that the file gives it.
     Custom(String),
 }
@@ -80,7 +116,7 @@ impl PropertyName {
     #[must_use]
     pub fn severity(&self) -> Severity {
         match self {
-            Self::Author | Self::Company | Self::Manager => Severity::Medium,
+            Self::Author | Self::LastEditor | Self::Company | Self::Manager => Severity::Medium,
             _ => Severity::Low,
         }
     }
@@ -101,6 +137,28 @@ pub enum Finding {
         text: String,
         /// What lies on top of it.
         cover: Cover,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
+    /// Text that Word keeps because it tracks changes.
+    TrackedChange {
+        /// The text. A very long one is cut.
+        text: String,
+        /// What was done with it.
+        change: ChangeKind,
+        /// Who did it, if the file says so.
+        author: Option<String>,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
+    /// Text that is marked as hidden.
+    HiddenText {
+        /// The text. A very long one is cut.
+        text: String,
         /// How much it matters.
         severity: Severity,
         /// Where it is.
@@ -145,6 +203,8 @@ impl Finding {
     pub fn severity(&self) -> Severity {
         match self {
             Self::CoveredText { severity, .. }
+            | Self::TrackedChange { severity, .. }
+            | Self::HiddenText { severity, .. }
             | Self::Comment { severity, .. }
             | Self::AttachedFile { severity, .. }
             | Self::Property { severity, .. } => *severity,

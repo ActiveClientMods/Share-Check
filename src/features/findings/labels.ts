@@ -1,18 +1,23 @@
+import type { ChangeKind } from "../../backend/generated/ChangeKind";
 import type { CheckId } from "../../backend/generated/CheckId";
 import type { Cover } from "../../backend/generated/Cover";
 import type { FileKind } from "../../backend/generated/FileKind";
 import type { Gap } from "../../backend/generated/Gap";
 import type { PropertyName } from "../../backend/generated/PropertyName";
+import type { TextPart } from "../../backend/generated/TextPart";
 import { m } from "../../paraglide/messages";
 
 /** Names each kind of file. */
 export const FILE_KINDS: Readonly<Record<FileKind, () => string>> = {
   pdf: m.kindPdf,
+  word: m.kindWord,
 };
 
 /** Says what each check looks for. */
 export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   coveredText: m.checkCoveredText,
+  trackedChanges: m.checkTrackedChanges,
+  hiddenText: m.checkHiddenText,
   comments: m.checkComments,
   attachedFiles: m.checkAttachedFiles,
   properties: m.checkProperties,
@@ -22,9 +27,17 @@ export const CHECKS: Readonly<Record<CheckId, () => string>> = {
 export const GAPS: Readonly<Record<Gap, () => string>> = {
   textInImages: m.gapTextInImages,
   hiddenLayers: m.gapHiddenLayers,
+  embeddedFiles: m.gapEmbeddedFiles,
   unreadableFonts: m.gapUnreadableFonts,
   unreadableProperties: m.gapUnreadableProperties,
   furtherFindings: m.gapFurtherFindings,
+};
+
+/** Says what a tracked change did, and what to do about it. */
+export const CHANGES: Readonly<Record<ChangeKind, { title: () => string; advice: () => string }>> = {
+  deleted: { title: m.titleDeletedText, advice: m.adviceDeletedText },
+  inserted: { title: m.titleInsertedText, advice: m.adviceTrackedText },
+  moved: { title: m.titleMovedText, advice: m.adviceTrackedText },
 };
 
 /** Says what hides text from people who look at the page. */
@@ -36,17 +49,32 @@ export const COVERS: Readonly<Record<Cover, () => string>> = {
   redactionMark: m.coverRedactionMark,
 };
 
+/** Says in which paragraph something is. */
+export const TEXT_PARTS: Readonly<Record<TextPart, (place: { number: number }) => string>> = {
+  body: m.placeParagraph,
+  header: m.placeHeader,
+  footer: m.placeFooter,
+  footnotes: m.placeFootnotes,
+  endnotes: m.placeEndnotes,
+};
+
 /** Names the properties that have the same meaning in every document. */
 const PROPERTIES: Readonly<Record<Extract<PropertyName, string>, () => string>> = {
   author: m.propertyAuthor,
+  lastEditor: m.propertyLastEditor,
   company: m.propertyCompany,
   manager: m.propertyManager,
   title: m.propertyTitle,
   subject: m.propertySubject,
   keywords: m.propertyKeywords,
+  description: m.propertyDescription,
+  category: m.propertyCategory,
   program: m.propertyProgram,
+  template: m.propertyTemplate,
+  editingMinutes: m.propertyEditingMinutes,
   created: m.propertyCreated,
   changed: m.propertyChanged,
+  printed: m.propertyPrinted,
 };
 
 /**
