@@ -1,9 +1,9 @@
 //! Tests which text counts as covered.
 
 use checks::{Cover, Finding, Gap, PageArea, Place, Report, Severity, check_bytes};
-use test_files::pdf::{Annotation, Box, Page, build};
-use test_files::pdf_writer::Name;
-use test_files::pdf_writer::types::LineCapStyle;
+use test_files::pdf::{Annotation, Box, Page, build, build_with_layers};
+use test_files::pdf_writer::types::{ColorSpaceOperand, LineCapStyle};
+use test_files::pdf_writer::{Name, Str};
 
 /// The covered text in most tests.
 const NAME: &str = "Erika Muster";
@@ -37,6 +37,15 @@ fn covered(page: Page) -> Vec<(String, Cover)> {
 /// Returns the finding of [`NAME`] under this cover.
 fn name_under(cover: Cover) -> Vec<(String, Cover)> {
     vec![(NAME.to_owned(), cover)]
+}
+
+/// Fills an area with one of the patterns of the test files.
+fn filled_with(page: Page, pattern: &str, [x, y, width, height]: Box) -> Page {
+    page.paint(|content| {
+        content.set_fill_color_space(ColorSpaceOperand::Pattern);
+        content.set_fill_pattern(None, Name(pattern.as_bytes()));
+        content.rect(x, y, width, height).fill_nonzero();
+    })
 }
 
 /// Text with something dark on top.
@@ -160,6 +169,115 @@ mod given_text_under_a_dark_shape {
         assert_eq!(covered(page), name_under(Cover::DarkShape));
     }
 
+    #[test]
+    fn when_a_stencil_is_filled_with_black_then_it_counts_as_a_dark_bar() {
+        assert_eq!(
+            covered(page_with_name().image("Stencil", OVER_NAME)),
+            name_under(Cover::DarkShape)
+        );
+    }
+
+    #[test]
+    fn when_the_bar_is_in_an_opaque_group_then_it_is_found() {
+        assert_eq!(
+            covered(page_with_name().image("Group", OVER_NAME)),
+            name_under(Cover::DarkShape)
+        );
+    }
+
+    #[test]
+    fn when_only_a_part_of_the_page_is_shown_then_the_place_is_measured_from_it() {
+        let report = check(
+            page_with_name()
+                .bar(OVER_NAME, 0.0)
+                .cropped([50.0, 500.0, 300.0, 300.0]),
+        );
+
+        let [
+            Finding::CoveredText {
+                place: Place::Page { area, .. },
+                ..
+            },
+        ] = report.findings.as_slice()
+        else {
+            panic!("expected one finding, got {:?}", report.findings);
+        };
+        assert_near(area, 7.8, 32.2);
+    }
+
+    #[test]
+    fn when_the_text_is_tilted_then_it_is_one_line() {
+        let page = Page::new()
+            .paint(|content| {
+                let (sin, cos) = 0.5_f32.sin_cos();
+                content.begin_text();
+                content.set_font(Name(b"Text"), 12.0);
+                content.set_text_matrix([cos, sin, -sin, cos, 72.0, 600.0]);
+                content.show(Str(NAME.as_bytes()));
+                content.end_text();
+            })
+            .bar([60.0, 590.0, 100.0, 70.0], 0.0);
+
+        assert_eq!(covered(page), name_under(Cover::DarkShape));
+    }
+
+    #[test]
+    fn when_words_are_apart_without_a_space_in_the_file_then_there_is_one_in_the_text() {
+        let page = Page::new()
+            .paint(|content| {
+                content.begin_text();
+                content.set_font(Name(b"Text"), 12.0);
+                content.next_line(72.0, 700.0);
+                content
+                    .show_positioned()
+                    .items()
+                    .show(Str(b"Erika"))
+                    .adjust(-300.0)
+                    .show(Str(b"Mu"))
+                    .adjust(20.0)
+                    .show(Str(b"ster"));
+                content.end_text();
+            })
+            .bar(OVER_NAME, 0.0);
+
+        assert_eq!(covered(page), name_under(Cover::DarkShape));
+    }
+
+    #[test]
+    fn when_the_document_has_several_pages_then_the_page_is_named() {
+        let pages = vec![
+            Page::new(),
+            page_with_name(),
+            page_with_name().bar(OVER_NAME, 0.0),
+        ];
+
+        let report = check_bytes(build(pages)).unwrap();
+
+        assert!(matches!(
+            report.findings.as_slice(),
+            [Finding::CoveredText {
+                place: Place::Page { page: 3, .. },
+                ..
+            }]
+        ));
+    }
+
+    #[test]
+    fn when_another_text_is_under_a_white_box_then_the_dark_bar_comes_first() {
+        let page = page_with_name()
+            .bar(OVER_NAME, 1.0)
+            .text(72.0, 600.0, "Musterweg 1")
+            .bar([70.0, 596.0, 80.0, 14.0], 0.0);
+
+        assert_eq!(
+            covered(page),
+            [
+                ("Musterweg 1".to_owned(), Cover::DarkShape),
+                (NAME.to_owned(), Cover::LightShape)
+            ]
+        );
+    }
+
     /// Asserts that an area starts near this place, in millimetres.
     #[track_caller]
     fn assert_near(area: &PageArea, left: f64, top: f64) {
@@ -200,6 +318,33 @@ mod given_text_under_another_cover {
         let page = page_with_name().image("Black", OVER_NAME);
 
         assert_eq!(covered(page), name_under(Cover::DarkShape));
+    }
+
+    #[test]
+    fn when_a_gradient_lies_on_it_then_it_is_found() {
+        let page = filled_with(page_with_name(), "Gradient", OVER_NAME);
+
+        assert_eq!(covered(page), name_under(Cover::LightShape));
+    }
+
+    #[test]
+    fn when_parts_of_a_line_are_marked_for_removal_then_only_they_are_found() {
+        let page = Page::new()
+            .text(72.0, 700.0, "Erika")
+            .text(120.0, 700.0, "lives in")
+            .text(180.0, 700.0, "Musterstadt")
+            .annotation(Annotation::RedactParts(
+                [70.0, 696.0, 190.0, 14.0],
+                [[70.0, 696.0, 32.0, 14.0], [178.0, 696.0, 80.0, 14.0]],
+            ));
+
+        assert_eq!(
+            covered(page),
+            [
+                ("Erika".to_owned(), Cover::RedactionMark),
+                ("Musterstadt".to_owned(), Cover::RedactionMark)
+            ]
+        );
     }
 
     #[test]
@@ -330,6 +475,35 @@ mod given_visible_text {
     }
 
     #[test]
+    fn when_a_pattern_with_gaps_lies_on_it_then_nothing_is_found() {
+        assert_nothing_found(filled_with(page_with_name(), "Stripes", OVER_NAME));
+    }
+
+    #[test]
+    fn when_a_half_transparent_group_lies_on_it_then_nothing_is_found() {
+        assert_nothing_found(page_with_name().paint(|content| {
+            content.set_parameters(Name(b"HalfOpaque"));
+            content.transform([80.0, 0.0, 0.0, 14.0, 70.0, 696.0]);
+            content.x_object(Name(b"Group"));
+        }));
+    }
+
+    #[test]
+    fn when_a_bar_with_a_soft_mask_lies_on_it_then_nothing_is_found() {
+        assert_nothing_found(page_with_name().paint(|content| {
+            content.set_parameters(Name(b"Masked"));
+            content.rect(70.0, 696.0, 80.0, 14.0).fill_nonzero();
+        }));
+    }
+
+    #[test]
+    fn when_white_letters_lie_on_a_gradient_then_nothing_is_found() {
+        assert_nothing_found(
+            filled_with(Page::new(), "Gradient", OVER_NAME).colored_text(72.0, 700.0, NAME, 1.0),
+        );
+    }
+
+    #[test]
     fn when_a_thin_line_runs_through_it_then_nothing_is_found() {
         assert_nothing_found(page_with_name().paint(|content| {
             content.move_to(70.0, 704.0).line_to(150.0, 704.0).stroke();
@@ -379,5 +553,36 @@ mod given_a_scan_with_recognised_text {
 
         assert_eq!(report.findings, []);
         assert_eq!(report.not_checked, [Gap::TextInImages]);
+    }
+}
+
+/// Documents with something that the check can't look at.
+mod given_a_document_with_a_gap {
+    use super::*;
+
+    #[test]
+    fn when_it_has_layers_then_they_are_named() {
+        let report = check_bytes(build_with_layers(vec![page_with_name()])).unwrap();
+
+        assert_eq!(report.not_checked, [Gap::HiddenLayers]);
+    }
+
+    #[test]
+    fn when_a_font_cant_be_read_then_it_is_named_and_other_text_is_still_checked() {
+        let report = check(page_with_name().bar(OVER_NAME, 0.0).paint(|content| {
+            content.begin_text();
+            content.set_font(Name(b"Broken"), 12.0);
+            content.next_line(72.0, 600.0);
+            content.show(Str(b"Musterweg 1"));
+            content.end_text();
+        }));
+
+        assert_eq!(report.not_checked, [Gap::UnreadableFonts]);
+        assert_eq!(report.findings.len(), 1);
+    }
+
+    #[test]
+    fn when_it_has_none_then_nothing_is_named() {
+        assert_eq!(check(page_with_name()).not_checked, []);
     }
 }

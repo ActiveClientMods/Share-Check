@@ -19,6 +19,8 @@ pub struct Page {
     pub(super) annotations: Vec<Annotation>,
     /// By how many degrees viewers turn the page clockwise.
     pub(super) rotation: i32,
+    /// The part of the page that viewers show, if not all of it.
+    pub(super) visible_part: Option<Box>,
 }
 
 impl Default for Page {
@@ -27,6 +29,7 @@ impl Default for Page {
             content: Content::new(),
             annotations: Vec::new(),
             rotation: 0,
+            visible_part: None,
         }
     }
 }
@@ -79,7 +82,8 @@ impl Page {
         })
     }
 
-    /// Paints the image named `name`, one of `Black`, `Photo` or `SeeThrough`, over a rectangle.
+    /// Paints the object named `name` over a rectangle. There are the images `Black`, `Photo`, `SeeThrough` and
+    /// `Stencil`, and the group `Group` with a black square in it.
     #[must_use]
     pub fn image(self, name: &str, [x, y, width, height]: Box) -> Self {
         self.paint(|content| {
@@ -101,6 +105,13 @@ impl Page {
     #[must_use]
     pub fn annotation(mut self, annotation: Annotation) -> Self {
         self.annotations.push(annotation);
+        self
+    }
+
+    /// Shows only this part of the page.
+    #[must_use]
+    pub fn cropped(mut self, part: Box) -> Self {
+        self.visible_part = Some(part);
         self
     }
 

@@ -35,6 +35,35 @@ mod given_a_file_of_another_kind {
     }
 }
 
+/// A document that needs a password.
+mod given_an_encrypted_document {
+    use super::*;
+
+    #[test]
+    fn when_it_is_checked_then_it_is_encrypted() {
+        // The values that belong to the password are invented, so no password fits
+        let value = "00".repeat(32);
+        let encryption = format!(
+            "trailer\n<< /Encrypt << /Filter /Standard /V 1 /R 2 /P -4 /O <{value}> /U <{value}> >> /ID [<00> <00>]"
+        );
+        let mut content = document();
+        let start = content
+            .windows(7)
+            .rposition(|bytes| bytes == b"trailer")
+            .unwrap();
+        let rest = content.split_off(start);
+        content.extend(encryption.bytes());
+        content.extend(&rest[b"trailer\n<<".len()..]);
+
+        let result = check_bytes(content);
+
+        assert!(
+            matches!(result, Err(CheckError::Encrypted(_))),
+            "got {result:?}"
+        );
+    }
+}
+
 /// Documents with missing or changed parts.
 mod given_a_damaged_document {
     use super::*;
