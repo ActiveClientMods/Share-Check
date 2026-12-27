@@ -69,6 +69,8 @@ Sizes are in `rem`, so they follow the text size of the user.
 
 The files are on the left with their state, the selected file is on the right. Its facts are on top, with what was checked and what was not, so nobody has to scroll past the findings for them. Then come the findings in groups. In a narrow window the list moves above the file.
 
+A file with pages shows them next to its findings. Each finding has a frame on the page, in the colour of its severity. The frame has light edges, so it can be seen on white paper and on a black bar. Choosing a finding in the list or on the page makes it stand out in both. The paper stays white in dark mode, as that is what the receiver sees. Without room for both, the page takes the place of the findings, and a button leads back.
+
 ## Mouse and menus
 
 The pointer is a hand over everything that can be clicked, and an arrow over everything else. Only what is shown about a file can be selected and copied.

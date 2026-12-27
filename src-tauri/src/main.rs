@@ -6,24 +6,22 @@
 mod checking;
 mod intake;
 mod log;
+mod pages;
 
 use std::env;
 use std::path::Path;
 
 use tauri::Manager;
-use worker::{Limits, Workers};
+use worker::{Limits, Task, Workers};
 
-/// Checks one file as a worker, or opens the window and runs the app until it is closed.
+/// Works on one file as a worker, or opens the window and runs the app until it is closed.
 ///
 /// # Errors
 ///
 /// Fails when Tauri can't start, for example because WebView2 is missing.
 fn main() -> tauri::Result<()> {
-    if env::args_os()
-        .nth(1)
-        .is_some_and(|argument| argument == worker::ARGUMENT)
-    {
-        return Ok(worker::serve(checks::check_file)?);
+    if let Some(task) = Task::from_arguments(env::args_os().skip(1)) {
+        return Ok(worker::serve(task, checks::check_file, checks::draw_page)?);
     }
 
     let builder = tauri::Builder::default()
@@ -35,13 +33,15 @@ fn main() -> tauri::Result<()> {
         ))
         .plugin(tauri_plugin_dialog::init())
         .manage(intake::Intake::default())
+        .manage(pages::LatestPage::default())
         .invoke_handler(tauri::generate_handler![
             intake::check_again,
             intake::choose::choose_files,
             intake::remove_files,
             intake::window_ready,
             log::open_log,
-            log::window_entry::write_log
+            log::window_entry::write_log,
+            pages::draw_page
         ])
         .on_window_event(intake::on_window_event)
         .setup(|app| {

@@ -28,7 +28,7 @@ use self::painter::Painter;
 use super::PdfDocument;
 use crate::error::CheckError;
 use crate::registry::{Check, CheckId};
-use crate::report::{Finding, Findings, Gap, PageArea, Place};
+use crate::report::{Finding, Findings, Gap, PageArea, PageSize, Place};
 
 /// How many millimetres a point has, the unit of length in PDF files.
 const MILLIMETRES_PER_POINT: f64 = 25.4 / 72.0;
@@ -93,12 +93,12 @@ fn check_page<'a>(
         findings.add_gap(Gap::TextInImages);
     }
     for line in lines::covered_lines(painter.letters()) {
-        findings.add(finding(line, number));
+        findings.add(finding(line, number, area));
     }
 }
 
-/// Returns the finding for a covered line on the page with this number.
-fn finding(line: CoveredLine, page: u32) -> Finding {
+/// Returns the finding for a covered line on the page with this number and area.
+fn finding(line: CoveredLine, page: u32, page_area: Rect) -> Finding {
     let millimetres = |points: f64| (points * MILLIMETRES_PER_POINT * 10.0).round() / 10.0;
     Finding::CoveredText {
         text: line.text,
@@ -111,6 +111,10 @@ fn finding(line: CoveredLine, page: u32) -> Finding {
                 top: millimetres(line.area.y0),
                 width: millimetres(line.area.width()),
                 height: millimetres(line.area.height()),
+            },
+            page_size: PageSize {
+                width: millimetres(page_area.width()),
+                height: millimetres(page_area.height()),
             },
         },
     }

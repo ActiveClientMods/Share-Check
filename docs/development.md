@@ -17,7 +17,7 @@ src/                  the window, in Svelte. It only shows results
   App.svelte          the whole window
   backend/            the one layer that talks to Rust, with types generated from the Rust types
   components/         parts of the interface that know nothing about files
-  features/           what the user sees and does, one folder each: start, files, findings, drop and log
+  features/           what the user sees and does, one folder each: start, files, findings, pages, drop and log
   log/                sends what the window logs to the log file
   paraglide/          the compiled messages, made by `bun run i18n`
   state/              what the window knows, in classes with runes
@@ -28,13 +28,14 @@ scripts/              compiles the messages and draws the logo
 crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
-  src/pdf/            the checks of PDF files
-crates/worker/        checks each file in a process of its own, with limits
+  src/pdf/            the checks of PDF files, and pictures of their pages
+crates/worker/        reads each file in a process of its own, with limits
 crates/test-files/    builds the files that the tests check
 src-tauri/            the app, in Rust
   src/checking/       checks files in the background
   src/intake/         how files get into the app
   src/log/            writes the log file
+  src/pages/          gets pictures of pages for the window
   capabilities/       what the window may use
   installer/          what the installer does besides copying the app
   tauri.conf.json     the window, its security policy and the build
@@ -124,6 +125,14 @@ Files come from strangers, and one of them may be made to crash the app. So the 
 Windows sets the memory limit and ends the workers when the app ends, also after a crash. A file that unpacks to more than fits into memory only stops its own worker. `bomb.pdf` among the test files does that.
 
 A worker reads nothing before its limits are set, and its error messages are thrown away, as they can quote the file.
+
+## How pages are shown
+
+The window shows a picture of the page and never opens the file itself, so nothing in a file can run there. A worker draws it with `hayro`, within the same limits as a check. The picture stays in memory and is thrown away when another page is shown.
+
+The report says where a finding is and how large its page is, both in millimetres. The window puts the frame there. A test draws pages in every rotation and checks that the frame and the bar are in the same place.
+
+Drawing doesn't wait for files that are still checked. A new page stops the one that is still drawn.
 
 ## Log
 

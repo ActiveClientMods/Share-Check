@@ -4,18 +4,21 @@
   import { m } from "../../paraglide/messages";
   import FindingGroup from "./FindingGroup.svelte";
   import { groupFindings } from "./groups";
+  import type { Selection } from "./selection.svelte";
 
   /** What is shown. */
   interface Props {
     /** The report of the file. */
     report: Report;
+    /** Which finding stands out. */
+    selection: Selection;
   }
 
-  const { report }: Props = $props();
+  const { report, selection }: Props = $props();
 </script>
 
 {#each groupFindings(report.findings) as group (group.title)}
-  <FindingGroup {group} />
+  <FindingGroup {group} {selection} />
 {:else}
   <p>{m.nothingFound()}</p>
 {/each}

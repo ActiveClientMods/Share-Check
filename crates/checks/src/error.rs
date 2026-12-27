@@ -1,5 +1,6 @@
 //! Why a file could not be checked.
 
+use std::error::Error as StdError;
 use std::io;
 
 use hayro_syntax::LoadPdfError;
@@ -31,6 +32,12 @@ pub enum CheckError {
     /// The content breaks the rules of its format so badly that nothing can be read.
     #[error("the file is damaged")]
     Damaged(#[source] LoadPdfError),
+    /// A page was asked for that the document doesn't have, or not any more.
+    #[error("the document has no such page")]
+    NoSuchPage,
+    /// The picture of a page could not be written.
+    #[error("the picture can't be written")]
+    Picture(#[source] Box<dyn StdError + Send + Sync>),
 }
 
 /// Why a file could not be checked, as the window learns it. The window has a sentence for each.
@@ -38,7 +45,7 @@ pub enum CheckError {
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum FailureKind {
-    /// There is no file at this place, or not any more.
+    /// There is no file at this place or no such page in it, or not any more.
     NotFound,
     /// The user may not read the file.
     NoAccess,
@@ -70,6 +77,8 @@ impl CheckError {
     pub fn kind(&self) -> FailureKind {
         match self {
             Self::Read(cause) => read_failure(cause),
+            Self::NoSuchPage => FailureKind::NotFound,
+            Self::Picture(_) => FailureKind::Internal,
             Self::Folder => FailureKind::Folder,
             Self::TooLarge => FailureKind::TooLarge,
             Self::Unsupported => FailureKind::Unsupported,

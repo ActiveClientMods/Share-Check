@@ -8,4 +8,4 @@ mod place;
 pub use finding::{Cover, Finding, Severity};
 pub use findings::{Findings, Report};
 pub use gap::Gap;
-pub use place::{PageArea, Place};
+pub use place::{PageArea, PageSize, Place};

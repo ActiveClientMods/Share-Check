@@ -14,6 +14,8 @@ Each file is checked at once. The list on the left shows how far it is and how m
 
 Select a file to see its findings, in groups with the same problem. Each group says what to do about it. Each finding shows the text and its place.
 
+The page is next to its findings, as the receiver would see it. There is a frame around each thing that was found on it. Press the place of a finding, such as "Page 2", and the page shows it. Press a frame, and the list shows the finding. The arrows above the page go to the other pages, and the magnifier makes it larger. In a small window, "Show page" opens the page and "Findings" leads back.
+
 Above the findings you see what was checked and what was not. "Nothing found" only speaks for what was checked. It doesn't say that the file is safe.
 
 ## Check a file again

@@ -18,6 +18,7 @@ export async function connect(backend: Backend): Promise<WindowState> {
       fileList.restart(numbers);
       void backend.checkAgain(numbers);
     },
+    drawPage: (number, page) => backend.drawPage(number, page),
     remove: (numbers) => {
       fileList.remove(numbers);
       void backend.removeFiles(numbers);

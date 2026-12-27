@@ -14,6 +14,8 @@
   const { fileList, isDropTarget, actions, openLog }: WindowState = $props();
   let menu = $state.raw<OpenMenu>();
 
+  /** The number of the shown file. */
+  const number = $derived(fileList.selected?.number);
   const fileActions: FileActions = $derived({
     ...actions,
     remove: (numbers: readonly number[]) => void removeFiles(numbers),
@@ -41,7 +43,7 @@
     event.preventDefault();
     const clicked = event.target instanceof Element ? event.target : document.body;
     if (clicked.closest("[role=menu]")) return;
-    const isFile = clicked.closest("nav li, article") !== null;
+    const isFile = clicked.closest("nav li, main") !== null;
     const text = isFile ? (getSelection()?.toString() ?? "") : "";
     const groups = fileMenu({ isFile, text }, fileList, fileActions);
     menu = groups.length > 0 ? { groups, left: event.clientX, top: event.clientY } : undefined;
@@ -64,16 +66,17 @@
 <svelte:window oncontextmenu={openMenu} onkeydown={checkAgainWithKeys} />
 
 <div class="window">
-  {#if fileList.selected}
+  {#if fileList.selected && number !== undefined}
     <div class="files">
       <FileListView {fileList} actions={fileActions} />
       <main>
-        {#key fileList.selected.number}
+        {#key number}
           <FileResult
             file={fileList.selected}
             checkAgain={() => {
-              if (fileList.selected) actions.checkAgain([fileList.selected.number]);
+              actions.checkAgain([number]);
             }}
+            drawPage={(page: number) => actions.drawPage(number, page)}
           />
         {/key}
       </main>
@@ -108,7 +111,8 @@
   }
 
   main {
-    overflow-y: auto;
+    container: result / inline-size;
+    min-height: 0;
     border-left: 1px solid var(--rule);
   }
 

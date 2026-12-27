@@ -31,6 +31,11 @@ impl PdfDocument {
         &self.pdf
     }
 
+    /// Returns how many pages the document has.
+    pub fn page_count(&self) -> u32 {
+        u32::try_from(self.pdf.pages().len()).unwrap_or(u32::MAX)
+    }
+
     /// Returns whether the document has layers, which can be switched off.
     pub fn has_layers(&self) -> bool {
         let xref = self.pdf.xref();

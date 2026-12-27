@@ -79,7 +79,9 @@ describe("Given two checked files without findings", () => {
     it("Then it is a hand", async () => {
       await realClick(fileRow("changing.pdf"), { button: "right" });
 
-      const cursors = await $$("button").map(async (button) => (await button.getCSSProperty("cursor")).value);
+      const cursors = await $$("button:not([aria-disabled=true])").map(
+        async (button) => (await button.getCSSProperty("cursor")).value,
+      );
 
       expect(cursors.length).toBeGreaterThan(8);
       expect(new Set(cursors)).toEqual(new Set(["pointer"]));

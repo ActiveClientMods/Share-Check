@@ -75,6 +75,61 @@ mod given_good_workers {
     }
 }
 
+/// Pages that can be drawn, and some that can't.
+mod given_a_page_to_draw {
+    use super::*;
+
+    #[tokio::test]
+    async fn when_the_worker_is_good_then_its_picture_arrives() {
+        let (_folder, path) = folder_with_document();
+
+        let picture = Workers::new(PROGRAM.into(), SMALL)
+            .draw_page(&path, 1)
+            .await;
+
+        assert!(picture.unwrap().starts_with(b"\x89PNG"));
+    }
+
+    #[tokio::test]
+    async fn when_the_document_has_no_such_page_then_that_arrives() {
+        let (_folder, path) = folder_with_document();
+        let workers = Workers::new(PROGRAM.into(), SMALL);
+
+        assert_eq!(
+            workers.draw_page(&path, 2).await,
+            Err(FailureKind::NotFound)
+        );
+    }
+
+    #[tokio::test]
+    async fn when_the_worker_crashes_or_answers_nonsense_then_there_is_a_reason() {
+        let (_folder, path) = folder_with_document();
+        for (way, reason) in [
+            ("panic", FailureKind::Stopped),
+            ("wrong-answer", FailureKind::Internal),
+        ] {
+            let (workers, _program) = bad_workers(way, SMALL);
+
+            assert_eq!(workers.draw_page(&path, 1).await, Err(reason), "{way}");
+        }
+    }
+
+    #[tokio::test]
+    async fn when_all_workers_check_files_then_the_page_doesnt_wait() {
+        let (_folder, path) = folder_with_document();
+        let none_free = Limits {
+            at_once: 0,
+            ..SMALL
+        };
+
+        let picture = Workers::new(PROGRAM.into(), none_free)
+            .draw_page(&path, 1)
+            .await;
+
+        assert!(picture.is_ok(), "got {picture:?}");
+    }
+}
+
 /// A document of a few kilobytes that unpacks to 4 GB.
 mod given_a_bomb {
     use super::*;

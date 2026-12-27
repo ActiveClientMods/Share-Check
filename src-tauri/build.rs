@@ -6,6 +6,7 @@ use tauri_build::{AppManifest, Attributes};
 const COMMANDS: &[&str] = &[
     "check_again",
     "choose_files",
+    "draw_page",
     "open_log",
     "remove_files",
     "window_ready",

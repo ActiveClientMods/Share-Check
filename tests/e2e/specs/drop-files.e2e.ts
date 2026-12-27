@@ -30,7 +30,7 @@ describe("Given the open app without files", () => {
       await expect($("nav [role=status]")).toHaveText("5 files, 1 with findings", { wait: LONGEST_CHECK });
       await expect(fileRow("covered-name.pdf")).toHaveText(/1 finding/);
       await expect($(FIRST_FINDING)).toHaveText("Erika Muster");
-      await expect($("article li p")).toHaveText(/Page 2\s+50 mm from the left, 47 mm from the top/);
+      await expect($("article li button")).toHaveText(/Page 2\s+50 mm from the left, 47 mm from the top/);
 
       for (const [name, message] of FAILURES) {
         await expect(fileRow(name)).toHaveText(/Not checked/);

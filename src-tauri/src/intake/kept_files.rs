@@ -44,6 +44,11 @@ impl KeptFiles {
             .collect()
     }
 
+    /// Returns where a file is, if it is still kept.
+    pub fn path(&self, number: u32) -> Option<PathBuf> {
+        self.lock().files.get(&number).map(|file| file.path.clone())
+    }
+
     /// Starts a check with `start`, which gets the path of the file. An earlier check of it is stopped.
     ///
     /// Nothing happens when the file was removed meanwhile.
@@ -171,6 +176,7 @@ mod tests {
             files.remove(&[number]);
 
             assert!(stops(&check));
+            assert_eq!(files.path(number), None);
             files.check(number, |_| unreachable!("the file is gone"));
         }
     }
