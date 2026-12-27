@@ -59,6 +59,22 @@ severity: Severity,
 /**
  * Where it is.
  */
+place: Place, } | { "kind": "hiddenLayer", 
+/**
+ * The names of the hidden layers that the page uses. Some have none.
+ */
+names: Array<string>, 
+/**
+ * The start of the text. Layers with only images have none.
+ */
+text: string | null, 
+/**
+ * How much it matters.
+ */
+severity: Severity, 
+/**
+ * Where it is.
+ */
 place: Place, } | { "kind": "hiddenSheet", 
 /**
  * What is in its first cells. An empty sheet has none.

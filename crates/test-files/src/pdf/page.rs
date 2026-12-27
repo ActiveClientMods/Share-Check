@@ -113,6 +113,17 @@ impl Page {
         self
     }
 
+    /// Puts what `add` adds on the layer with this number.
+    #[must_use]
+    pub fn on_layer(mut self, number: usize, add: impl FnOnce(Self) -> Self) -> Self {
+        self.content
+            .begin_marked_content_with_properties(Name(b"OC"))
+            .properties_named(Name(format!("Layer{number}").as_bytes()));
+        let mut page = add(self);
+        page.content.end_marked_content();
+        page
+    }
+
     /// Paints with any instructions. What they set, such as colours, ends with them.
     #[must_use]
     pub fn paint(mut self, instructions: impl FnOnce(&mut Content)) -> Self {

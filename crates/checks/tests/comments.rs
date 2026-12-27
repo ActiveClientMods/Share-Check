@@ -163,6 +163,7 @@ mod given_a_plain_document {
             report.checked,
             [
                 CheckId::CoveredText,
+                CheckId::HiddenLayers,
                 CheckId::Comments,
                 CheckId::AttachedFiles,
                 CheckId::Properties,

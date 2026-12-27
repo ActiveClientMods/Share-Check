@@ -90,6 +90,14 @@ export { advicehiddencells2 as "adviceHiddenCells" };
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can switch the layers on in a PDF program. Delete them in the original document and save it as a PDF again." |
+*
+*/
+declare const advicehiddenlayers2: ((inputs?: Advicehiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicehiddenlayers2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicehiddenlayers2 as "adviceHiddenLayers" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can show them again. In PowerPoint, choose Home, Select and then Selection Pane to see and delete them." |
 *
 */
@@ -303,6 +311,14 @@ export { checkexternallinks2 as "checkExternalLinks" };
 */
 declare const checkhiddencells2: ((inputs?: Checkhiddencells2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkhiddencells2Inputs, { locale?: "en" | "de" }, {}>;
 export { checkhiddencells2 as "checkHiddenCells" };
+/**
+* | output |
+* | --- |
+* | "Hidden layers" |
+*
+*/
+declare const checkhiddenlayers2: ((inputs?: Checkhiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkhiddenlayers2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkhiddenlayers2 as "checkHiddenLayers" };
 /**
 * | output |
 * | --- |
@@ -672,7 +688,7 @@ export { gapfurtherfindings2 as "gapFurtherFindings" };
 /**
 * | output |
 * | --- |
-* | "Hidden layers" |
+* | "Layers that depend on other layers or could not be read" |
 *
 */
 declare const gaphiddenlayers2: ((inputs?: Gaphiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gaphiddenlayers2Inputs, { locale?: "en" | "de" }, {}>;
@@ -741,6 +757,14 @@ export { gapunreadablefonts2 as "gapUnreadableFonts" };
 */
 declare const gapunreadableproperties2: ((inputs?: Gapunreadableproperties2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapunreadableproperties2Inputs, { locale?: "en" | "de" }, {}>;
 export { gapunreadableproperties2 as "gapUnreadableProperties" };
+/**
+* | output |
+* | --- |
+* | "Layer: {name}" |
+*
+*/
+declare const hiddenlayer1: ((inputs: Hiddenlayer1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Hiddenlayer1Inputs, { locale?: "en" | "de" }, {}>;
+export { hiddenlayer1 as "hiddenLayer" };
 /**
 * | output |
 * | --- |
@@ -828,6 +852,14 @@ export const language: ((inputs?: LanguageInputs, options?: { locale?: "en" | "d
 */
 declare const languageofwindows2: ((inputs?: Languageofwindows2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Languageofwindows2Inputs, { locale?: "en" | "de" }, {}>;
 export { languageofwindows2 as "languageOfWindows" };
+/**
+* | output |
+* | --- |
+* | "An image without readable text" |
+*
+*/
+declare const layerwithouttext2: ((inputs?: Layerwithouttext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Layerwithouttext2Inputs, { locale?: "en" | "de" }, {}>;
+export { layerwithouttext2 as "layerWithoutText" };
 /**
 * | output |
 * | --- |
@@ -1478,6 +1510,14 @@ export { titlehiddencolumns2 as "titleHiddenColumns" };
 /**
 * | output |
 * | --- |
+* | "Hidden layers" |
+*
+*/
+declare const titlehiddenlayers2: ((inputs?: Titlehiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlehiddenlayers2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlehiddenlayers2 as "titleHiddenLayers" };
+/**
+* | output |
+* | --- |
 * | "Hidden objects on slides" |
 *
 */
@@ -1639,6 +1679,7 @@ export type Adviceexternallinks2Inputs = {};
 export type Adviceexternallinksonslides4Inputs = {};
 export type Advicefilesinside2Inputs = {};
 export type Advicehiddencells2Inputs = {};
+export type Advicehiddenlayers2Inputs = {};
 export type Advicehiddenobjects2Inputs = {};
 export type Advicehiddensheets2Inputs = {};
 export type Advicehiddenslides2Inputs = {};
@@ -1666,6 +1707,7 @@ export type Checkcoveredtext2Inputs = {};
 export type Checkembeddedfiles2Inputs = {};
 export type Checkexternallinks2Inputs = {};
 export type Checkhiddencells2Inputs = {};
+export type Checkhiddenlayers2Inputs = {};
 export type Checkhiddenobjects2Inputs = {};
 export type Checkhiddensheets2Inputs = {};
 export type Checkhiddenslides2Inputs = {};
@@ -1721,6 +1763,7 @@ export type Gappreview1Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
 export type Gapunreadableproperties2Inputs = {};
+export type Hiddenlayer1Inputs = { name: NonNullable<unknown> };
 export type Hidesecret1Inputs = {};
 export type Keydelete1Inputs = {};
 export type Kindexcel1Inputs = {};
@@ -1732,6 +1775,7 @@ export type Kindwebrequests2Inputs = {};
 export type Kindword1Inputs = {};
 export type LanguageInputs = {};
 export type Languageofwindows2Inputs = {};
+export type Layerwithouttext2Inputs = {};
 export type Nextpage1Inputs = {};
 export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
 export type Nothingfound1Inputs = {};
@@ -1813,6 +1857,7 @@ export type Titledeletedtext2Inputs = {};
 export type Titleexternallinks2Inputs = {};
 export type Titlefilesinside2Inputs = {};
 export type Titlehiddencolumns2Inputs = {};
+export type Titlehiddenlayers2Inputs = {};
 export type Titlehiddenobjects2Inputs = {};
 export type Titlehiddenrows2Inputs = {};
 export type Titlehiddensheets2Inputs = {};

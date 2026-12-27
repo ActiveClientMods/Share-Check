@@ -11,12 +11,12 @@ describe("Given the report of a file", () => {
           pageCount: 1,
           findings: [],
           checked: ["coveredText"],
-          notChecked: ["textInImages", "hiddenLayers"],
+          notChecked: ["textInImages", "preview"],
         },
       });
 
       expect(getByText("Checked: Covered text")).toBeTruthy();
-      expect(getByText("Not checked: Text in images, Hidden layers")).toBeTruthy();
+      expect(getByText("Not checked: Text in images, The small preview picture in the file")).toBeTruthy();
     });
   });
 

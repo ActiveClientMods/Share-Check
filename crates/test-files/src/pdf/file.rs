@@ -1,6 +1,7 @@
 //! Puts the parts of a PDF file together.
 
 use pdf_writer::types::AnnotationType;
+use pdf_writer::writers::Catalog;
 use pdf_writer::{Content, Filter, Finish, Name, Pdf, Rect, Ref, Str, TextStr};
 
 use super::page::Photo;
@@ -32,8 +33,12 @@ pub fn build(pages: Vec<Page>) -> Vec<u8> {
 pub struct Document {
     /// The pages.
     pages: Vec<Page>,
-    /// Whether it has a layer.
-    has_layer: bool,
+    /// The names of the layers, and whether each is switched on.
+    layers: Vec<(&'static str, bool)>,
+    /// Whether layers are switched off unless the document says otherwise.
+    has_layers_off: bool,
+    /// Whether something is shown only while a layer is switched off.
+    has_layer_rule: bool,
     /// The names of the files attached to the document as a whole.
     attached: Vec<(&'static str, Vec<u8>)>,
     /// Whether the list of attached files leads back to itself.
@@ -54,10 +59,24 @@ impl Document {
         }
     }
 
-    /// Adds a layer, which can be switched off.
+    /// Adds a layer, which can be switched off. Pages use the first as number 0.
     #[must_use]
-    pub fn with_layer(mut self) -> Self {
-        self.has_layer = true;
+    pub fn layer(mut self, name: &'static str, is_on: bool) -> Self {
+        self.layers.push((name, is_on));
+        self
+    }
+
+    /// Switches all layers off at first and names those that are on, instead of those that are off.
+    #[must_use]
+    pub fn with_layers_off(mut self) -> Self {
+        self.has_layers_off = true;
+        self
+    }
+
+    /// Adds a rule that shows something only while the first layer is switched off.
+    #[must_use]
+    pub fn with_layer_rule(mut self) -> Self {
+        self.has_layer_rule = true;
         self
     }
 
@@ -101,10 +120,15 @@ impl Document {
         let mut pdf = Pdf::new();
         let mut numbers = Numbers(0);
         let (catalog, tree) = (numbers.next(), numbers.next());
-        write_pages(&mut pdf, &mut numbers, tree, self.pages);
-        let layer = self
-            .has_layer
-            .then(|| write_layer(&mut pdf, numbers.next()));
+        let layers: Vec<(Ref, bool)> = self
+            .layers
+            .iter()
+            .map(|(name, is_on)| (write_layer(&mut pdf, numbers.next(), name), *is_on))
+            .collect();
+        if self.has_layer_rule {
+            write_layer_rule(&mut pdf, numbers.next(), &layers);
+        }
+        write_pages(&mut pdf, &mut numbers, tree, &layers, self.pages);
         let attached: Vec<(&str, Ref)> = self
             .attached
             .into_iter()
@@ -133,10 +157,8 @@ impl Document {
         if let Some(xmp) = xmp {
             writer.metadata(xmp);
         }
-        if let Some(layer) = layer {
-            let mut layers = writer.insert(Name(b"OCProperties")).dict();
-            layers.insert(Name(b"OCGs")).array().item(layer);
-            layers.insert(Name(b"D")).dict();
+        if !layers.is_empty() {
+            write_layer_list(&mut writer, &layers, self.has_layers_off);
         }
         if !attached.is_empty() {
             let mut names = writer.insert(Name(b"Names")).dict();
@@ -148,11 +170,38 @@ impl Document {
 }
 
 /// Writes a layer and returns its number, which is `id`.
-fn write_layer(pdf: &mut Pdf, id: Ref) -> Ref {
+fn write_layer(pdf: &mut Pdf, id: Ref, name: &str) -> Ref {
     let mut group = pdf.indirect(id).dict();
     group.pair(Name(b"Type"), Name(b"OCG"));
-    group.pair(Name(b"Name"), TextStr("Notes"));
+    group.pair(Name(b"Name"), TextStr(name));
     id
+}
+
+/// Writes a rule with the number `id` that shows something only while the first layer is switched off.
+fn write_layer_rule(pdf: &mut Pdf, id: Ref, layers: &[(Ref, bool)]) {
+    let mut rule = pdf.indirect(id).dict();
+    rule.pair(Name(b"Type"), Name(b"OCMD"));
+    rule.pair(Name(b"P"), Name(b"AllOff"));
+    rule.insert(Name(b"OCGs"))
+        .array()
+        .items(layers.iter().take(1).map(|(layer, _)| *layer));
+}
+
+/// Writes which layers there are and which are switched on.
+fn write_layer_list(catalog: &mut Catalog<'_>, layers: &[(Ref, bool)], are_off: bool) {
+    let mut list = catalog.insert(Name(b"OCProperties")).dict();
+    list.insert(Name(b"OCGs"))
+        .array()
+        .items(layers.iter().map(|(layer, _)| *layer));
+    let mut start = list.insert(Name(b"D")).dict();
+    if are_off {
+        start.pair(Name(b"BaseState"), Name(b"OFF"));
+    }
+    let exceptions = layers.iter().filter(|(_, is_on)| *is_on == are_off);
+    start
+        .insert(Name(if are_off { b"ON" } else { b"OFF" }))
+        .array()
+        .items(exceptions.map(|(layer, _)| *layer));
 }
 
 /// Writes the list of attached files with the number `id`. An endless one names itself as its next part.
@@ -180,8 +229,15 @@ fn write_attached(pdf: &mut Pdf, numbers: &mut Numbers, name: &str, content: &[u
 }
 
 /// Writes all pages and the list of them, which gets the number `tree`.
-fn write_pages(pdf: &mut Pdf, numbers: &mut Numbers, tree: Ref, pages: Vec<Page>) {
-    let shared = Shared::write(pdf, numbers);
+fn write_pages(
+    pdf: &mut Pdf,
+    numbers: &mut Numbers,
+    tree: Ref,
+    layers: &[(Ref, bool)],
+    pages: Vec<Page>,
+) {
+    let layers = layers.iter().map(|(layer, _)| *layer).collect();
+    let shared = Shared::write(pdf, numbers, layers);
     let refs: Vec<Ref> = pages
         .into_iter()
         .map(|page| write_page(pdf, numbers, tree, &shared, page))

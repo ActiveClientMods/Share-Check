@@ -11,6 +11,7 @@
 /** @typedef {{}} Adviceexternallinksonslides4Inputs */
 /** @typedef {{}} Advicefilesinside2Inputs */
 /** @typedef {{}} Advicehiddencells2Inputs */
+/** @typedef {{}} Advicehiddenlayers2Inputs */
 /** @typedef {{}} Advicehiddenobjects2Inputs */
 /** @typedef {{}} Advicehiddensheets2Inputs */
 /** @typedef {{}} Advicehiddenslides2Inputs */
@@ -38,6 +39,7 @@
 /** @typedef {{}} Checkembeddedfiles2Inputs */
 /** @typedef {{}} Checkexternallinks2Inputs */
 /** @typedef {{}} Checkhiddencells2Inputs */
+/** @typedef {{}} Checkhiddenlayers2Inputs */
 /** @typedef {{}} Checkhiddenobjects2Inputs */
 /** @typedef {{}} Checkhiddensheets2Inputs */
 /** @typedef {{}} Checkhiddenslides2Inputs */
@@ -93,6 +95,7 @@
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Gapunreadableproperties2Inputs */
+/** @typedef {{ name: NonNullable<unknown> }} Hiddenlayer1Inputs */
 /** @typedef {{}} Hidesecret1Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindexcel1Inputs */
@@ -104,6 +107,7 @@
 /** @typedef {{}} Kindword1Inputs */
 /** @typedef {{}} LanguageInputs */
 /** @typedef {{}} Languageofwindows2Inputs */
+/** @typedef {{}} Layerwithouttext2Inputs */
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
@@ -185,6 +189,7 @@
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlefilesinside2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
+/** @typedef {{}} Titlehiddenlayers2Inputs */
 /** @typedef {{}} Titlehiddenobjects2Inputs */
 /** @typedef {{}} Titlehiddenrows2Inputs */
 /** @typedef {{}} Titlehiddensheets2Inputs */
@@ -249,6 +254,10 @@ export const advicefilesinside2 = /** @type {(inputs: Advicefilesinside2Inputs) 
 
 export const advicehiddencells2 = /** @type {(inputs: Advicehiddencells2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie wieder einblenden. Löschen, wenn sie nicht für andere gedacht sind.`)
+};
+
+export const advicehiddenlayers2 = /** @type {(inputs: Advicehiddenlayers2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann die Ebenen in einem PDF-Programm einblenden. Im ursprünglichen Dokument löschen und dieses erneut als PDF speichern.`)
 };
 
 export const advicehiddenobjects2 = /** @type {(inputs: Advicehiddenobjects2Inputs) => LocalizedString} */ () => {
@@ -357,6 +366,10 @@ export const checkexternallinks2 = /** @type {(inputs: Checkexternallinks2Inputs
 
 export const checkhiddencells2 = /** @type {(inputs: Checkhiddencells2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Ausgeblendete Zeilen und Spalten`)
+};
+
+export const checkhiddenlayers2 = /** @type {(inputs: Checkhiddenlayers2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ausgeblendete Ebenen`)
 };
 
 export const checkhiddenobjects2 = /** @type {(inputs: Checkhiddenobjects2Inputs) => LocalizedString} */ () => {
@@ -553,7 +566,7 @@ export const gapfurtherfindings2 = /** @type {(inputs: Gapfurtherfindings2Inputs
 };
 
 export const gaphiddenlayers2 = /** @type {(inputs: Gaphiddenlayers2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Ausgeblendete Ebenen`)
+	return /** @type {LocalizedString} */ (`Ebenen, die von anderen Ebenen abhängen oder nicht lesbar waren`)
 };
 
 export const gapmakernotes2 = /** @type {(inputs: Gapmakernotes2Inputs) => LocalizedString} */ () => {
@@ -586,6 +599,10 @@ export const gapunreadablefonts2 = /** @type {(inputs: Gapunreadablefonts2Inputs
 
 export const gapunreadableproperties2 = /** @type {(inputs: Gapunreadableproperties2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Beschädigte Eigenschaften`)
+};
+
+export const hiddenlayer1 = /** @type {(inputs: Hiddenlayer1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Ebene: ${i?.name}`)
 };
 
 export const hidesecret1 = /** @type {(inputs: Hidesecret1Inputs) => LocalizedString} */ () => {
@@ -630,6 +647,10 @@ export const language = /** @type {(inputs: LanguageInputs) => LocalizedString} 
 
 export const languageofwindows2 = /** @type {(inputs: Languageofwindows2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Wie Windows`)
+};
+
+export const layerwithouttext2 = /** @type {(inputs: Layerwithouttext2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ein Bild ohne lesbaren Text`)
 };
 
 export const nextpage1 = /** @type {(inputs: Nextpage1Inputs) => LocalizedString} */ () => {
@@ -957,6 +978,10 @@ export const titlefilesinside2 = /** @type {(inputs: Titlefilesinside2Inputs) =>
 
 export const titlehiddencolumns2 = /** @type {(inputs: Titlehiddencolumns2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Ausgeblendete Spalten`)
+};
+
+export const titlehiddenlayers2 = /** @type {(inputs: Titlehiddenlayers2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ausgeblendete Ebenen`)
 };
 
 export const titlehiddenobjects2 = /** @type {(inputs: Titlehiddenobjects2Inputs) => LocalizedString} */ () => {

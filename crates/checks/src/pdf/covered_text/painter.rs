@@ -41,8 +41,8 @@ pub struct Painter {
     limits: Vec<Rc<Outline>>,
     /// The groups around what is painted now, the innermost last.
     groups: Vec<Group>,
-    /// Whether the page has an image.
-    has_images: bool,
+    /// The boxes around the images.
+    images: Vec<Rect>,
 }
 
 impl Painter {
@@ -54,7 +54,7 @@ impl Painter {
             background: Background::default(),
             limits: Vec::new(),
             groups: Vec::new(),
-            has_images: false,
+            images: Vec::new(),
         }
     }
 
@@ -63,9 +63,9 @@ impl Painter {
         &self.letters
     }
 
-    /// Returns whether the page has an image.
-    pub fn has_images(&self) -> bool {
-        self.has_images
+    /// Returns the boxes around the images.
+    pub fn images(&self) -> &[Rect] {
+        &self.images
     }
 
     /// Marks the letters in areas that are marked for removal.
@@ -213,10 +213,10 @@ impl<'a> Device<'a> for Painter {
     }
 
     fn draw_image(&mut self, image: Image<'a, '_>, props: ImageDrawProps<'a>) {
-        self.has_images = true;
         let pixels = Rect::new(0.0, 0.0, image.width().into(), image.height().into());
         let edge = props.transform * pixels.to_path(0.0);
         let region = Region::new(Outline::new(edge, FillRule::NonZero), &self.limits);
+        self.images.push(region.bounds());
         if self.is_opaque(props.soft_mask.as_ref()) {
             let blend_mode = self.blend_mode(props.blend_mode);
             self.cover_with_image(&image, props.transform, &region, blend_mode);

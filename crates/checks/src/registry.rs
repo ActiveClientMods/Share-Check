@@ -5,7 +5,7 @@ use ts_rs::TS;
 
 use crate::error::CheckError;
 use crate::excel::{self, Workbook};
-use crate::pdf::{self, AttachedFiles, Comments, CoveredText, PdfDocument};
+use crate::pdf::{self, AttachedFiles, Comments, CoveredText, HiddenLayers, PdfDocument};
 use crate::photo::{Location, Photo};
 use crate::powerpoint::{self, Presentation};
 use crate::properties::Properties;
@@ -33,6 +33,8 @@ pub trait Check<D>: Sync {
 pub enum CheckId {
     /// Text under bars, other shapes and images, or only marked for removal.
     CoveredText,
+    /// Text and images on layers that are switched off.
+    HiddenLayers,
     /// Deleted, inserted and moved text that Word keeps.
     TrackedChanges,
     /// Text that is marked as hidden.
@@ -64,8 +66,13 @@ pub enum CheckId {
 }
 
 /// The checks of PDF documents.
-pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] =
-    &[&CoveredText, &Comments, &AttachedFiles, &pdf::Properties];
+pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] = &[
+    &CoveredText,
+    &HiddenLayers,
+    &Comments,
+    &AttachedFiles,
+    &pdf::Properties,
+];
 
 /// The checks of Word documents.
 pub const WORD_CHECKS: &[&dyn Check<WordDocument>] = &[

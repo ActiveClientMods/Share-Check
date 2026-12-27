@@ -1,4 +1,4 @@
-//! Joins covered letters into lines of text.
+//! Joins letters into lines of text.
 
 use hayro_interpret::kurbo::Rect;
 
@@ -17,12 +17,12 @@ const BASELINE_SHIFT: f64 = 0.35;
 /// Two letters closer than this are in the same place, as a part of their size.
 const SAME_PLACE: f64 = 0.3;
 
-/// Covered text on one line.
-pub struct CoveredLine {
+/// Text on one line whose letters are of the same kind.
+pub struct Line<K> {
     /// The text.
     pub text: String,
-    /// What covers it.
-    pub cover: Cover,
+    /// The kind of its letters, such as what covers them.
+    pub kind: K,
     /// The box around it on the page.
     pub area: Rect,
 }
@@ -31,9 +31,23 @@ pub struct CoveredLine {
 ///
 /// Text that is painted a second time and visible there is left out, as are lines
 /// without a letter or digit, such as the dots of a form field.
-pub fn covered_lines(letters: &[Letter]) -> Vec<CoveredLine> {
-    let mut lines: Vec<CoveredLine> = Vec::new();
-    for group in groups(letters) {
+pub fn covered_lines(letters: &[Letter]) -> Vec<Line<Cover>> {
+    joined_lines(letters, |letter| {
+        letter
+            .cover()
+            .filter(|_| !is_visible_elsewhere(letter, letters))
+    })
+}
+
+/// Returns the text of the letters that have a kind, line by line. A line has letters of one kind only.
+///
+/// Lines without a letter or digit are left out.
+pub fn joined_lines<K: Copy + PartialEq>(
+    letters: &[Letter],
+    kind_of: impl Fn(&Letter) -> Option<K>,
+) -> Vec<Line<K>> {
+    let mut lines: Vec<Line<K>> = Vec::new();
+    for group in groups(letters, kind_of) {
         let Some(line) = line_of(&group) else {
             continue;
         };
@@ -47,33 +61,33 @@ pub fn covered_lines(letters: &[Letter]) -> Vec<CoveredLine> {
     lines
 }
 
-/// A covered letter with its cover, and whether a space goes before it.
-struct Part<'a> {
+/// A letter with its kind, and whether a space goes before it.
+struct Part<'a, K> {
     /// The letter.
     letter: &'a Letter,
-    /// What covers it.
-    cover: Cover,
+    /// Its kind.
+    kind: K,
     /// Whether a space goes before it.
     after_space: bool,
 }
 
-/// Splits the covered letters into groups that are next to each other with the same cover.
-fn groups(letters: &[Letter]) -> Vec<Vec<Part<'_>>> {
-    let mut groups: Vec<Vec<Part<'_>>> = Vec::new();
+/// Splits the letters that have a kind into groups that are next to each other with the same one.
+fn groups<K: Copy + PartialEq>(
+    letters: &[Letter],
+    kind_of: impl Fn(&Letter) -> Option<K>,
+) -> Vec<Vec<Part<'_, K>>> {
+    let mut groups: Vec<Vec<Part<'_, K>>> = Vec::new();
     let mut after_space = false;
     for letter in letters {
         if letter.is_space() {
             after_space = true;
             continue;
         }
-        let hidden = letter
-            .cover()
-            .filter(|_| !is_visible_elsewhere(letter, letters));
-        if let Some(cover) = hidden {
+        if let Some(kind) = kind_of(letter) {
             let last = groups.last_mut().filter(|group| {
                 group
                     .last()
-                    .is_some_and(|last| last.cover == cover && follows(last.letter, letter))
+                    .is_some_and(|last| last.kind == kind && follows(last.letter, letter))
             });
             match last {
                 Some(group) => {
@@ -82,13 +96,13 @@ fn groups(letters: &[Letter]) -> Vec<Vec<Part<'_>>> {
                         .map_or(0.0, |last| last.letter.end.distance(letter.start));
                     group.push(Part {
                         letter,
-                        cover,
+                        kind,
                         after_space: after_space || gap > SPACE * letter.size,
                     });
                 }
                 None => groups.push(vec![Part {
                     letter,
-                    cover,
+                    kind,
                     after_space: false,
                 }]),
             }
@@ -125,7 +139,7 @@ fn is_visible_elsewhere(letter: &Letter, letters: &[Letter]) -> bool {
 }
 
 /// Returns the line of a group, unless it says nothing.
-fn line_of(group: &[Part<'_>]) -> Option<CoveredLine> {
+fn line_of<K: Copy>(group: &[Part<'_, K>]) -> Option<Line<K>> {
     let first = group.first()?;
     let mut text = String::new();
     let mut area = first.letter.area;
@@ -139,9 +153,9 @@ fn line_of(group: &[Part<'_>]) -> Option<CoveredLine> {
     let says_something = text
         .chars()
         .any(|letter| letter.is_alphanumeric() || letter == UNKNOWN);
-    says_something.then_some(CoveredLine {
+    says_something.then_some(Line {
         text,
-        cover: first.cover,
+        kind: first.kind,
         area,
     })
 }

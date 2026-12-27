@@ -10,7 +10,7 @@ use ts_rs::TS;
 pub enum Gap {
     /// Text that is part of an image, as on scanned pages.
     TextInImages,
-    /// Layers that are switched off.
+    /// Layers that are switched off, when they can't be read or are shown by a rule of their own.
     HiddenLayers,
     /// Files inside the file of a kind that can't be checked, such as videos.
     EmbeddedFiles,

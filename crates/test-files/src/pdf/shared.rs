@@ -30,11 +30,13 @@ pub(super) struct Shared {
     gradient_colors: Ref,
     /// Thin lines with gaps.
     stripes: Ref,
+    /// The layers of the document.
+    layers: Vec<Ref>,
 }
 
 impl Shared {
-    /// Writes the objects.
-    pub(super) fn write(pdf: &mut Pdf, numbers: &mut Numbers) -> Self {
+    /// Writes the objects. The `layers` are in the document already.
+    pub(super) fn write(pdf: &mut Pdf, numbers: &mut Numbers, layers: Vec<Ref>) -> Self {
         let shared = Self {
             font: numbers.next(),
             broken_font: numbers.next(),
@@ -47,6 +49,7 @@ impl Shared {
             gradient: numbers.next(),
             gradient_colors: numbers.next(),
             stripes: numbers.next(),
+            layers,
         };
         pdf.type1_font(shared.font)
             .base_font(Name(b"Helvetica"))
@@ -91,6 +94,11 @@ impl Shared {
             .patterns()
             .pair(Name(b"Gradient"), self.gradient)
             .pair(Name(b"Stripes"), self.stripes);
+        let mut layers = resources.insert(Name(b"Properties")).dict();
+        for (layer, number) in self.layers.iter().zip(0..) {
+            layers.pair(Name(format!("Layer{number}").as_bytes()), *layer);
+        }
+        layers.finish();
         let mut states = resources.ext_g_states();
         let mut state = states
             .insert(Name(b"HalfOpaque"))
