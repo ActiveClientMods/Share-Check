@@ -29,11 +29,13 @@ src-tauri/            the app, in Rust
   src/checking/       checks files in the background
   src/intake/         how files get into the app
   capabilities/       what the window may use
+  installer/          what the installer does besides copying the app
   tauri.conf.json     the window, its security policy and the build
   tauri.e2e.conf.json what the build for the end-to-end tests may do besides
 assets/icon.svg       the source of the app icon
 tests/unit/           unit tests of the interface, in the same folders as the code they test
 tests/e2e/            end-to-end tests of the real app
+tests/installer/      the test of the finished installer
 ```
 
 ## Commands
@@ -41,7 +43,7 @@ tests/e2e/            end-to-end tests of the real app
 | Command | What it does |
 | --- | --- |
 | `bun run dev` | Starts the app and reloads it after changes |
-| `bun run build` | Builds the app into `target/release` |
+| `bun run build` | Builds the app into `target/release` and its installer into `target/release/bundle/nsis` |
 | `bun run lint` | Checks types, ESLint rules and formatting |
 | `bun run lint:rust` | Checks the formatting of Rust code and runs Clippy |
 | `bun run format` | Formats all code and fixes what ESLint can |
@@ -78,4 +80,23 @@ A hook formats the staged files and stops the commit when types or lint rules fa
 
 The tests start the real app. A small WebDriver server is built into it for this, behind the Cargo feature `e2e`. CI checks that the release build doesn't contain it.
 
+All test files share one app, which starts once. The window is reloaded before each file, so it starts without files.
+
 Dropping files uses the real mouse, so the tests take it over for a moment. Don't move it while they run. When a test fails, a screenshot and the logs are in `tests/out`. CI attaches them to the run.
+
+## How files get into the app
+
+Files are dropped on the window or named when the app starts. Both ways end in `src-tauri/src/intake`. Files that come before the window can show them wait there.
+
+The installer adds the entry "Check with Share Check" to the Explorer menu, in the language of the installer. `src-tauri/installer/hooks.nsh` lists the kinds of files that get it. Windows 11 only shows it under "Show more options", as the first level needs a signed app.
+
+Explorer starts the app once for each selected file. Only one app stays open: every later start hands its file to the first one and ends. This was measured with 100 files, which all arrive within about 3 seconds.
+
+## Installer test
+
+```
+cargo run -p test-files -- tests/out/files
+tests/installer/check-installer.ps1 -Installer <setup.exe> -Folder tests/out/files -ExpectedText 'Erika Muster'
+```
+
+It installs the app for the current user, runs the menu entry, reads the window and uninstalls the app. It stops when Share Check is already installed. CI runs it on every change to the code. The installer only downloads something when WebView2 is missing, which is part of Windows 11.
