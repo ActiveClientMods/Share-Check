@@ -17,6 +17,8 @@ pub enum FileKind {
     Pdf,
     /// A Word document.
     Word,
+    /// An Excel workbook.
+    Excel,
 }
 
 /// How the content of a file is packed. Several kinds of files can share this.

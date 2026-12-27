@@ -44,6 +44,11 @@
       {#if place.heading}<small>{m.placeBelow({ heading: place.heading })}</small>{/if}
       {#if place.excerpt && place.excerpt !== text}<small class="excerpt">{place.excerpt}</small>{/if}
     </p>
+  {:else if place.kind === "sheet"}
+    <p>
+      {m.placeSheet({ name: place.name })}
+      {#if place.cells}<small>{place.cells}</small>{/if}
+    </p>
   {:else}
     <p>{finding.kind === "property" ? propertyLabel(finding.name) : m.placeDocument()}</p>
   {/if}

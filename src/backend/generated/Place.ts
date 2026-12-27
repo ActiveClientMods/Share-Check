@@ -34,4 +34,13 @@ heading: string | null,
 /**
  * How the paragraph starts for those who read it. It has none when they see nothing.
  */
-excerpt: string | null, } | { "kind": "document" };
+excerpt: string | null, } | { "kind": "sheet", 
+/**
+ * The name of the sheet.
+ */
+name: string, 
+/**
+ * The cells as Excel writes them, such as `B4`, `C:D` for columns or `5:9` for rows. It has none
+ * when it is about the whole sheet.
+ */
+cells: string | null, } | { "kind": "document" };

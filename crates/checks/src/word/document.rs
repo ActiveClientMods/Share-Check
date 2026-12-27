@@ -4,7 +4,7 @@ use super::comments::{Comment, read_comments};
 use super::paragraphs::{Paragraph, read_paragraphs};
 use super::styles::Styles;
 use crate::error::CheckError;
-use crate::office::{Package, read_properties};
+use crate::office::{HasProperties, Package, read_properties};
 use crate::report::{Findings, Gap, PropertyName, TextPart};
 
 /// A Word document with everything that the checks look at.
@@ -14,7 +14,7 @@ pub struct WordDocument {
     /// The comments.
     pub comments: Vec<Comment>,
     /// The names and values of the properties.
-    pub properties: Vec<(PropertyName, String)>,
+    properties: Vec<(PropertyName, String)>,
     /// Whether it holds images.
     has_images: bool,
     /// Whether it holds other files, such as the table behind a chart.
@@ -36,7 +36,7 @@ impl WordDocument {
 
         let mut paragraphs = read_paragraphs(package, main, TextPart::Body, &styles)?;
         let mut comments = Vec::new();
-        for relationship in &relationships {
+        for relationship in relationships.iter().filter(|part| !part.is_external) {
             let part = match relationship.kind.as_str() {
                 "header" => TextPart::Header,
                 "footer" => TextPart::Footer,
@@ -72,5 +72,11 @@ impl WordDocument {
         if self.has_embedded_files {
             findings.add_gap(Gap::EmbeddedFiles);
         }
+    }
+}
+
+impl HasProperties for WordDocument {
+    fn properties(&self) -> &[(PropertyName, String)] {
+        &self.properties
     }
 }

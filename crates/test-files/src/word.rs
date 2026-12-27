@@ -1,6 +1,6 @@
 //! Builds Word files. Texts are given as the XML that is in the file, with the prefix `w`.
 
-use crate::office::Package;
+use crate::office::{Package, core_properties};
 
 /// The start of the attributes that say what the prefixes stand for.
 const NAMESPACES: &str = "xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main' \
@@ -61,10 +61,7 @@ impl Document {
     /// Adds the properties that all kinds of documents have.
     #[must_use]
     pub fn core(mut self, content: &str) -> Self {
-        let xml = format!(
-            "<cp:coreProperties xmlns:cp='http://schemas.openxmlformats.org/package/2006/metadata/core-properties' \
-             xmlns:dc='http://purl.org/dc/elements/1.1/' xmlns:dcterms='http://purl.org/dc/terms/'>{content}</cp:coreProperties>"
-        );
+        let xml = core_properties(content);
         self.properties
             .push(("docProps/core.xml", "metadata/core-properties", xml));
         self

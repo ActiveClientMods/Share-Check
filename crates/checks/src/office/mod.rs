@@ -4,22 +4,27 @@ mod package;
 mod properties;
 
 pub use package::Package;
-pub use properties::read_properties;
+pub use properties::{HasProperties, Properties, read_properties};
 
 /// A kind of Office file that can be checked.
 pub enum OfficeKind {
     /// A Word document.
     Word,
+    /// An Excel workbook.
+    Excel,
 }
 
 impl OfficeKind {
     /// Tells the kind of a file by the content type of its main part.
     pub fn of(content_type: &str) -> Option<Self> {
         // Files with macros and templates have their own types
-        let is_word = ["wordprocessingml.", "ms-word."]
-            .iter()
-            .any(|word| content_type.contains(word));
-        is_word.then_some(Self::Word)
+        let is_one_of = |names: [&str; 2]| names.iter().any(|name| content_type.contains(name));
+        if is_one_of(["wordprocessingml.", "ms-word."]) {
+            return Some(Self::Word);
+        }
+        // There is also a kind of Excel files without XML, which can't be read
+        (is_one_of(["spreadsheetml.", "ms-excel."]) && content_type.ends_with("+xml"))
+            .then_some(Self::Excel)
     }
 }
 

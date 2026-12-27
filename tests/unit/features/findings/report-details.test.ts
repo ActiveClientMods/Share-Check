@@ -151,4 +151,39 @@ describe("Given the report of a file", () => {
       expect(getByRole("region", { name: "Hidden text" }).textContent).toMatch(/We take 800\s*Paragraph 12\s*$/);
     });
   });
+
+  describe("When an Excel workbook has hidden sheets and rows", () => {
+    test("Then each says on which sheet it is, and an empty sheet that it is empty", () => {
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "excel",
+          pageCount: null,
+          findings: [
+            {
+              kind: "hiddenCells",
+              direction: "rows",
+              text: "Discount | 7",
+              severity: "high",
+              place: { kind: "sheet", name: "Offer", cells: "5:9" },
+            },
+            {
+              kind: "hiddenSheet",
+              text: null,
+              isVeryHidden: true,
+              severity: "low",
+              place: { kind: "sheet", name: "Table2", cells: null },
+            },
+          ],
+          checked: ["hiddenSheets", "hiddenCells"],
+          notChecked: ["pivotData"],
+        },
+        selection: new Selection([]),
+      });
+
+      expect(getByRole("region", { name: "Hidden rows" }).textContent).toMatch(/Discount \| 7\s*Sheet “Offer”\s*5:9/);
+      expect(getByRole("region", { name: "Sheets that Excel keeps secret" }).textContent).toMatch(
+        /An empty sheet\s*Sheet “Table2”/,
+      );
+    });
+  });
 });

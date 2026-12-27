@@ -35,6 +35,17 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
       return { title: CHANGES[finding.change].title(), advice: CHANGES[finding.change].advice() };
     case "hiddenText":
       return { title: m.titleHiddenText(), advice: m.adviceHiddenText() };
+    case "hiddenSheet":
+      return finding.isVeryHidden
+        ? { title: m.titleVeryHiddenSheets(), advice: m.adviceVeryHiddenSheets() }
+        : { title: m.titleHiddenSheets(), advice: m.adviceHiddenSheets() };
+    case "hiddenCells":
+      return {
+        title: finding.direction === "rows" ? m.titleHiddenRows() : m.titleHiddenColumns(),
+        advice: m.adviceHiddenCells(),
+      };
+    case "externalLink":
+      return { title: m.titleExternalLinks(), advice: m.adviceExternalLinks() };
     case "comment":
       return { title: m.titleComments(), advice: m.adviceComments() };
     case "attachedFile":
@@ -59,6 +70,10 @@ export function revealedText(finding: Finding): string {
       return finding.name ?? m.unnamedFile();
     case "property":
       return finding.value;
+    case "hiddenSheet":
+      return finding.text ?? m.emptySheet();
+    case "externalLink":
+      return finding.target;
     default:
       return finding.text;
   }

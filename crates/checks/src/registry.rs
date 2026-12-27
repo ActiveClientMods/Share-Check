@@ -4,7 +4,9 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::error::CheckError;
-use crate::pdf::{AttachedFiles, Comments, CoveredText, PdfDocument, Properties};
+use crate::excel::{self, Workbook};
+use crate::office::Properties;
+use crate::pdf::{self, AttachedFiles, Comments, CoveredText, PdfDocument};
 use crate::report::Findings;
 use crate::word::{self, WordDocument};
 
@@ -32,6 +34,12 @@ pub enum CheckId {
     TrackedChanges,
     /// Text that is marked as hidden.
     HiddenText,
+    /// Sheets that are hidden.
+    HiddenSheets,
+    /// Rows and columns that are hidden.
+    HiddenCells,
+    /// Links to other files.
+    ExternalLinks,
     /// Comments, also those behind highlights and drawings.
     Comments,
     /// Files inside the file.
@@ -42,14 +50,23 @@ pub enum CheckId {
 
 /// The checks of PDF documents.
 pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] =
-    &[&CoveredText, &Comments, &AttachedFiles, &Properties];
+    &[&CoveredText, &Comments, &AttachedFiles, &pdf::Properties];
 
 /// The checks of Word documents.
 pub const WORD_CHECKS: &[&dyn Check<WordDocument>] = &[
     &word::TrackedChanges,
     &word::HiddenText,
     &word::Comments,
-    &word::Properties,
+    &Properties,
+];
+
+/// The checks of Excel workbooks.
+pub const EXCEL_CHECKS: &[&dyn Check<Workbook>] = &[
+    &excel::HiddenSheets,
+    &excel::HiddenCells,
+    &excel::Comments,
+    &excel::ExternalLinks,
+    &Properties,
 ];
 
 /// Runs `checks` on `document` and returns what they found.

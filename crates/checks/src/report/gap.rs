@@ -14,6 +14,10 @@ pub enum Gap {
     HiddenLayers,
     /// Files inside the file, such as the table behind a chart.
     EmbeddedFiles,
+    /// The data behind pivot tables.
+    PivotData,
+    /// Connections to databases and other sources.
+    DataConnections,
     /// Text in a font that can't be read.
     UnreadableFonts,
     /// Properties of the document that are damaged.

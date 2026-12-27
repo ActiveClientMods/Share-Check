@@ -3,4 +3,4 @@
 /**
  * What a property of a document tells. They are shown in this order.
  */
-export type PropertyName = "author" | "lastEditor" | "company" | "manager" | "title" | "subject" | "keywords" | "description" | "category" | "program" | "template" | "editingMinutes" | "created" | "changed" | "printed" | { "custom": string };
+export type PropertyName = "author" | "lastEditor" | "company" | "manager" | "title" | "subject" | "keywords" | "description" | "category" | "folder" | "program" | "template" | "editingMinutes" | "created" | "changed" | "printed" | { "custom": string };

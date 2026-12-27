@@ -20,12 +20,16 @@ pub struct Package {
     left: u64,
 }
 
-/// Leads from one part to another.
+/// Leads from one part to another, or to a place outside of the file.
 pub struct Relationship {
+    /// The name by which the part refers to it.
+    pub id: String,
     /// What the other part is for, such as `comments`.
     pub kind: String,
-    /// The name of the other part.
+    /// The name of the other part, or the address of the place outside.
     pub target: String,
+    /// Whether it leads out of the file.
+    pub is_external: bool,
 }
 
 impl Package {
@@ -91,7 +95,7 @@ impl Package {
         Ok(())
     }
 
-    /// Returns to which other parts a part leads. The name of the file itself is empty.
+    /// Returns where a part leads to. The name of the file itself is empty.
     ///
     /// # Errors
     ///
@@ -146,20 +150,26 @@ struct Relationships<'a> {
 
 impl Visitor for Relationships<'_> {
     fn open(&mut self, element: &Element<'_>) -> Result<(), XmlError> {
-        // Others lead out of the file, such as links
-        let is_external = element.attribute("TargetMode")?.as_deref() == Some("External");
-        if element.name().1 != "Relationship" || is_external {
+        if element.name().1 != "Relationship" {
             return Ok(());
         }
         let text = |name| Ok::<_, XmlError>(element.attribute(name)?.unwrap_or_default());
+        let target = text("Target")?;
+        let is_external = text("TargetMode")? == "External";
         self.found.push(Relationship {
+            id: text("Id")?,
             // Both versions of the standard have their own addresses that end alike
             kind: text("Type")?
                 .rsplit('/')
                 .next()
                 .unwrap_or_default()
                 .to_owned(),
-            target: resolve(self.folder, &text("Target")?),
+            target: if is_external {
+                target
+            } else {
+                resolve(self.folder, &target)
+            },
+            is_external,
         });
         Ok(())
     }
