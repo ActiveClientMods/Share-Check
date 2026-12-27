@@ -6,6 +6,7 @@ use ts_rs::TS;
 use crate::error::CheckError;
 use crate::pdf::{AttachedFiles, Comments, CoveredText, PdfDocument, Properties};
 use crate::report::Findings;
+use crate::word::{self, WordDocument};
 
 /// One kind of check on one kind of document.
 pub trait Check<D>: Sync {
@@ -27,6 +28,10 @@ pub trait Check<D>: Sync {
 pub enum CheckId {
     /// Text under bars, other shapes and images, or only marked for removal.
     CoveredText,
+    /// Deleted, inserted and moved text that Word keeps.
+    TrackedChanges,
+    /// Text that is marked as hidden.
+    HiddenText,
     /// Comments, also those behind highlights and drawings.
     Comments,
     /// Files inside the file.
@@ -38,6 +43,14 @@ pub enum CheckId {
 /// The checks of PDF documents.
 pub const PDF_CHECKS: &[&dyn Check<PdfDocument>] =
     &[&CoveredText, &Comments, &AttachedFiles, &Properties];
+
+/// The checks of Word documents.
+pub const WORD_CHECKS: &[&dyn Check<WordDocument>] = &[
+    &word::TrackedChanges,
+    &word::HiddenText,
+    &word::Comments,
+    &word::Properties,
+];
 
 /// Runs `checks` on `document` and returns what they found.
 ///

@@ -4,7 +4,7 @@
   import type { Finding } from "../../backend/generated/Finding";
   import { m } from "../../paraglide/messages";
   import { revealedText } from "./groups";
-  import { propertyLabel } from "./labels";
+  import { propertyLabel, TEXT_PARTS } from "./labels";
 
   /** What it needs. */
   interface Props {
@@ -18,6 +18,7 @@
 
   const { finding, isSelected, onselect }: Props = $props();
   const { place } = $derived(finding);
+  const text = $derived(revealedText(finding));
   let row = $state<HTMLElement>();
 
   $effect(() => {
@@ -27,8 +28,8 @@
 
 <li bind:this={row} class={{ "is-selected": isSelected }}>
   <div>
-    <q>{revealedText(finding)}</q>
-    {#if finding.kind === "comment" && finding.author}
+    <q>{text}</q>
+    {#if "author" in finding && finding.author}
       <small>{m.commentBy({ author: finding.author })}</small>
     {/if}
   </div>
@@ -37,6 +38,12 @@
       {m.placePage({ page: place.page })}
       <small>{m.placeOnPage({ left: Math.round(place.area.left), top: Math.round(place.area.top) })}</small>
     </button>
+  {:else if place.kind === "paragraph"}
+    <p>
+      {TEXT_PARTS[place.part]({ number: place.number })}
+      {#if place.heading}<small>{m.placeBelow({ heading: place.heading })}</small>{/if}
+      {#if place.excerpt && place.excerpt !== text}<small class="excerpt">{place.excerpt}</small>{/if}
+    </p>
   {:else}
     <p>{finding.kind === "property" ? propertyLabel(finding.name) : m.placeDocument()}</p>
   {/if}
@@ -98,6 +105,12 @@
     display: block;
     color: var(--text-muted);
     font: var(--type-small);
+  }
+
+  .excerpt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   @container findings (width < 34rem) {

@@ -3,19 +3,25 @@
 mod date;
 mod detect;
 mod error;
+mod office;
 mod pdf;
 mod read;
 mod registry;
 mod report;
+mod text;
+mod word;
+mod xml;
 mod xmp;
 
 use std::path::Path;
 
+use detect::Container;
 pub use detect::FileKind;
 pub use error::{CheckError, FailureKind};
 pub use registry::CheckId;
 pub use report::{
-    Cover, Finding, Findings, Gap, PageArea, PageSize, Place, PropertyName, Report, Severity,
+    ChangeKind, Cover, Finding, Findings, Gap, PageArea, PageSize, Place, PropertyName, Report,
+    Severity, TextPart,
 };
 
 /// Checks the file at `path`.
@@ -33,12 +39,31 @@ pub fn check_file(path: &Path) -> Result<Report, CheckError> {
 ///
 /// Fails when the file isn't supported, is encrypted or is damaged.
 pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
-    let kind = FileKind::detect(&content).ok_or(CheckError::Unsupported)?;
-    match kind {
-        FileKind::Pdf => {
+    match Container::detect(&content).ok_or(CheckError::Unsupported)? {
+        Container::Pdf => {
             let document = pdf::PdfDocument::open(content)?;
             let findings = registry::run_all(registry::PDF_CHECKS, &document)?;
-            Ok(findings.into_report(kind, Some(document.page_count())))
+            Ok(findings.into_report(FileKind::Pdf, Some(document.page_count())))
+        }
+        Container::Zip => check_package(office::Package::open(content)?),
+        Container::Compound if office::is_encrypted(&content) => Err(CheckError::Encrypted(None)),
+        Container::Compound => Err(CheckError::Unsupported),
+    }
+}
+
+/// Checks an Office file.
+///
+/// # Errors
+///
+/// Fails when it is another kind of ZIP file, is damaged or unpacks to too much.
+fn check_package(mut package: office::Package) -> Result<Report, CheckError> {
+    let (main, content_type) = package.main_part()?.ok_or(CheckError::Unsupported)?;
+    match office::OfficeKind::of(&content_type).ok_or(CheckError::Unsupported)? {
+        office::OfficeKind::Word => {
+            let document = word::WordDocument::read(&mut package, &main)?;
+            let mut findings = registry::run_all(registry::WORD_CHECKS, &document)?;
+            document.add_gaps(&mut findings);
+            Ok(findings.into_report(FileKind::Word, None))
         }
     }
 }
@@ -51,7 +76,8 @@ pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
 /// Fails when the file can't be read, has no pages that can be drawn, or not this one.
 pub fn draw_page(path: &Path, number: u32) -> Result<Vec<u8>, CheckError> {
     let content = read::read_file(path)?;
-    match FileKind::detect(&content).ok_or(CheckError::Unsupported)? {
-        FileKind::Pdf => pdf::draw_page(&pdf::PdfDocument::open(content)?, number),
+    match Container::detect(&content) {
+        Some(Container::Pdf) => pdf::draw_page(&pdf::PdfDocument::open(content)?, number),
+        _ => Err(CheckError::Unsupported),
     }
 }

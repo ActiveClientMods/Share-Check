@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use std::{env, fs, io};
 
 use test_files::pdf::{Annotation, Document, Page, bomb, build};
+use test_files::word;
 
 /// Writes all files over those of an earlier run.
 ///
@@ -18,6 +19,7 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("covered-name.pdf"), covered_name())?;
     fs::write(folder.join("comment.pdf"), comment())?;
     fs::write(folder.join("properties.pdf"), properties())?;
+    fs::write(folder.join("offer.docx"), offer())?;
     fs::write(folder.join("clean.pdf"), clean())?;
     fs::write(folder.join("bomb.pdf"), bomb()?)?;
     fs::write(folder.join("damaged.pdf"), &clean()[..40])
@@ -57,6 +59,23 @@ fn properties() -> Vec<u8> {
         .info("CreationDate", "D:20261227100300+01'00'")
         .info("Project", "Bluebird")
         .build()
+}
+
+/// Returns a Word document with one problem of each kind.
+fn offer() -> Vec<u8> {
+    word::Document::new(
+        "<w:p><w:pPr><w:pStyle w:val='H'/></w:pPr><w:r><w:t>Prices</w:t></w:r></w:p>\
+         <w:p><w:r><w:t xml:space='preserve'>The price is </w:t></w:r>\
+         <w:del w:author='Erika Muster'><w:r><w:delText>900</w:delText></w:r></w:del>\
+         <w:ins w:author='Erika Muster'><w:r><w:t>1200</w:t></w:r></w:ins>\
+         <w:r><w:t xml:space='preserve'> euros.</w:t><w:commentReference w:id='1'/></w:r></w:p>\
+         <w:p><w:r><w:rPr><w:vanish/></w:rPr><w:t>We would also take 800</w:t></w:r></w:p>",
+    )
+    .styles("<w:style w:type='paragraph' w:styleId='H'><w:name w:val='heading 1'/></w:style>")
+    .comments("<w:comment w:id='1' w:author='Max Muster'><w:p><w:r><w:t>They pay this</w:t></w:r></w:p></w:comment>")
+    .core("<dc:creator>Erika Muster</dc:creator>")
+    .app("<Application>Invented Writer</Application><Company>Muster GmbH</Company>")
+    .build()
 }
 
 /// Returns a document without anything hidden.

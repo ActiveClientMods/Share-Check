@@ -1,7 +1,6 @@
 //! Texts outside of pages, such as comments and names.
 
-/// The most letters of a text that a report holds. Nobody reads more of it in the window.
-const LONGEST_TEXT: usize = 1000;
+use crate::text::tidy;
 
 /// What the bytes 0x18 to 0x1F stand for in the encoding of PDF files.
 const ACCENTS: [char; 8] = ['˘', 'ˇ', 'ˆ', '˙', '˝', '˛', '˚', '˜'];
@@ -12,27 +11,9 @@ const SIGNS: [char; 33] = [
     'ﬁ', 'ﬂ', 'Ł', 'Œ', 'Š', 'Ÿ', 'Ž', 'ı', 'ł', 'œ', 'š', 'ž', '\u{FFFD}', '€',
 ];
 
-/// Returns a text as people read it, or `None` when there is nothing to read. A very long one is cut and
-/// ends with three dots.
+/// Returns a text as people read it, or `None` when there is nothing to read. A very long one is cut.
 pub fn read_text(bytes: &[u8]) -> Option<String> {
     tidy(&decode(bytes))
-}
-
-/// Does the same as [`read_text`] with a text that is already decoded.
-pub fn tidy(text: &str) -> Option<String> {
-    let text = text.replace("\r\n", "\n").replace('\r', "\n");
-    let text: String = text
-        .chars()
-        .filter(|letter| *letter == '\n' || !letter.is_control())
-        .collect();
-    let text = text.trim();
-    if text.is_empty() {
-        return None;
-    }
-    Some(match text.char_indices().nth(LONGEST_TEXT) {
-        Some((end, _)) => format!("{}…", &text[..end]),
-        None => text.to_owned(),
-    })
 }
 
 /// Decodes a text. Its first bytes tell the encoding.
@@ -67,6 +48,7 @@ mod tests {
     //! Tests that texts are read as they were written.
 
     use super::*;
+    use crate::text::LONGEST_TEXT;
 
     /// The same text in each encoding.
     mod given_a_text_in_any_encoding {

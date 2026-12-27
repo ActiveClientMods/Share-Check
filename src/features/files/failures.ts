@@ -9,6 +9,7 @@ export const FAILURES: Readonly<Record<FailureKind, () => string>> = {
   unreadable: m.failureUnreadable,
   folder: m.failureFolder,
   tooLarge: m.failureTooLarge,
+  unpacksTooLarge: m.failureUnpacksTooLarge,
   unsupported: m.failureUnsupported,
   encrypted: m.failureEncrypted,
   damaged: m.failureDamaged,

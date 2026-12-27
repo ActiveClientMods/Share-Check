@@ -19,10 +19,14 @@ impl PdfDocument {
     /// Fails when the document is encrypted with a password or has no readable pages.
     pub fn open(content: Vec<u8>) -> Result<Self, CheckError> {
         match Pdf::new(content) {
-            Ok(pdf) if pdf.pages().is_empty() => Err(CheckError::Damaged(LoadPdfError::Invalid)),
+            Ok(pdf) if pdf.pages().is_empty() => {
+                Err(CheckError::Damaged(LoadPdfError::Invalid.into()))
+            }
             Ok(pdf) => Ok(Self { pdf }),
-            Err(cause @ LoadPdfError::Decryption(_)) => Err(CheckError::Encrypted(cause)),
-            Err(cause @ LoadPdfError::Invalid) => Err(CheckError::Damaged(cause)),
+            Err(cause @ LoadPdfError::Decryption(_)) => {
+                Err(CheckError::Encrypted(Some(cause.into())))
+            }
+            Err(cause @ LoadPdfError::Invalid) => Err(CheckError::Damaged(cause.into())),
         }
     }
 

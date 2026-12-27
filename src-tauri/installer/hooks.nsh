@@ -4,6 +4,8 @@
 ; Calls a macro with the extension of each kind of file that Share Check can check
 !macro ForEachFileType Action
   !insertmacro ${Action} ".pdf"
+  !insertmacro ${Action} ".docx"
+  !insertmacro ${Action} ".docm"
 !macroend
 
 !define EXPLORER_ENTRY "Software\Classes\SystemFileAssociations"

@@ -3,11 +3,13 @@
 use hayro_syntax::object::{Dict, ObjectIdentifier, Stream, String as PdfString};
 
 use super::PdfDocument;
-use super::text::{read_text, tidy};
+use super::text::read_text;
 use crate::date::read_date;
 use crate::error::CheckError;
 use crate::registry::{Check, CheckId};
 use crate::report::{Finding, Findings, Gap, Place, PropertyName};
+use crate::text::tidy;
+use crate::xml::decode_xml;
 use crate::xmp::{XmpProperty, read_xmp};
 
 /// The namespace that XMP uses for properties PDF programs or their users made up.
@@ -29,7 +31,7 @@ impl Check<PdfDocument> for Properties {
         {
             let mut entries = Vec::new();
             let is_read = packet.decoded().is_ok_and(|packet| {
-                read_xmp(&String::from_utf8_lossy(&packet), &mut entries).is_ok()
+                read_xmp(&decode_xml(packet.into_owned()), &mut entries).is_ok()
             });
             if !is_read {
                 findings.add_gap(Gap::UnreadableProperties);

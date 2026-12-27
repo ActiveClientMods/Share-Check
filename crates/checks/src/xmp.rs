@@ -1,10 +1,6 @@
 //! Reads XMP, a list of properties in XML that many file formats can hold.
 
-use quick_xml::NsReader;
-use quick_xml::events::{BytesStart, Event};
-use quick_xml::name::{LocalName, ResolveResult};
-use quick_xml::{XmlVersion, escape};
-use thiserror::Error;
+use crate::xml::{Element, Visitor, XmlError, read_xml};
 
 /// The namespace of the elements that hold the properties together.
 const RDF: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
@@ -23,25 +19,13 @@ pub struct XmpProperty {
     pub value: String,
 }
 
-/// Why properties could not be read.
-#[derive(Debug, Error)]
-pub enum XmpError {
-    /// It breaks the rules of XML.
-    #[error("the properties are no valid XML")]
-    Xml(#[from] quick_xml::Error),
-    /// It ends too early or holds something else.
-    #[error("the properties are not complete")]
-    Incomplete,
-}
-
 /// Reads the properties in `packet` and adds them to `properties`. Those with parts of their own, such as
 /// a history, are left out.
 ///
 /// # Errors
 ///
 /// Fails when the packet is damaged. The properties before the damage are added.
-pub fn read_xmp(packet: &str, properties: &mut Vec<XmpProperty>) -> Result<(), XmpError> {
-    let mut reader = NsReader::from_str(packet);
+pub fn read_xmp(packet: &str, properties: &mut Vec<XmpProperty>) -> Result<(), XmlError> {
     let mut state = State {
         properties,
         open: Vec::new(),
@@ -49,31 +33,11 @@ pub fn read_xmp(packet: &str, properties: &mut Vec<XmpProperty>) -> Result<(), X
         values: Vec::new(),
         has_properties: false,
     };
-    loop {
-        match reader.read_event()? {
-            Event::Start(element) => state.open(&reader, &element)?,
-            Event::Empty(element) => {
-                state.open(&reader, &element)?;
-                state.close();
-            }
-            Event::End(_) => state.close(),
-            Event::Text(text) => state.text.push_str(&text.xml10_content()),
-            Event::CData(text) => state.text.push_str(&text.xml10_content()),
-            Event::GeneralRef(name) => match name.resolve_char_ref()? {
-                Some(letter) => state.text.push(letter),
-                None => match escape::resolve_predefined_entity(&name) {
-                    Some(text) => state.text.push_str(text),
-                    None => state.text.push_str(&format!("&{};", &*name)),
-                },
-            },
-            Event::Eof => break,
-            _ => {}
-        }
-    }
-    if state.open.is_empty() && state.has_properties {
+    read_xml(packet, &mut state)?;
+    if state.has_properties {
         Ok(())
     } else {
-        Err(XmpError::Incomplete)
+        Err(XmlError::Incomplete)
     }
 }
 
@@ -93,7 +57,7 @@ enum Role {
 }
 
 /// An element that was opened and not closed yet.
-struct Element {
+struct Property {
     /// What it is for.
     role: Role,
     /// Its namespace.
@@ -107,7 +71,7 @@ struct State<'a> {
     /// The finished properties.
     properties: &'a mut Vec<XmpProperty>,
     /// The open elements, with the outermost first.
-    open: Vec<Element>,
+    open: Vec<Property>,
     /// The text since the last element.
     text: String,
     /// The values of the open property.
@@ -116,17 +80,12 @@ struct State<'a> {
     has_properties: bool,
 }
 
-impl State<'_> {
-    /// Notes that `element` starts.
-    ///
-    /// # Errors
-    ///
-    /// Fails when its attributes are damaged.
-    fn open(&mut self, reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Result<(), XmpError> {
+impl Visitor for State<'_> {
+    fn open(&mut self, element: &Element<'_>) -> Result<(), XmlError> {
         self.text.clear();
-        let (namespace, name) = resolved(reader.resolver().resolve_element(element.name()));
+        let (namespace, name) = element.name();
         let parent = self.open.last().map(|parent| parent.role);
-        let role = match (parent, name.as_str()) {
+        let role = match (parent, name) {
             (_, "RDF") if namespace == RDF => Role::Root,
             (Some(Role::Root), "Description") if namespace == RDF => Role::Properties,
             (Some(Role::Properties), _) => Role::Property,
@@ -139,44 +98,30 @@ impl State<'_> {
         };
         self.has_properties |= role == Role::Root;
         if role == Role::Properties {
-            self.read_attributes(reader, element)?;
+            // The short form writes properties as attributes
+            let attributes = element.attributes()?.into_iter();
+            self.properties.extend(
+                attributes
+                    .filter(|attribute| !["", RDF].contains(&attribute.namespace.as_str()))
+                    .map(|attribute| XmpProperty {
+                        namespace: attribute.namespace,
+                        name: attribute.name,
+                        value: attribute.value,
+                    }),
+            );
         }
-        self.open.push(Element {
+        self.open.push(Property {
             role,
-            namespace,
-            name,
+            namespace: namespace.to_owned(),
+            name: name.to_owned(),
         });
         Ok(())
     }
 
-    /// Reads the properties that are written as attributes, which is the short form.
-    ///
-    /// # Errors
-    ///
-    /// Fails when the attributes are damaged.
-    fn read_attributes(
-        &mut self,
-        reader: &NsReader<&[u8]>,
-        element: &BytesStart<'_>,
-    ) -> Result<(), XmpError> {
-        for attribute in element.attributes() {
-            let attribute = attribute.map_err(quick_xml::Error::from)?;
-            let (namespace, name) = resolved(reader.resolver().resolve_attribute(attribute.key));
-            if namespace.is_empty() || namespace == RDF {
-                continue;
-            }
-            self.properties.push(XmpProperty {
-                namespace,
-                name,
-                value: attribute
-                    .normalized_value(XmlVersion::Implicit1_0)?
-                    .into_owned(),
-            });
-        }
-        Ok(())
+    fn text(&mut self, text: &str) {
+        self.text.push_str(text);
     }
 
-    /// Notes that the innermost element ends.
     fn close(&mut self) {
         let text = std::mem::take(&mut self.text);
         let Some(element) = self.open.pop() else {
@@ -197,15 +142,6 @@ impl State<'_> {
             });
         }
     }
-}
-
-/// Returns a namespace and a name as text. The namespace is empty when there is none.
-fn resolved((namespace, name): (ResolveResult<'_>, LocalName<'_>)) -> (String, String) {
-    let namespace = match namespace {
-        ResolveResult::Bound(namespace) => namespace.into_inner().to_owned(),
-        ResolveResult::Unbound | ResolveResult::Unknown(_) => String::new(),
-    };
-    (namespace, name.into_inner().to_owned())
 }
 
 #[cfg(test)]

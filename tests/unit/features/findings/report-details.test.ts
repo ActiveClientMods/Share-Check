@@ -116,4 +116,39 @@ describe("Given the report of a file", () => {
       ]);
     });
   });
+
+  describe("When a Word document has deleted and hidden text", () => {
+    test("Then each has its own group, who changed it and the paragraph", () => {
+      const place = {
+        kind: "paragraph",
+        part: "body",
+        number: 12,
+        heading: "Prices",
+        excerpt: "It costs 1200",
+      } as const;
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "word",
+          pageCount: null,
+          findings: [
+            { kind: "trackedChange", change: "deleted", text: "900", author: "Erika Muster", severity: "high", place },
+            {
+              kind: "hiddenText",
+              text: "We take 800",
+              severity: "high",
+              place: { ...place, heading: null, excerpt: null },
+            },
+          ],
+          checked: ["trackedChanges", "hiddenText"],
+          notChecked: [],
+        },
+        selection: new Selection([]),
+      });
+
+      expect(getByRole("region", { name: "Deleted text that is still there" }).textContent).toMatch(
+        /900\s*By Erika Muster\s*Paragraph 12\s*Below “Prices”\s*It costs 1200/,
+      );
+      expect(getByRole("region", { name: "Hidden text" }).textContent).toMatch(/We take 800\s*Paragraph 12\s*$/);
+    });
+  });
 });

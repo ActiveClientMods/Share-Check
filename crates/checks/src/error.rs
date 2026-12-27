@@ -3,13 +3,15 @@
 use std::error::Error as StdError;
 use std::io;
 
-use hayro_syntax::LoadPdfError;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use ts_rs::TS;
 
 /// The codes of Windows for a file, or a part of it, that another program locks.
 const LOCKED: [i32; 2] = [32, 33];
+
+/// What a library says about a mistake.
+type Cause = Box<dyn StdError + Send + Sync>;
 
 /// Why a file could not be checked, with the cause.
 #[derive(Debug, Error)]
@@ -26,18 +28,21 @@ pub enum CheckError {
     /// The content is of no kind that can be checked.
     #[error("files of this kind can't be checked")]
     Unsupported,
+    /// The file unpacks to more than what is read.
+    #[error("the file unpacks to too much")]
+    UnpacksTooLarge,
     /// The file needs a password.
     #[error("the file is encrypted")]
-    Encrypted(#[source] LoadPdfError),
+    Encrypted(#[source] Option<Cause>),
     /// The content breaks the rules of its format so badly that nothing can be read.
     #[error("the file is damaged")]
-    Damaged(#[source] LoadPdfError),
+    Damaged(#[source] Cause),
     /// A page was asked for that the document doesn't have, or not any more.
     #[error("the document has no such page")]
     NoSuchPage,
     /// The picture of a page could not be written.
     #[error("the picture can't be written")]
-    Picture(#[source] Box<dyn StdError + Send + Sync>),
+    Picture(#[source] Cause),
 }
 
 /// Why a file could not be checked, as the window learns it. The window has a sentence for each.
@@ -57,6 +62,8 @@ pub enum FailureKind {
     Folder,
     /// The file is larger than what is read.
     TooLarge,
+    /// The file unpacks to more than what is read, as a zip bomb does.
+    UnpacksTooLarge,
     /// The content is of no kind that can be checked.
     Unsupported,
     /// The file needs a password.
@@ -81,6 +88,7 @@ impl CheckError {
             Self::Picture(_) => FailureKind::Internal,
             Self::Folder => FailureKind::Folder,
             Self::TooLarge => FailureKind::TooLarge,
+            Self::UnpacksTooLarge => FailureKind::UnpacksTooLarge,
             Self::Unsupported => FailureKind::Unsupported,
             Self::Encrypted(_) => FailureKind::Encrypted,
             Self::Damaged(_) => FailureKind::Damaged,

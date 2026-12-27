@@ -1,7 +1,9 @@
+import type { FileKind } from "../../backend/generated/FileKind";
 import type { Finding } from "../../backend/generated/Finding";
+import type { Report } from "../../backend/generated/Report";
 import type { Severity } from "../../backend/generated/Severity";
 import { m } from "../../paraglide/messages";
-import { COVERS } from "./labels";
+import { CHANGES, COVERS } from "./labels";
 
 /** Findings with the same problem. */
 export interface FindingGroup {
@@ -19,21 +21,29 @@ export interface FindingGroup {
  * Says what the problem of a finding is and what to do about it.
  *
  * @param finding - The finding.
+ * @param fileKind - The kind of the file it is in.
  * @returns A few words, and one or two sentences.
  */
-function describe(finding: Finding): Pick<FindingGroup, "title" | "advice"> {
+function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "title" | "advice"> {
   switch (finding.kind) {
     case "coveredText":
       return {
         title: COVERS[finding.cover](),
         advice: finding.cover === "redactionMark" ? m.adviceRedactionMark() : m.adviceCoveredText(),
       };
+    case "trackedChange":
+      return { title: CHANGES[finding.change].title(), advice: CHANGES[finding.change].advice() };
+    case "hiddenText":
+      return { title: m.titleHiddenText(), advice: m.adviceHiddenText() };
     case "comment":
       return { title: m.titleComments(), advice: m.adviceComments() };
     case "attachedFile":
       return { title: m.titleAttachedFiles(), advice: m.adviceAttachedFiles() };
     case "property":
-      return { title: m.titleProperties(), advice: m.adviceProperties() };
+      return {
+        title: m.titleProperties(),
+        advice: fileKind === "pdf" ? m.adviceProperties() : m.adviceOfficeProperties(),
+      };
   }
 }
 
@@ -45,25 +55,26 @@ function describe(finding: Finding): Pick<FindingGroup, "title" | "advice"> {
  */
 export function revealedText(finding: Finding): string {
   switch (finding.kind) {
-    case "coveredText":
-    case "comment":
-      return finding.text;
     case "attachedFile":
       return finding.name ?? m.unnamedFile();
     case "property":
       return finding.value;
+    default:
+      return finding.text;
   }
 }
 
 /**
  * Puts findings with the same problem together.
  *
- * @param findings - The findings, with what matters most first.
+ * @param report - The report of a file, with the findings that matter most first.
  * @returns The groups, in the order of their first finding.
  */
-export function groupFindings(findings: readonly Finding[]): FindingGroup[] {
-  const groups = Map.groupBy(findings, (finding) => describe(finding).title);
+export function groupFindings({ findings, fileKind }: Pick<Report, "findings" | "fileKind">): FindingGroup[] {
+  const groups = Map.groupBy(findings, (finding) => describe(finding, fileKind).title);
   return Array.from(groups, ([title, [first, ...rest]]) =>
-    first ? [{ title, advice: describe(first).advice, severity: first.severity, findings: [first, ...rest] }] : [],
+    first
+      ? [{ title, advice: describe(first, fileKind).advice, severity: first.severity, findings: [first, ...rest] }]
+      : [],
   ).flat();
 }
