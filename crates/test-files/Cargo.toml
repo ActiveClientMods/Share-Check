@@ -8,6 +8,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+flate2 = "1.1.11"
 pdf-writer = "0.16.0"
 
 [lints]

@@ -1,10 +1,10 @@
 //! What could not be checked in a file.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 /// Something in the file that no check looks at. The window lists it, so nobody relies on it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, TS)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum Gap {
@@ -14,4 +14,6 @@ pub enum Gap {
     HiddenLayers,
     /// Text in a font that can't be read.
     UnreadableFonts,
+    /// More findings than a report holds. They matter less than those in it, or as much.
+    FurtherFindings,
 }

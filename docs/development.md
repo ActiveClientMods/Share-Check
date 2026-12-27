@@ -24,6 +24,7 @@ crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
   src/pdf/            the checks of PDF files
+crates/worker/        checks each file in a process of its own, with limits
 crates/test-files/    builds the files that the tests check
 src-tauri/            the app, in Rust
   src/checking/       checks files in the background
@@ -91,6 +92,22 @@ Files are dropped on the window or named when the app starts. Both ways end in `
 The installer adds the entry "Check with Share Check" to the Explorer menu, in the language of the installer. `src-tauri/installer/hooks.nsh` lists the kinds of files that get it. Windows 11 only shows it under "Show more options", as the first level needs a signed app.
 
 Explorer starts the app once for each selected file. Only one app stays open: every later start hands its file to the first one and ends. This was measured with 100 files, which all arrive within about 3 seconds.
+
+## Why each file has its own process
+
+Files come from strangers, and one of them may be made to crash the app. So the app starts itself again as a worker for each file, see `crates/worker`. A worker gets the path, checks the file, answers and ends.
+
+| Limit | Value | What the user sees otherwise |
+| --- | --- | --- |
+| Size of the file | 500 MB | The file is too large |
+| Memory of a worker | 1.5 GB | The check stopped before its end |
+| Time for a file | 1 minute | The check took too long |
+| Workers at once | 4 | Further files wait |
+| Findings in a report | 1000 | The report says that there are more |
+
+Windows sets the memory limit and ends the workers when the app ends, also after a crash. A file that unpacks to more than fits into memory only stops its own worker. `bomb.pdf` among the test files does that.
+
+A worker reads nothing before its limits are set, and its error messages are thrown away, as they can quote the file.
 
 ## Installer test
 

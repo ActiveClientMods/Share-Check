@@ -1,6 +1,6 @@
 //! Which checks run for which kind of file. A new check needs a file of its own and a line here.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::error::CheckError;
@@ -21,7 +21,7 @@ pub trait Check<D>: Sync {
 }
 
 /// The checks there are.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, TS)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum CheckId {

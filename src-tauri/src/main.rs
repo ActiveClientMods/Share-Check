@@ -6,14 +6,24 @@
 mod checking;
 mod intake;
 
+use std::env;
 use std::path::Path;
 
-/// Opens the window and runs the app until it is closed.
+use tauri::Manager;
+use worker::{Limits, Workers};
+
+/// Checks one file as a worker, or opens the window and runs the app until it is closed.
 ///
 /// # Errors
 ///
 /// Fails when Tauri can't start, for example because WebView2 is missing.
 fn main() -> tauri::Result<()> {
+    if env::args_os()
+        .nth(1)
+        .is_some_and(|argument| argument == worker::ARGUMENT)
+    {
+        return Ok(worker::serve(checks::check_file)?);
+    }
     tracing_subscriber::fmt().init();
 
     let builder = tauri::Builder::default()
@@ -26,7 +36,10 @@ fn main() -> tauri::Result<()> {
         .manage(intake::Intake::default())
         .invoke_handler(tauri::generate_handler![intake::window_ready])
         .on_window_event(intake::on_window_event)
-        .setup(|app| Ok(intake::on_first_start(app.handle())?));
+        .setup(|app| {
+            app.manage(Workers::new(env::current_exe()?, Limits::default()));
+            Ok(intake::on_first_start(app.handle())?)
+        });
 
     #[cfg(feature = "e2e")]
     let builder = builder.plugin(tauri_plugin_wdio_webdriver::init());
