@@ -10,7 +10,17 @@ import svelteConfig from "./svelte.config.js";
 const TSDOC_TAGS = ["remarks", "packageDocumentation", "typeParam", "defaultValue", "privateRemarks"];
 
 export default defineConfig(
-  { ignores: ["dist/", "target/", "node_modules/", "tests/out/", "src-tauri/gen/", ".claude/"] },
+  {
+    ignores: [
+      "dist/",
+      "target/",
+      "node_modules/",
+      "tests/out/",
+      "src-tauri/gen/",
+      "src/backend/generated/",
+      ".claude/",
+    ],
+  },
   {
     files: ["**/*.ts", "**/*.svelte"],
     extends: [

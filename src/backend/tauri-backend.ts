@@ -1,0 +1,18 @@
+import { listen } from "@tauri-apps/api/event";
+import type { Backend, Unsubscribe } from "./backend";
+import type { AddedFile } from "./generated/AddedFile";
+
+/** Talks to the Rust part through Tauri. */
+export class TauriBackend implements Backend {
+  /**
+   * Calls a function each time files are added.
+   *
+   * @param listener - Gets the added files.
+   * @returns A promise of the function that ends the subscription.
+   */
+  onFilesAdded(listener: (files: readonly AddedFile[]) => void): Promise<Unsubscribe> {
+    return listen<AddedFile[]>("files-added", ({ payload }) => {
+      listener(payload);
+    });
+  }
+}
