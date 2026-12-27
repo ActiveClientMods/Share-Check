@@ -1,0 +1,21 @@
+[package]
+name = "checks"
+description = "Finds what a file would reveal. Knows nothing about the window."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+hayro-interpret = "0.10.0"
+hayro-syntax = "0.10.0"
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.24"
+ts-rs = "12.0.1"
+
+[dev-dependencies]
+proptest = "1.12.0"
+test-files = { path = "../test-files" }
+
+[lints]
+workspace = true
