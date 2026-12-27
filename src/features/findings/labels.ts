@@ -26,6 +26,7 @@ export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   coveredText: m.checkCoveredText,
   trackedChanges: m.checkTrackedChanges,
   hiddenText: m.checkHiddenText,
+  hiddenLayers: m.checkHiddenLayers,
   hiddenSheets: m.checkHiddenSheets,
   hiddenCells: m.checkHiddenCells,
   hiddenSlides: m.checkHiddenSlides,

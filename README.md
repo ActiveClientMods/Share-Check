@@ -26,7 +26,7 @@ A black bar in a PDF often only lies on top of the text. A Word file remembers w
 
 ## What it finds
 
-- <img src="docs/images/icons/file-text.svg" width="18" height="18" align="absmiddle" alt=""> **PDF:** text under bars and other shapes, text only marked for removal, comments, attached files, author and other properties
+- <img src="docs/images/icons/file-text.svg" width="18" height="18" align="absmiddle" alt=""> **PDF:** text under bars and other shapes, text only marked for removal, hidden layers, comments, attached files, author and other properties
 - <img src="docs/images/icons/file-pen-line.svg" width="18" height="18" align="absmiddle" alt=""> **Word:** tracked changes, hidden text, comments, author and other properties
 - <img src="docs/images/icons/file-spreadsheet.svg" width="18" height="18" align="absmiddle" alt=""> **Excel:** hidden sheets, rows and columns, comments and notes, links to other files, author and other properties
 - <img src="docs/images/icons/presentation.svg" width="18" height="18" align="absmiddle" alt=""> **PowerPoint:** hidden slides, hidden objects and objects beside a slide, speaker notes, comments, links to other files, author and other properties

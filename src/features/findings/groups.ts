@@ -36,6 +36,8 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
       return { title: CHANGES[finding.change].title(), advice: CHANGES[finding.change].advice() };
     case "hiddenText":
       return { title: m.titleHiddenText(), advice: m.adviceHiddenText() };
+    case "hiddenLayer":
+      return { title: m.titleHiddenLayers(), advice: m.adviceHiddenLayers() };
     case "hiddenSheet":
       return finding.isVeryHidden
         ? { title: m.titleVeryHiddenSheets(), advice: m.adviceVeryHiddenSheets() }
@@ -89,6 +91,8 @@ export function revealedText(finding: Finding): string {
       return finding.value;
     case "secret":
       return finding.masked;
+    case "hiddenLayer":
+      return finding.text ?? m.layerWithoutText();
     case "hiddenSheet":
       return finding.text ?? m.emptySheet();
     case "hiddenSlide":

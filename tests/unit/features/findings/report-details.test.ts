@@ -238,6 +238,41 @@ describe("Given the report of a file", () => {
     });
   });
 
+  describe("When a PDF has hidden layers", () => {
+    test("Then each says on which page and layer it is, and an image that it has no text", () => {
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "pdf",
+          pageCount: 2,
+          findings: [
+            {
+              kind: "hiddenLayer",
+              names: ["Internal", "Prices"],
+              text: "Lowest price: 700",
+              severity: "high",
+              place: coveredText("", "image", 1).place,
+            },
+            {
+              kind: "hiddenLayer",
+              names: [],
+              text: null,
+              severity: "medium",
+              place: coveredText("", "image", 2).place,
+            },
+          ],
+          checked: ["hiddenLayers"],
+          notChecked: ["hiddenLayers"],
+        },
+        selection: new Selection([]),
+        revealSecret: mock(),
+      });
+
+      const text = getByRole("region", { name: "Hidden layers" }).textContent;
+      expect(text).toMatch(/Lowest price: 700\s*Layer: Internal, Prices\s*Page 1/);
+      expect(text).toMatch(/An image without readable text\s*Page 2/);
+    });
+  });
+
   describe("When a PDF has a photo and a file inside", () => {
     test("Then each finding in them says in which file it is, and on which page", () => {
       const holder = coveredText("", "image", 3).place;

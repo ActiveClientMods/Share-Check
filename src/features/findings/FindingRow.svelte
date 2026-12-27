@@ -40,6 +40,9 @@
       {#if "author" in finding && finding.author}
         <small>{m.commentBy({ author: finding.author })}</small>
       {/if}
+      {#if finding.kind === "hiddenLayer" && finding.names.length > 0}
+        <small>{m.hiddenLayer({ name: finding.names.join(", ") })}</small>
+      {/if}
     </div>
   {/if}
   {#if place.kind === "page"}

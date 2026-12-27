@@ -13,6 +13,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Adviceexternallinksonslides4Inputs */
 /** @typedef {{}} Advicefilesinside2Inputs */
 /** @typedef {{}} Advicehiddencells2Inputs */
+/** @typedef {{}} Advicehiddenlayers2Inputs */
 /** @typedef {{}} Advicehiddenobjects2Inputs */
 /** @typedef {{}} Advicehiddensheets2Inputs */
 /** @typedef {{}} Advicehiddenslides2Inputs */
@@ -40,6 +41,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Checkembeddedfiles2Inputs */
 /** @typedef {{}} Checkexternallinks2Inputs */
 /** @typedef {{}} Checkhiddencells2Inputs */
+/** @typedef {{}} Checkhiddenlayers2Inputs */
 /** @typedef {{}} Checkhiddenobjects2Inputs */
 /** @typedef {{}} Checkhiddensheets2Inputs */
 /** @typedef {{}} Checkhiddenslides2Inputs */
@@ -95,6 +97,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
 /** @typedef {{}} Gapunreadableproperties2Inputs */
+/** @typedef {{ name: NonNullable<unknown> }} Hiddenlayer1Inputs */
 /** @typedef {{}} Hidesecret1Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindexcel1Inputs */
@@ -106,6 +109,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Kindword1Inputs */
 /** @typedef {{}} LanguageInputs */
 /** @typedef {{}} Languageofwindows2Inputs */
+/** @typedef {{}} Layerwithouttext2Inputs */
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
@@ -187,6 +191,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlefilesinside2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
+/** @typedef {{}} Titlehiddenlayers2Inputs */
 /** @typedef {{}} Titlehiddenobjects2Inputs */
 /** @typedef {{}} Titlehiddenrows2Inputs */
 /** @typedef {{}} Titlehiddensheets2Inputs */
@@ -373,6 +378,21 @@ const advicehiddencells2 = /** @type {((inputs?: Advicehiddencells2Inputs, optio
 	return __en.advicehiddencells2(inputs)
 });
 export { advicehiddencells2 as "adviceHiddenCells" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can switch the layers on in a PDF program. Delete them in the original document and save it as a PDF again." |
+*
+* @param {Advicehiddenlayers2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicehiddenlayers2 = /** @type {((inputs?: Advicehiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicehiddenlayers2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicehiddenlayers2(inputs)
+	return __en.advicehiddenlayers2(inputs)
+});
+export { advicehiddenlayers2 as "adviceHiddenLayers" }
 /**
 * | output |
 * | --- |
@@ -778,6 +798,21 @@ const checkhiddencells2 = /** @type {((inputs?: Checkhiddencells2Inputs, options
 	return __en.checkhiddencells2(inputs)
 });
 export { checkhiddencells2 as "checkHiddenCells" }
+/**
+* | output |
+* | --- |
+* | "Hidden layers" |
+*
+* @param {Checkhiddenlayers2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkhiddenlayers2 = /** @type {((inputs?: Checkhiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkhiddenlayers2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkhiddenlayers2(inputs)
+	return __en.checkhiddenlayers2(inputs)
+});
+export { checkhiddenlayers2 as "checkHiddenLayers" }
 /**
 * | output |
 * | --- |
@@ -1469,7 +1504,7 @@ export { gapfurtherfindings2 as "gapFurtherFindings" }
 /**
 * | output |
 * | --- |
-* | "Hidden layers" |
+* | "Layers that depend on other layers or could not be read" |
 *
 * @param {Gaphiddenlayers2Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -1601,6 +1636,21 @@ const gapunreadableproperties2 = /** @type {((inputs?: Gapunreadableproperties2I
 	return __en.gapunreadableproperties2(inputs)
 });
 export { gapunreadableproperties2 as "gapUnreadableProperties" }
+/**
+* | output |
+* | --- |
+* | "Layer: {name}" |
+*
+* @param {Hiddenlayer1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const hiddenlayer1 = /** @type {((inputs: Hiddenlayer1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Hiddenlayer1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.hiddenlayer1(inputs)
+	return __en.hiddenlayer1(inputs)
+});
+export { hiddenlayer1 as "hiddenLayer" }
 /**
 * | output |
 * | --- |
@@ -1765,6 +1815,21 @@ const languageofwindows2 = /** @type {((inputs?: Languageofwindows2Inputs, optio
 	return __en.languageofwindows2(inputs)
 });
 export { languageofwindows2 as "languageOfWindows" }
+/**
+* | output |
+* | --- |
+* | "An image without readable text" |
+*
+* @param {Layerwithouttext2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const layerwithouttext2 = /** @type {((inputs?: Layerwithouttext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Layerwithouttext2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.layerwithouttext2(inputs)
+	return __en.layerwithouttext2(inputs)
+});
+export { layerwithouttext2 as "layerWithoutText" }
 /**
 * | output |
 * | --- |
@@ -2979,6 +3044,21 @@ const titlehiddencolumns2 = /** @type {((inputs?: Titlehiddencolumns2Inputs, opt
 	return __en.titlehiddencolumns2(inputs)
 });
 export { titlehiddencolumns2 as "titleHiddenColumns" }
+/**
+* | output |
+* | --- |
+* | "Hidden layers" |
+*
+* @param {Titlehiddenlayers2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlehiddenlayers2 = /** @type {((inputs?: Titlehiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlehiddenlayers2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlehiddenlayers2(inputs)
+	return __en.titlehiddenlayers2(inputs)
+});
+export { titlehiddenlayers2 as "titleHiddenLayers" }
 /**
 * | output |
 * | --- |

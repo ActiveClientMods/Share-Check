@@ -7,6 +7,7 @@ Share Check shows what is still in a file although nobody sees it, and finds pas
 | In | What |
 | --- | --- |
 | PDF | Text under bars, other shapes and images, and text that is only marked for removal |
+| | Text and images on layers that are switched off, and the names of the layers |
 | | Comments and who wrote them |
 | | Attached files |
 | | Properties, such as author, company, program and dates |

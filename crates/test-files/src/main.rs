@@ -20,6 +20,7 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("covered-name.pdf"), covered_name())?;
     fs::write(folder.join("comment.pdf"), comment())?;
     fs::write(folder.join("properties.pdf"), properties())?;
+    fs::write(folder.join("layers.pdf"), layers())?;
     fs::write(folder.join("offer.docx"), offer())?;
     fs::write(folder.join("prices.xlsx"), prices())?;
     fs::write(folder.join("talk.pptx"), talk())?;
@@ -66,6 +67,14 @@ fn properties() -> Vec<u8> {
         .info("CreationDate", "D:20261227100300+01'00'")
         .info("Project", "Bluebird")
         .build()
+}
+
+/// Returns a document with a price on a layer that is switched off.
+fn layers() -> Vec<u8> {
+    let page = Page::new()
+        .text(72.0, 700.0, "Price for you: 900")
+        .on_layer(0, |page| page.text(72.0, 600.0, "Lowest price: 700"));
+    Document::new(vec![page]).layer("Internal", false).build()
 }
 
 /// Returns a Word document with one problem of each kind.

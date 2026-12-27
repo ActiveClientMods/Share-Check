@@ -1,7 +1,7 @@
 //! Tests which text counts as covered.
 
 use checks::{Cover, Finding, Gap, PageArea, Place, Report, Severity, check_bytes};
-use test_files::pdf::{Annotation, Box, Document, Page, build};
+use test_files::pdf::{Annotation, Box, Page, build};
 use test_files::pdf_writer::types::{ColorSpaceOperand, LineCapStyle};
 use test_files::pdf_writer::{Name, Str};
 
@@ -562,14 +562,6 @@ mod given_a_scan_with_recognised_text {
 /// Documents with something that the check can't look at.
 mod given_a_document_with_a_gap {
     use super::*;
-
-    #[test]
-    fn when_it_has_layers_then_they_are_named() {
-        let report =
-            check_bytes(Document::new(vec![page_with_name()]).with_layer().build()).unwrap();
-
-        assert_eq!(report.not_checked, [Gap::HiddenLayers]);
-    }
 
     #[test]
     fn when_a_font_cant_be_read_then_it_is_named_and_other_text_is_still_checked() {

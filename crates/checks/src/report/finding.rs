@@ -212,6 +212,17 @@ pub enum Finding {
         /// Where it is.
         place: Place,
     },
+    /// What is on layers of a page that are switched off.
+    HiddenLayer {
+        /// The names of the hidden layers that the page uses. Some have none.
+        names: Vec<String>,
+        /// The start of the text. Layers with only images have none.
+        text: Option<String>,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
     /// A sheet that is hidden.
     HiddenSheet {
         /// What is in its first cells. An empty sheet has none.
@@ -355,6 +366,7 @@ impl Finding {
             Self::CoveredText { place, .. }
             | Self::TrackedChange { place, .. }
             | Self::HiddenText { place, .. }
+            | Self::HiddenLayer { place, .. }
             | Self::HiddenSheet { place, .. }
             | Self::HiddenCells { place, .. }
             | Self::HiddenSlide { place, .. }
@@ -376,6 +388,7 @@ impl Finding {
             Self::CoveredText { severity, .. }
             | Self::TrackedChange { severity, .. }
             | Self::HiddenText { severity, .. }
+            | Self::HiddenLayer { severity, .. }
             | Self::HiddenSheet { severity, .. }
             | Self::HiddenCells { severity, .. }
             | Self::HiddenSlide { severity, .. }

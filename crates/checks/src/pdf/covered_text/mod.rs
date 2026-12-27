@@ -21,7 +21,9 @@ use hayro_interpret::{
 };
 use hayro_syntax::page::Page;
 
-use self::painter::Painter;
+pub use self::letter::Letter;
+pub use self::lines::joined_lines;
+pub use self::painter::Painter;
 use super::PdfDocument;
 use super::on_page::{page_area, place, to_page};
 use crate::error::CheckError;
@@ -46,15 +48,12 @@ impl Check<PdfDocument> for CoveredText {
         if unreadable_font.load(Ordering::Relaxed) {
             findings.add_gap(Gap::UnreadableFonts);
         }
-        if document.has_layers() {
-            findings.add_gap(Gap::HiddenLayers);
-        }
         Ok(())
     }
 }
 
 /// Returns settings that note in `unreadable_font` when a font can't be read.
-fn settings(unreadable_font: &Arc<AtomicBool>) -> InterpreterSettings {
+pub fn settings(unreadable_font: &Arc<AtomicBool>) -> InterpreterSettings {
     let unreadable_font = Arc::clone(unreadable_font);
     InterpreterSettings {
         warning_sink: Arc::new(move |warning| {
@@ -66,6 +65,20 @@ fn settings(unreadable_font: &Arc<AtomicBool>) -> InterpreterSettings {
     }
 }
 
+/// Returns what is painted on `page`. All places are in points from the upper left corner of the page as
+/// viewers show it.
+pub fn read_page<'a>(
+    page: &Page<'a>,
+    cache: &InterpreterCache<'a>,
+    settings: &InterpreterSettings,
+) -> Painter {
+    let area = page_area(page);
+    let mut context = Context::new(to_page(page), area, cache, page.xref(), settings.clone());
+    let mut painter = Painter::new(area);
+    interpret_page(page, &mut context, &mut painter);
+    painter
+}
+
 /// Adds the covered text of `page` to `findings`.
 fn check_page<'a>(
     page: &Page<'a>,
@@ -74,23 +87,17 @@ fn check_page<'a>(
     settings: &InterpreterSettings,
     findings: &mut Findings,
 ) {
-    let area = page_area(page);
-    // From here on all places are in points from the upper left corner of the page as viewers show it
-    let to_page = to_page(page);
+    let mut painter = read_page(page, cache, settings);
+    painter.mark_redactions(&redaction::marks(page, to_page(page)));
 
-    let mut context = Context::new(to_page, area, cache, page.xref(), settings.clone());
-    let mut painter = Painter::new(area);
-    interpret_page(page, &mut context, &mut painter);
-    painter.mark_redactions(&redaction::marks(page, to_page));
-
-    if painter.has_images() {
+    if !painter.images().is_empty() {
         findings.add_gap(Gap::TextInImages);
     }
     for line in lines::covered_lines(painter.letters()) {
         findings.add(Finding::CoveredText {
             text: line.text,
-            cover: line.cover,
-            severity: line.cover.severity(),
+            cover: line.kind,
+            severity: line.kind.severity(),
             place: place(page, number, line.area),
         });
     }
