@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/checks", "crates/test-files", "crates/worker", "src-tauri"]
 
 [workspace.package]
-version = "0.9.0"
+version = "1.0.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/ActiveClientMods/Share-Check"

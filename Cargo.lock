@@ -596,7 +596,7 @@ dependencies = [
 
 [[package]]
 name = "checks"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "flate2",
  "hayro",
@@ -3533,7 +3533,7 @@ dependencies = [
 
 [[package]]
 name = "share-check"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "checks",
  "serde",
@@ -4203,7 +4203,7 @@ dependencies = [
 
 [[package]]
 name = "test-files"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "flate2",
  "kamadak-exif",
@@ -5339,7 +5339,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "worker"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "checks",
  "serde",
