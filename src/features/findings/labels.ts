@@ -13,6 +13,7 @@ export const GAPS: Readonly<Record<Gap, string>> = {
   textInImages: "Text in images",
   hiddenLayers: "Hidden layers",
   unreadableFonts: "Text in a font that can't be read",
+  furtherFindings: "More findings than the 1000 that are shown",
 };
 
 /** What hides text from people who look at the page. */

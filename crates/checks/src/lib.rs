@@ -3,6 +3,7 @@
 mod detect;
 mod error;
 mod pdf;
+mod read;
 mod registry;
 mod report;
 
@@ -17,9 +18,9 @@ pub use report::{Cover, Finding, Findings, Gap, PageArea, Place, Report, Severit
 ///
 /// # Errors
 ///
-/// Fails when the file can't be read, isn't supported, is encrypted or is damaged.
+/// Fails when the file can't be read, is too large, isn't supported, is encrypted or is damaged.
 pub fn check_file(path: &Path) -> Result<Report, CheckError> {
-    check_bytes(std::fs::read(path)?)
+    check_bytes(read::read_file(path)?)
 }
 
 /// Checks the content of a file.

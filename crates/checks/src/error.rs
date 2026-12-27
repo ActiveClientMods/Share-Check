@@ -3,9 +3,12 @@
 use std::io;
 
 use hayro_syntax::LoadPdfError;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use ts_rs::TS;
+
+/// The codes of Windows for a file, or a part of it, that another program locks.
+const LOCKED: [i32; 2] = [32, 33];
 
 /// Why a file could not be checked, with the cause.
 #[derive(Debug, Error)]
@@ -13,6 +16,12 @@ pub enum CheckError {
     /// Windows could not read the file.
     #[error("the file can't be read")]
     Read(#[from] io::Error),
+    /// It is a folder.
+    #[error("folders can't be checked")]
+    Folder,
+    /// The file is larger than what is read.
+    #[error("the file is too large")]
+    TooLarge,
     /// The content is of no kind that can be checked.
     #[error("files of this kind can't be checked")]
     Unsupported,
@@ -25,18 +34,32 @@ pub enum CheckError {
 }
 
 /// Why a file could not be checked, as the window learns it. The window has a sentence for each.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, TS)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum FailureKind {
-    /// Windows could not read the file.
+    /// There is no file at this place, or not any more.
+    NotFound,
+    /// The user may not read the file.
+    NoAccess,
+    /// Another program locks the file.
+    InUse,
+    /// Windows could not read the file for another reason.
     Unreadable,
+    /// It is a folder.
+    Folder,
+    /// The file is larger than what is read.
+    TooLarge,
     /// The content is of no kind that can be checked.
     Unsupported,
     /// The file needs a password.
     Encrypted,
     /// Nothing in the file can be read.
     Damaged,
+    /// The check took too long.
+    TimedOut,
+    /// The check ended in the middle, for example because it needed too much memory.
+    Stopped,
     /// The app made a mistake.
     Internal,
 }
@@ -46,10 +69,27 @@ impl CheckError {
     #[must_use]
     pub fn kind(&self) -> FailureKind {
         match self {
-            Self::Read(_) => FailureKind::Unreadable,
+            Self::Read(cause) => read_failure(cause),
+            Self::Folder => FailureKind::Folder,
+            Self::TooLarge => FailureKind::TooLarge,
             Self::Unsupported => FailureKind::Unsupported,
             Self::Encrypted(_) => FailureKind::Encrypted,
             Self::Damaged(_) => FailureKind::Damaged,
         }
+    }
+}
+
+/// Returns why Windows could not read a file.
+fn read_failure(cause: &io::Error) -> FailureKind {
+    if cause
+        .raw_os_error()
+        .is_some_and(|code| LOCKED.contains(&code))
+    {
+        return FailureKind::InUse;
+    }
+    match cause.kind() {
+        io::ErrorKind::NotFound => FailureKind::NotFound,
+        io::ErrorKind::PermissionDenied => FailureKind::NoAccess,
+        _ => FailureKind::Unreadable,
     }
 }

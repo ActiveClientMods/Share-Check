@@ -1,13 +1,13 @@
 //! Tells the kind of a file by its content. Names can be wrong.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 /// How far into the file the header of a PDF may start. Readers accept some bytes in front of it.
 const PDF_HEADER_RANGE: usize = 1024;
 
 /// A kind of file that can be checked.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, TS)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum FileKind {

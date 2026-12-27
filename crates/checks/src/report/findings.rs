@@ -1,11 +1,14 @@
 //! Collects what the checks of one file find.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::{Finding, Gap};
 use crate::detect::FileKind;
 use crate::registry::CheckId;
+
+/// The most findings a report holds, so the window can always show them.
+const MOST_FINDINGS: usize = 1000;
 
 /// Collects findings while the checks of a file run.
 #[derive(Debug, Default)]
@@ -37,9 +40,15 @@ impl Findings {
     }
 
     /// Returns the finished report of a file of this kind, with the findings that matter most first.
+    ///
+    /// Very many findings are cut, and the report says so.
     #[must_use]
     pub fn into_report(mut self, file_kind: FileKind) -> Report {
         self.found.sort_by_key(Finding::severity);
+        if self.found.len() > MOST_FINDINGS {
+            self.found.truncate(MOST_FINDINGS);
+            self.add_gap(Gap::FurtherFindings);
+        }
         Report {
             file_kind,
             findings: self.found,
@@ -50,7 +59,7 @@ impl Findings {
 }
 
 /// What is known about a file after its check. It never says that a file is safe.
-#[derive(Clone, Debug, PartialEq, Serialize, TS)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct Report {
@@ -62,4 +71,66 @@ pub struct Report {
     pub checked: Vec<CheckId>,
     /// What no check looked at.
     pub not_checked: Vec<Gap>,
+}
+
+#[cfg(test)]
+mod tests {
+    //! Tests how many findings a report holds.
+
+    use super::*;
+    use crate::report::{Cover, PageArea, Place, Severity};
+
+    /// Returns the report of a file with this many findings, of which only the last matters much.
+    fn report_of(count: usize) -> Report {
+        let mut findings = Findings::default();
+        for number in 1..=count {
+            let cover = if number == count {
+                Cover::DarkShape
+            } else {
+                Cover::Image
+            };
+            findings.add(Finding::CoveredText {
+                text: number.to_string(),
+                cover,
+                severity: cover.severity(),
+                place: Place::Page {
+                    page: 1,
+                    area: PageArea {
+                        left: 0.0,
+                        top: 0.0,
+                        width: 1.0,
+                        height: 1.0,
+                    },
+                },
+            });
+        }
+        findings.into_report(FileKind::Pdf)
+    }
+
+    /// As many findings as fit.
+    mod given_a_full_report {
+        use super::*;
+
+        #[test]
+        fn when_it_is_finished_then_nothing_is_missing() {
+            let report = report_of(MOST_FINDINGS);
+
+            assert_eq!(report.findings.len(), MOST_FINDINGS);
+            assert_eq!(report.not_checked, []);
+        }
+    }
+
+    /// One finding more than fits.
+    mod given_too_many_findings {
+        use super::*;
+
+        #[test]
+        fn when_it_is_finished_then_the_most_important_stay_and_it_says_so() {
+            let report = report_of(MOST_FINDINGS + 1);
+
+            assert_eq!(report.findings.len(), MOST_FINDINGS);
+            assert_eq!(report.findings[0].severity(), Severity::High);
+            assert_eq!(report.not_checked, [Gap::FurtherFindings]);
+        }
+    }
 }
