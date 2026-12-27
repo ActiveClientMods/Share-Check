@@ -60,6 +60,12 @@ Sizes are in `rem`, so they follow the text size of the user.
 
 The files are on the left with their state, the selected file is on the right. Its facts are on top, with what was checked and what was not, so nobody has to scroll past the findings for them. Then come the findings in groups. In a narrow window the list moves above the file.
 
+## Mouse and menus
+
+The pointer is a hand over everything that can be clicked, and an arrow over everything else. Only what is shown about a file can be selected and copied.
+
+The browser that shows the window has a menu and keys of its own, such as "Refresh". They belong to web pages, so the window replaces them. A right click opens a menu with what can be done here. Everything in it can be done without it too, and its keys are shown. Taking a file off the list says "from list", so nobody thinks the file is deleted.
+
 ## Motion
 
 Motion shows where something came from. It takes 120, 180 or 240 ms with `cubic-bezier(0.4, 0, 0.2, 1)`, changes only `transform` and `opacity`, can be interrupted and never makes anyone wait. With reduced motion it takes no time.

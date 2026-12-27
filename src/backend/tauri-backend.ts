@@ -53,6 +53,26 @@ export class TauriBackend implements Backend {
   }
 
   /**
+   * Reads files from the disk and checks them once more.
+   *
+   * @param numbers - The numbers of the files.
+   * @returns A promise that is done when the checks are started.
+   */
+  checkAgain(numbers: readonly number[]): Promise<void> {
+    return invoke("check_again", { numbers });
+  }
+
+  /**
+   * Forgets files and stops their checks.
+   *
+   * @param numbers - The numbers of the files.
+   * @returns A promise that is done when they are forgotten.
+   */
+  removeFiles(numbers: readonly number[]): Promise<void> {
+    return invoke("remove_files", { numbers });
+  }
+
+  /**
    * Says that the window listens now.
    *
    * @returns A promise that is done when the Rust part knows.

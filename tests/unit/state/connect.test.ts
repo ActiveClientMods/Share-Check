@@ -16,6 +16,8 @@ class FakeBackend implements Backend {
   finish?: Listener<FileChecked>;
   /** Listens for files over the window. */
   hover?: Listener<boolean>;
+  /** What was asked about files, oldest first. */
+  readonly calls: unknown[] = [];
 
   /**
    * Keeps the listener for added files.
@@ -56,6 +58,28 @@ class FakeBackend implements Backend {
    * @returns A promise that is done.
    */
   chooseFiles(): Promise<void> {
+    return Promise.resolve();
+  }
+
+  /**
+   * Notes the call.
+   *
+   * @param numbers - The numbers of the files.
+   * @returns A promise that is done.
+   */
+  checkAgain(numbers: readonly number[]): Promise<void> {
+    this.calls.push(["check again", ...numbers]);
+    return Promise.resolve();
+  }
+
+  /**
+   * Notes the call.
+   *
+   * @param numbers - The numbers of the files.
+   * @returns A promise that is done.
+   */
+  removeFiles(numbers: readonly number[]): Promise<void> {
+    this.calls.push(["remove", ...numbers]);
     return Promise.resolve();
   }
 
@@ -103,6 +127,28 @@ describe("Given a window that is connected to the Rust part", () => {
 
       backend.finish?.({ number: 7, outcome: reportOf() });
       expect(props.fileList.selected?.outcome).toEqual(reportOf());
+    });
+  });
+
+  describe("When two checked files are checked again and one of them is removed", () => {
+    test("Then the Rust part hears of it, and the list forgets the old outcome and the file", async () => {
+      const backend = new FakeBackend();
+      const { actions, fileList } = await connect(backend);
+      backend.add?.([
+        { number: 3, name: "a.pdf" },
+        { number: 4, name: "b.pdf" },
+      ]);
+      backend.finish?.({ number: 3, outcome: reportOf() });
+      backend.finish?.({ number: 4, outcome: reportOf() });
+
+      actions.checkAgain([3, 4]);
+      actions.remove([3]);
+
+      expect(backend.calls).toEqual([
+        ["check again", 3, 4],
+        ["remove", 3],
+      ]);
+      expect(fileList.files).toEqual([{ number: 4, name: "b.pdf" }]);
     });
   });
 });

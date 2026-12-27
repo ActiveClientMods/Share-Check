@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, test } from "bun:test";
-import { render } from "@testing-library/svelte";
+import { afterEach, describe, expect, mock, test } from "bun:test";
+import { fireEvent, render } from "@testing-library/svelte";
 import FileResult from "../../../../src/features/files/FileResult.svelte";
 import { getLocale, overwriteGetLocale } from "../../../../src/paraglide/runtime";
 
@@ -12,7 +12,10 @@ afterEach(() => {
 describe("Given a file that was added", () => {
   describe("When its check still runs", () => {
     test("Then this is shown and announced as busy", () => {
-      const { getByRole, getByText } = render(FileResult, { file: { number: 0, name: "offer.pdf" } });
+      const { getByRole, getByText } = render(FileResult, {
+        file: { number: 0, name: "offer.pdf" },
+        checkAgain: mock(),
+      });
 
       expect(getByRole("article").getAttribute("aria-busy")).toBe("true");
       expect(getByText("Checking")).toBeTruthy();
@@ -23,6 +26,7 @@ describe("Given a file that was added", () => {
     test("Then it says that nothing was checked", () => {
       const { getByText } = render(FileResult, {
         file: { number: 0, name: "offer.pdf", outcome: { status: "failure", failure: "damaged" } },
+        checkAgain: mock(),
       });
 
       expect(getByText(/damaged, so nothing in it was checked/)).toBeTruthy();
@@ -35,9 +39,21 @@ describe("Given a file that was added", () => {
 
       const { getByText } = render(FileResult, {
         file: { number: 0, name: "Angebot.pdf", outcome: { status: "failure", failure: "encrypted" } },
+        checkAgain: mock(),
       });
 
       expect(getByText(/mit einem Passwort geschützt/)).toBeTruthy();
+    });
+  });
+
+  describe("When the user wants to check it again", () => {
+    test("Then a button does that", async () => {
+      const checkAgain = mock();
+      const { getByRole } = render(FileResult, { file: { number: 0, name: "offer.pdf" }, checkAgain });
+
+      await fireEvent.click(getByRole("button", { name: "Check again" }));
+
+      expect(checkAgain).toHaveBeenCalledTimes(1);
     });
   });
 });

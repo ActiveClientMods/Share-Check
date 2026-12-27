@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 use checks::FailureKind;
 use tempfile::{TempDir, tempdir};
 use test_files::pdf::{Page, bomb, build};
+use tokio::time::timeout;
 use worker::{Limits, Outcome, Workers};
 
 /// The program that is a good worker.
@@ -138,6 +139,37 @@ mod given_a_worker_that_hangs {
         ..SMALL
     };
 
+    /// Waits until the program of these workers doesn't run any more.
+    #[expect(clippy::unwrap_used, reason = "only tests use it")]
+    fn wait_until_stopped(program: &TempDir) {
+        // Windows deletes a program only when it doesn't run any more, which takes a moment
+        let program = program.path().join("hang.exe");
+        assert!(program.try_exists().unwrap());
+        let end = Instant::now() + Duration::from_secs(10);
+        while fs::remove_file(&program).is_err() {
+            assert!(Instant::now() < end, "the worker still runs");
+            sleep(Duration::from_millis(20));
+        }
+    }
+
+    #[tokio::test]
+    async fn when_the_check_is_given_up_then_it_is_stopped_and_the_next_file_can_start() {
+        let (_folder, path) = folder_with_document();
+        let one_at_once = Limits {
+            at_once: 1,
+            ..SMALL
+        };
+        let (workers, program) = bad_workers("hang", one_at_once);
+
+        let given_up = timeout(Duration::from_millis(500), workers.check(&path)).await;
+
+        assert!(given_up.is_err(), "got {given_up:?}");
+        wait_until_stopped(&program);
+        // Without a free place this would wait forever
+        let next = timeout(Duration::from_secs(5), workers.check(&path)).await;
+        assert_eq!(next, Ok(failed(FailureKind::Internal)));
+    }
+
     #[tokio::test]
     async fn when_its_time_is_over_then_it_is_stopped() {
         let (_folder, path) = folder_with_document();
@@ -146,13 +178,7 @@ mod given_a_worker_that_hangs {
         let outcome = workers.check(&path).await;
 
         assert_eq!(outcome, failed(FailureKind::TimedOut));
-        // Windows deletes a program only when it doesn't run any more, which takes a moment
-        let program = program.path().join("hang.exe");
-        let end = Instant::now() + Duration::from_secs(10);
-        while fs::remove_file(&program).is_err() {
-            assert!(Instant::now() < end, "the worker still runs");
-            sleep(Duration::from_millis(20));
-        }
+        wait_until_stopped(&program);
     }
 
     #[tokio::test]

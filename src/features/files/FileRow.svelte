@@ -1,5 +1,7 @@
-<!-- One file in the list, with its state. -->
+<!-- One file in the list, with its state and a button that takes it off the list. -->
 <script lang="ts">
+  import X from "@lucide/svelte/icons/x";
+  import { m } from "../../paraglide/messages";
   import type { ListedFile } from "../../state/file-list.svelte";
   import { fileState } from "./file-state";
 
@@ -10,13 +12,16 @@
     /** Whether the file is the one that is shown. */
     isSelected: boolean;
     /** Shows the file. */
-    onclick: () => void;
+    onselect: () => void;
+    /** Takes the file off the list. */
+    onremove: () => void;
     /** Called when a key is pressed. */
     onkeydown: (event: KeyboardEvent) => void;
   }
 
-  const { file, isSelected, onclick, onkeydown }: Props = $props();
+  const { file, isSelected, onselect, onremove, onkeydown }: Props = $props();
   const { text, icon: Icon, tone } = $derived(fileState(file));
+  const tabindex = $derived(isSelected ? 0 : -1);
   let row = $state<HTMLElement>();
 
   $effect(() => {
@@ -24,35 +29,80 @@
   });
 </script>
 
-<button bind:this={row} type="button" aria-current={isSelected} tabindex={isSelected ? 0 : -1} {onclick} {onkeydown}>
-  <span class="name" title={file.name}>{file.name}</span>
-  <span class={["state", tone]}><Icon size="0.875rem" />{text}</span>
-</button>
+<!-- A right click selects the file, so the menu is about the file that is shown -->
+<li bind:this={row} oncontextmenu={onselect}>
+  <button type="button" class="file" aria-current={isSelected} {tabindex} onclick={onselect} {onkeydown}>
+    <span class="name" title={file.name}>{file.name}</span>
+    <span class={["state", tone]}><Icon size="0.875rem" />{text}</span>
+  </button>
+  <button
+    type="button"
+    class="remove"
+    aria-label={m.removeNamedFile({ name: file.name })}
+    title={m.removeFile()}
+    {tabindex}
+    onclick={onremove}
+  >
+    <X size="1rem" />
+  </button>
+</li>
 
 <style>
+  li {
+    position: relative;
+  }
+
   button {
+    border: 0;
+    background: none;
+    color: var(--text);
+  }
+
+  .file {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
     width: 100%;
     padding: var(--space-2);
-    border: 0;
+    padding-inline-end: var(--space-8);
     border-radius: var(--radius);
-    background: none;
-    color: var(--text);
     text-align: start;
   }
 
-  button:hover {
+  .file:hover {
     background: var(--hover);
   }
 
-  button[aria-current="true"] {
+  .file[aria-current="true"] {
     background: var(--selected);
   }
 
   button:focus-visible {
     outline-offset: -2px;
+  }
+
+  .remove {
+    position: absolute;
+    inset-block-start: var(--space-1);
+    inset-inline-end: var(--space-1);
+    display: grid;
+    place-items: center;
+    padding: var(--space-1);
+    border-radius: var(--radius-inner);
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity var(--fast) var(--ease);
+  }
+
+  li:hover .remove,
+  .remove:focus-visible,
+  .file[aria-current="true"] + .remove {
+    opacity: 1;
+  }
+
+  .remove:hover {
+    background: var(--hover);
+    color: var(--text);
   }
 
   .name {

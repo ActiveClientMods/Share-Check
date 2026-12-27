@@ -1,0 +1,40 @@
+# Using Share Check
+
+Share Check shows what is still in a file although nobody sees it. It only reads files, on your computer, and never changes them. At the moment it checks PDF files.
+
+## Add files
+
+- Drop them on the window, or
+- press "Choose files", or
+- right-click them in Explorer, choose "Show more options" and then "Check with Share Check".
+
+Each file is checked at once. The list on the left shows how far it is and how many findings it has.
+
+## Read the result
+
+Select a file to see its findings, in groups with the same problem. Each group says what to do about it. Each finding shows the text and its place.
+
+Above the findings you see what was checked and what was not. "Nothing found" only speaks for what was checked. It doesn't say that the file is safe.
+
+## Check a file again
+
+When you changed a file, press "Check again". Share Check reads it from the disk once more. F5 does this for all files.
+
+## Take a file off the list
+
+Press the cross next to its name, or the Delete key. Share Check only forgets the file. It stays on your disk.
+
+A right click on a file has all of this in a menu. "Remove all from list" is there too. To copy a text that was found, select it and use the same menu, or press Ctrl+C.
+
+## Keys
+
+| Key | What it does |
+| --- | --- |
+| Up, Down, Home, End | Move through the list |
+| Delete | Takes the selected file off the list |
+| F5 | Checks all files again |
+| Shift+F10 or the menu key | Opens the menu of the selected file |
+
+## When something goes wrong
+
+A file that can't be checked says why and what you can do. "Open log" at the lower edge opens a file with what happened, see [Logging](logging.md). It holds no names and nothing from your files, so you can send it with a question.

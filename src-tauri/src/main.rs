@@ -36,7 +36,9 @@ fn main() -> tauri::Result<()> {
         .plugin(tauri_plugin_dialog::init())
         .manage(intake::Intake::default())
         .invoke_handler(tauri::generate_handler![
+            intake::check_again,
             intake::choose::choose_files,
+            intake::remove_files,
             intake::window_ready,
             log::open_log,
             log::window_entry::write_log

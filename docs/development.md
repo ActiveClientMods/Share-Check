@@ -69,7 +69,7 @@ Every class, type, function, method and field has a comment that says what it do
 
 Every text of the window is in `messages/en.json` and `messages/de.json`, in the same order. Run `bun run i18n` after a change. The window has the language of Windows, or English when there is no translation.
 
-[Design](../DESIGN.md) describes how the window looks and why. Components only use the tokens in `src/styles/tokens.css`.
+[Using Share Check](usage.md) describes what the app does and has to match it. [Design](../DESIGN.md) describes how the window looks and why. Components only use the tokens in `src/styles/tokens.css`.
 
 ## Test files
 
@@ -96,11 +96,13 @@ The tests start the real app. A small WebDriver server is built into it for this
 
 All test files share one app, which starts once. The window is reloaded before each file, so it starts without files.
 
-Dropping files uses the real mouse, so the tests take it over for a moment. Don't move it while they run. When a test fails, a screenshot and the logs are in `tests/out`. CI attaches them to the run.
+Dropping files and opening menus use the real mouse and keyboard, so the tests take them over for a moment. The WebDriver server only simulates both inside the page, which can't show what the browser around it does. Don't use them while the tests run. When a test fails, a screenshot and the logs are in `tests/out`. CI attaches them to the run.
 
 ## How files get into the app
 
 Files are dropped on the window, chosen in the dialog of Windows, or named when the app starts. All ways end in `src-tauri/src/intake`. Files that come before the window can show them wait there.
+
+`kept_files.rs` remembers where each file is until the user removes it. The window only knows its number and name, and asks with the number to check a file again. A new check stops the one that still runs, and so does removing the file.
 
 The installer adds the entry "Check with Share Check" to the Explorer menu, in the language of the installer. `src-tauri/installer/hooks.nsh` lists the kinds of files that get it. Windows 11 only shows it under "Show more options", as the first level needs a signed app.
 
