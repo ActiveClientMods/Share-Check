@@ -6,6 +6,7 @@
  */
 import type { AddedFile } from "./generated/AddedFile";
 import type { FileChecked } from "./generated/FileChecked";
+import type { WindowEntry } from "./generated/WindowEntry";
 
 /** Ends a subscription. */
 export type Unsubscribe = () => void;
@@ -34,4 +35,19 @@ export interface Backend {
    * @returns A promise that is done when the Rust part knows.
    */
   windowReady(): Promise<void>;
+
+  /**
+   * Writes an entry to the log file. It must not hold anything from a checked file.
+   *
+   * @param entry - The entry.
+   * @returns A promise that is done when it is written.
+   */
+  writeLog(entry: WindowEntry): Promise<void>;
+
+  /**
+   * Opens the log file in the program that Windows uses for it.
+   *
+   * @returns A promise of whether that worked.
+   */
+  openLog(): Promise<boolean>;
 }

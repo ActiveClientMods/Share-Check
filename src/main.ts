@@ -6,13 +6,17 @@
 import { mount } from "svelte";
 import App from "./App.svelte";
 import { TauriBackend } from "./backend/tauri-backend";
+import { logUncaughtErrors, startLogging } from "./log/logging";
 import { FileList } from "./state/file-list.svelte";
 import "./styles/base.css";
+
+const backend = new TauriBackend();
+await startLogging(backend);
+logUncaughtErrors(window);
 
 const target = document.getElementById("app");
 if (!target) throw new Error("The page has no element for the app.");
 
-const backend = new TauriBackend();
 const fileList = new FileList();
 await backend.onFilesAdded((files) => {
   fileList.add(files);
@@ -20,5 +24,5 @@ await backend.onFilesAdded((files) => {
 await backend.onFileChecked(({ number, outcome }) => {
   fileList.finish(number, outcome);
 });
-mount(App, { target, props: { fileList } });
+mount(App, { target, props: { fileList, openLog: () => backend.openLog() } });
 await backend.windowReady();

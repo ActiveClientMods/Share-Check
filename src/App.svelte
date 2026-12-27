@@ -2,15 +2,18 @@
 <script lang="ts">
   import PageHeading from "./components/PageHeading.svelte";
   import FileResult from "./features/files/FileResult.svelte";
+  import OpenLog from "./features/log/OpenLog.svelte";
   import type { FileList } from "./state/file-list.svelte";
 
   /** What the window shows. */
   interface Props {
     /** The files the user added. */
     fileList: FileList;
+    /** Opens the log file and says whether that worked. */
+    openLog: () => Promise<boolean>;
   }
 
-  const { fileList }: Props = $props();
+  const { fileList, openLog }: Props = $props();
 </script>
 
 <main>
@@ -24,4 +27,5 @@
   {:else}
     <p>Drop files here.</p>
   {/if}
+  <OpenLog {openLog} />
 </main>

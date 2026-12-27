@@ -5,6 +5,7 @@
 
 mod checking;
 mod intake;
+mod log;
 
 use std::env;
 use std::path::Path;
@@ -24,7 +25,6 @@ fn main() -> tauri::Result<()> {
     {
         return Ok(worker::serve(checks::check_file)?);
     }
-    tracing_subscriber::fmt().init();
 
     let builder = tauri::Builder::default()
         // Has to be the first plugin, as it ends a second start before anything else happens
@@ -34,9 +34,14 @@ fn main() -> tauri::Result<()> {
             },
         ))
         .manage(intake::Intake::default())
-        .invoke_handler(tauri::generate_handler![intake::window_ready])
+        .invoke_handler(tauri::generate_handler![
+            intake::window_ready,
+            log::open_log,
+            log::window_entry::write_log
+        ])
         .on_window_event(intake::on_window_event)
         .setup(|app| {
+            app.manage(log::start(&app.path().app_log_dir()?));
             app.manage(Workers::new(env::current_exe()?, Limits::default()));
             Ok(intake::on_first_start(app.handle())?)
         });
