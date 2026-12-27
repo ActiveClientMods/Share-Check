@@ -1,30 +1,64 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-
   "summary": "Shows what a file would reveal before you send it.",
-  "dropHere": "Drop files here.",
+  "startExplanation": "Share Check looks for things that are still in a PDF file although nobody sees them. It only reads the file, on this computer.",
+  "chooseFiles": "Choose files",
+  "orDrop": "or drop them on this window",
+  "dropToCheck": "Drop to check",
   "files": "Files",
-  "checking": "Checking.",
-
-  "findings": "Findings",
+  "addFiles": "Add files",
+  "countFiles": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} file",
+        "countPlural=other": "{count} files"
+      }
+    }
+  ],
+  "progressRunning": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Checking {count} file",
+        "countPlural=other": "Checking {count} files"
+      }
+    }
+  ],
+  "progressDone": "{files}, {found} with findings",
+  "stateChecking": "Checking",
+  "stateNotChecked": "Not checked",
+  "stateNothingFound": "Nothing found",
+  "countFindings": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} finding",
+        "countPlural=other": "{count} findings"
+      }
+    }
+  ],
+  "kindPdf": "PDF document",
   "nothingFound": "Nothing found in what was checked.",
   "checked": "Checked: {checks}",
   "notChecked": "Not checked: {gaps}",
-  "findingOnPage": "{problem}, page {page}, {left} mm from the left, {top} mm from the top",
-
+  "placePage": "Page {page}",
+  "placeOnPage": "{left} mm from the left, {top} mm from the top",
+  "adviceCoveredText": "The text is still in the file, and anyone can copy it out. Remove it in the original and create the file again.",
+  "adviceRedactionMark": "The text is only marked. Apply the marks in your PDF program, then it is gone.",
   "checkCoveredText": "Covered text",
-
   "gapTextInImages": "Text in images",
   "gapHiddenLayers": "Hidden layers",
   "gapUnreadableFonts": "Text in a font that can't be read",
-  "gapFurtherFindings": "More findings than the 1000 that are shown",
-
+  "gapFurtherFindings": "Findings after the first 1000",
   "coverDarkShape": "Text under a dark bar",
   "coverLightShape": "Text under a light shape",
   "coverImage": "Text under an image",
   "coverSameColor": "Text in the colour of its background",
   "coverRedactionMark": "Text that is marked for removal but still there",
-
   "failureNotFound": "This file is no longer there. Check where it is and add it again.",
   "failureNoAccess": "You may not open this file. Ask its owner for access, or copy it to a folder of your own.",
   "failureInUse": "Another program uses this file. Close it there and add the file again.",
@@ -37,7 +71,6 @@
   "failureTimedOut": "The check took longer than a minute and was stopped, so this file is not checked.",
   "failureStopped": "The check stopped before its end, so this file is not checked. It may be damaged or need too much memory.",
   "failureInternal": "Share Check made a mistake with this file, so its check is not complete.",
-
   "openLog": "Open log",
   "openLogFailed": "The log could not be opened."
 }

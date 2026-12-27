@@ -5,11 +5,11 @@ import en from "../../../messages/en.json";
 /**
  * Returns the values that a text leaves room for.
  *
- * @param text - The text, such as `Checked: {checks}`.
+ * @param message - The text, such as `Page {page}`, or several of them for one and many.
  * @returns Their names, sorted.
  */
-function placeholders(text: string): string[] {
-  return (text.match(/\{\w+\}/g) ?? []).sort();
+function placeholders(message: unknown): string[] {
+  return (JSON.stringify(message).match(/\{\w+\}/g) ?? []).sort();
 }
 
 describe("Given the English and the German texts", () => {
@@ -19,16 +19,16 @@ describe("Given the English and the German texts", () => {
     });
 
     test("Then each translation has the same values in it", () => {
-      const german = Object.values(de).map(placeholders);
-      const english = Object.values(en).map(placeholders);
+      const german = Object.values(de).map((message) => placeholders(message));
+      const english = Object.values(en).map((message) => placeholders(message));
       expect(german).toEqual(english);
     });
   });
 
   describe("When they are read", () => {
     test("Then none of them says that a file is safe", () => {
-      expect(Object.values(en).join("\n")).not.toMatch(/\bsafe\b|\bsecure\b/i);
-      expect(Object.values(de).join("\n")).not.toMatch(/\bsicher\b|unbedenklich/i);
+      expect(JSON.stringify(en)).not.toMatch(/\bsafe\b|\bsecure\b/i);
+      expect(JSON.stringify(de)).not.toMatch(/\bsicher\b|unbedenklich/i);
     });
   });
 });

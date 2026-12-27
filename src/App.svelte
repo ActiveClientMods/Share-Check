@@ -1,32 +1,58 @@
 <!-- The whole window. -->
 <script lang="ts">
-  import PageHeading from "./components/PageHeading.svelte";
+  import DropTarget from "./features/drop/DropTarget.svelte";
+  import FileListView from "./features/files/FileListView.svelte";
   import FileResult from "./features/files/FileResult.svelte";
   import OpenLog from "./features/log/OpenLog.svelte";
-  import { m } from "./paraglide/messages";
-  import type { FileList } from "./state/file-list.svelte";
+  import StartPage from "./features/start/StartPage.svelte";
+  import type { WindowState } from "./state/window-state";
 
-  /** What the window shows. */
-  interface Props {
-    /** The files the user added. */
-    fileList: FileList;
-    /** Opens the log file and says whether that worked. */
-    openLog: () => Promise<boolean>;
-  }
-
-  const { fileList, openLog }: Props = $props();
+  const { fileList, isDropTarget, chooseFiles, openLog }: WindowState = $props();
 </script>
 
-<main>
-  <PageHeading title="Share Check" summary={m.summary()} />
-  {#if fileList.files.length > 0}
-    <ul aria-label={m.files()}>
-      {#each fileList.files as file (file.number)}
-        <li><FileResult {file} /></li>
-      {/each}
-    </ul>
+<div class="window">
+  {#if fileList.selected}
+    <div class="files">
+      <FileListView {fileList} {chooseFiles} />
+      <main>
+        {#key fileList.selected.number}
+          <FileResult file={fileList.selected} />
+        {/key}
+      </main>
+    </div>
   {:else}
-    <p>{m.dropHere()}</p>
+    <StartPage {chooseFiles} />
   {/if}
   <OpenLog {openLog} />
-</main>
+</div>
+<DropTarget isOver={isDropTarget} />
+
+<style>
+  .window {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100vh;
+  }
+
+  .files {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
+  main {
+    overflow-y: auto;
+    border-left: 1px solid var(--rule);
+  }
+
+  @media (width < 45rem) {
+    .files {
+      grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    main {
+      border-top: 1px solid var(--rule);
+      border-left: 0;
+    }
+  }
+</style>

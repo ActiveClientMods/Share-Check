@@ -12,6 +12,11 @@ body {
   font: var(--type-body);
 }
 
+* {
+  scrollbar-color: var(--control-rule) transparent;
+  scrollbar-width: thin;
+}
+
 h1,
 h2,
 h3,

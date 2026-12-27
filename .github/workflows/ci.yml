@@ -137,7 +137,7 @@ jobs:
         shell: pwsh
         run: |
           $installer = Get-ChildItem target/release/bundle/nsis/*-setup.exe
-          tests/installer/check-installer.ps1 -Installer $installer -Folder tests/out/files -ExpectedText 'Erika Muster'
+          tests/installer/check-installer.ps1 -Installer $installer -Folder tests/out/files -File covered-name.pdf -ExpectedText 'Erika Muster'
 
   ci:
     needs: [changes, lint, rust, e2e, installer]

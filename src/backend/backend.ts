@@ -30,6 +30,21 @@ export interface Backend {
   onFileChecked(listener: (file: FileChecked) => void): Promise<Unsubscribe>;
 
   /**
+   * Calls a function each time files are held over the window or no longer are.
+   *
+   * @param listener - Gets whether files are over the window.
+   * @returns A promise of the function that ends the subscription.
+   */
+  onFilesOverWindow(listener: (isOver: boolean) => void): Promise<Unsubscribe>;
+
+  /**
+   * Opens the dialog of Windows to choose files. They come like all others, see `onFilesAdded`.
+   *
+   * @returns A promise that is done when the dialog opens.
+   */
+  chooseFiles(): Promise<void>;
+
+  /**
    * Says that the window listens now. Only then the Rust part sends files, also those from before.
    *
    * @returns A promise that is done when the Rust part knows.

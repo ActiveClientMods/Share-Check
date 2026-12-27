@@ -1,14 +1,19 @@
 /* eslint-disable */
 /** @typedef {import('../runtime.js').LocalizedString} LocalizedString */
+/** @typedef {{}} Addfiles1Inputs */
+/** @typedef {{}} Advicecoveredtext2Inputs */
+/** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
-/** @typedef {{}} CheckingInputs */
+/** @typedef {{}} Choosefiles1Inputs */
+/** @typedef {{ count: NonNullable<unknown> }} Countfiles1Inputs */
+/** @typedef {{ count: NonNullable<unknown> }} Countfindings1Inputs */
 /** @typedef {{}} Coverdarkshape2Inputs */
 /** @typedef {{}} Coverimage1Inputs */
 /** @typedef {{}} Coverlightshape2Inputs */
 /** @typedef {{}} Coverredactionmark2Inputs */
 /** @typedef {{}} Coversamecolor2Inputs */
-/** @typedef {{}} Drophere1Inputs */
+/** @typedef {{}} Droptocheck2Inputs */
 /** @typedef {{}} Failuredamaged1Inputs */
 /** @typedef {{}} Failureencrypted1Inputs */
 /** @typedef {{}} Failurefolder1Inputs */
@@ -22,18 +27,39 @@
 /** @typedef {{}} Failureunreadable1Inputs */
 /** @typedef {{}} Failureunsupported1Inputs */
 /** @typedef {{}} FilesInputs */
-/** @typedef {{ problem: NonNullable<unknown>, page: NonNullable<unknown>, left: NonNullable<unknown>, top: NonNullable<unknown> }} Findingonpage2Inputs */
-/** @typedef {{}} FindingsInputs */
 /** @typedef {{}} Gapfurtherfindings2Inputs */
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
+/** @typedef {{}} Kindpdf1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
 /** @typedef {{}} Openlog1Inputs */
 /** @typedef {{}} Openlogfailed2Inputs */
+/** @typedef {{}} Ordrop1Inputs */
+/** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
+/** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
+/** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
+/** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
+/** @typedef {{}} Startexplanation1Inputs */
+/** @typedef {{}} Statechecking1Inputs */
+/** @typedef {{}} Statenotchecked2Inputs */
+/** @typedef {{}} Statenothingfound2Inputs */
 /** @typedef {{}} SummaryInputs */
+import * as __paraglideRegistry from "../registry.js"
 
+
+export const addfiles1 = /** @type {(inputs: Addfiles1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Hinzufügen`)
+};
+
+export const advicecoveredtext2 = /** @type {(inputs: Advicecoveredtext2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Der Text steckt noch in der Datei, und jeder kann ihn herauskopieren. Im Original löschen und die Datei neu erstellen.`)
+};
+
+export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Der Text ist nur markiert. Die Markierungen im PDF-Programm anwenden, dann ist er weg.`)
+};
 
 export const checkcoveredtext2 = /** @type {(inputs: Checkcoveredtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Verdeckter Text`)
@@ -43,8 +69,22 @@ export const checked = /** @type {(inputs: CheckedInputs) => LocalizedString} */
 	return /** @type {LocalizedString} */ (`Geprüft: ${i?.checks}`)
 };
 
-export const checking = /** @type {(inputs: CheckingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Wird geprüft.`)
+export const choosefiles1 = /** @type {(inputs: Choosefiles1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Dateien auswählen`)
+};
+
+export const countfiles1 = /** @type {(inputs: Countfiles1Inputs) => LocalizedString} */ (i) => {
+	const countPlural = __paraglideRegistry.plural("de", i?.count, {}, true);
+	if (countPlural === "one") return /** @type {LocalizedString} */ (`${i?.count} Datei`);
+	if (countPlural === "other") return /** @type {LocalizedString} */ (`${i?.count} Dateien`);
+	return /** @type {LocalizedString} */ ("countFiles");
+};
+
+export const countfindings1 = /** @type {(inputs: Countfindings1Inputs) => LocalizedString} */ (i) => {
+	const countPlural = __paraglideRegistry.plural("de", i?.count, {}, true);
+	if (countPlural === "one") return /** @type {LocalizedString} */ (`${i?.count} Fund`);
+	if (countPlural === "other") return /** @type {LocalizedString} */ (`${i?.count} Funde`);
+	return /** @type {LocalizedString} */ ("countFindings");
 };
 
 export const coverdarkshape2 = /** @type {(inputs: Coverdarkshape2Inputs) => LocalizedString} */ () => {
@@ -67,8 +107,8 @@ export const coversamecolor2 = /** @type {(inputs: Coversamecolor2Inputs) => Loc
 	return /** @type {LocalizedString} */ (`Text in der Farbe seines Hintergrunds`)
 };
 
-export const drophere1 = /** @type {(inputs: Drophere1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dateien hier ablegen.`)
+export const droptocheck2 = /** @type {(inputs: Droptocheck2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Zum Prüfen ablegen`)
 };
 
 export const failuredamaged1 = /** @type {(inputs: Failuredamaged1Inputs) => LocalizedString} */ () => {
@@ -123,16 +163,8 @@ export const files = /** @type {(inputs: FilesInputs) => LocalizedString} */ () 
 	return /** @type {LocalizedString} */ (`Dateien`)
 };
 
-export const findingonpage2 = /** @type {(inputs: Findingonpage2Inputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.problem}, Seite ${i?.page}, ${i?.left} mm von links, ${i?.top} mm von oben`)
-};
-
-export const findings = /** @type {(inputs: FindingsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Funde`)
-};
-
 export const gapfurtherfindings2 = /** @type {(inputs: Gapfurtherfindings2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Weitere Funde nach den 1000, die angezeigt werden`)
+	return /** @type {LocalizedString} */ (`Funde nach den ersten 1000`)
 };
 
 export const gaphiddenlayers2 = /** @type {(inputs: Gaphiddenlayers2Inputs) => LocalizedString} */ () => {
@@ -145,6 +177,10 @@ export const gaptextinimages3 = /** @type {(inputs: Gaptextinimages3Inputs) => L
 
 export const gapunreadablefonts2 = /** @type {(inputs: Gapunreadablefonts2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Text in einer Schrift, die nicht lesbar ist`)
+};
+
+export const kindpdf1 = /** @type {(inputs: Kindpdf1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`PDF-Dokument`)
 };
 
 export const notchecked1 = /** @type {(inputs: Notchecked1Inputs) => LocalizedString} */ (i) => {
@@ -161,6 +197,45 @@ export const openlog1 = /** @type {(inputs: Openlog1Inputs) => LocalizedString} 
 
 export const openlogfailed2 = /** @type {(inputs: Openlogfailed2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Das Protokoll konnte nicht geöffnet werden.`)
+};
+
+export const ordrop1 = /** @type {(inputs: Ordrop1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`oder in dieses Fenster ziehen`)
+};
+
+export const placeonpage2 = /** @type {(inputs: Placeonpage2Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`${i?.left} mm von links, ${i?.top} mm von oben`)
+};
+
+export const placepage1 = /** @type {(inputs: Placepage1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Seite ${i?.page}`)
+};
+
+export const progressdone1 = /** @type {(inputs: Progressdone1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`${i?.files}, ${i?.found} mit Funden`)
+};
+
+export const progressrunning1 = /** @type {(inputs: Progressrunning1Inputs) => LocalizedString} */ (i) => {
+	const countPlural = __paraglideRegistry.plural("de", i?.count, {}, true);
+	if (countPlural === "one") return /** @type {LocalizedString} */ (`${i?.count} Datei wird geprüft`);
+	if (countPlural === "other") return /** @type {LocalizedString} */ (`${i?.count} Dateien werden geprüft`);
+	return /** @type {LocalizedString} */ ("progressRunning");
+};
+
+export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Share Check sucht nach Dingen, die noch in einer PDF-Datei stecken, obwohl sie niemand sieht. Die Datei wird nur gelesen, und zwar auf diesem Computer.`)
+};
+
+export const statechecking1 = /** @type {(inputs: Statechecking1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Wird geprüft`)
+};
+
+export const statenotchecked2 = /** @type {(inputs: Statenotchecked2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Nicht geprüft`)
+};
+
+export const statenothingfound2 = /** @type {(inputs: Statenothingfound2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Nichts gefunden`)
 };
 
 export const summary = /** @type {(inputs: SummaryInputs) => LocalizedString} */ () => {

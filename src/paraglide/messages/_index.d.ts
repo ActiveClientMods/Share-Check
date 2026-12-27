@@ -2,6 +2,30 @@ type __ParaglideMessageMetadata<Inputs, Options, Markup extends import("../runti
 /**
 * | output |
 * | --- |
+* | "Add files" |
+*
+*/
+declare const addfiles1: ((inputs?: Addfiles1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Addfiles1Inputs, { locale?: "en" | "de" }, {}>;
+export { addfiles1 as "addFiles" };
+/**
+* | output |
+* | --- |
+* | "The text is still in the file, and anyone can copy it out. Remove it in the original and create the file again." |
+*
+*/
+declare const advicecoveredtext2: ((inputs?: Advicecoveredtext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicecoveredtext2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicecoveredtext2 as "adviceCoveredText" };
+/**
+* | output |
+* | --- |
+* | "The text is only marked. Apply the marks in your PDF program, then it is gone." |
+*
+*/
+declare const adviceredactionmark2: ((inputs?: Adviceredactionmark2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceredactionmark2Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceredactionmark2 as "adviceRedactionMark" };
+/**
+* | output |
+* | --- |
 * | "Covered text" |
 *
 */
@@ -17,10 +41,29 @@ export const checked: ((inputs: CheckedInputs, options?: { locale?: "en" | "de" 
 /**
 * | output |
 * | --- |
-* | "Checking." |
+* | "Choose files" |
 *
 */
-export const checking: ((inputs?: CheckingInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<CheckingInputs, { locale?: "en" | "de" }, {}>;
+declare const choosefiles1: ((inputs?: Choosefiles1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Choosefiles1Inputs, { locale?: "en" | "de" }, {}>;
+export { choosefiles1 as "chooseFiles" };
+/**
+* | countPlural | output |
+* | --- | --- |
+* | "one" | "{count} file" |
+* | "other" | "{count} files" |
+*
+*/
+declare const countfiles1: ((inputs: Countfiles1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Countfiles1Inputs, { locale?: "en" | "de" }, {}>;
+export { countfiles1 as "countFiles" };
+/**
+* | countPlural | output |
+* | --- | --- |
+* | "one" | "{count} finding" |
+* | "other" | "{count} findings" |
+*
+*/
+declare const countfindings1: ((inputs: Countfindings1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Countfindings1Inputs, { locale?: "en" | "de" }, {}>;
+export { countfindings1 as "countFindings" };
 /**
 * | output |
 * | --- |
@@ -64,11 +107,11 @@ export { coversamecolor2 as "coverSameColor" };
 /**
 * | output |
 * | --- |
-* | "Drop files here." |
+* | "Drop to check" |
 *
 */
-declare const drophere1: ((inputs?: Drophere1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Drophere1Inputs, { locale?: "en" | "de" }, {}>;
-export { drophere1 as "dropHere" };
+declare const droptocheck2: ((inputs?: Droptocheck2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Droptocheck2Inputs, { locale?: "en" | "de" }, {}>;
+export { droptocheck2 as "dropToCheck" };
 /**
 * | output |
 * | --- |
@@ -175,22 +218,7 @@ export const files: ((inputs?: FilesInputs, options?: { locale?: "en" | "de" }) 
 /**
 * | output |
 * | --- |
-* | "{problem}, page {page}, {left} mm from the left, {top} mm from the top" |
-*
-*/
-declare const findingonpage2: ((inputs: Findingonpage2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Findingonpage2Inputs, { locale?: "en" | "de" }, {}>;
-export { findingonpage2 as "findingOnPage" };
-/**
-* | output |
-* | --- |
-* | "Findings" |
-*
-*/
-export const findings: ((inputs?: FindingsInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<FindingsInputs, { locale?: "en" | "de" }, {}>;
-/**
-* | output |
-* | --- |
-* | "More findings than the 1000 that are shown" |
+* | "Findings after the first 1000" |
 *
 */
 declare const gapfurtherfindings2: ((inputs?: Gapfurtherfindings2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapfurtherfindings2Inputs, { locale?: "en" | "de" }, {}>;
@@ -219,6 +247,14 @@ export { gaptextinimages3 as "gapTextInImages" };
 */
 declare const gapunreadablefonts2: ((inputs?: Gapunreadablefonts2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapunreadablefonts2Inputs, { locale?: "en" | "de" }, {}>;
 export { gapunreadablefonts2 as "gapUnreadableFonts" };
+/**
+* | output |
+* | --- |
+* | "PDF document" |
+*
+*/
+declare const kindpdf1: ((inputs?: Kindpdf1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindpdf1Inputs, { locale?: "en" | "de" }, {}>;
+export { kindpdf1 as "kindPdf" };
 /**
 * | output |
 * | --- |
@@ -254,20 +290,98 @@ export { openlogfailed2 as "openLogFailed" };
 /**
 * | output |
 * | --- |
+* | "or drop them on this window" |
+*
+*/
+declare const ordrop1: ((inputs?: Ordrop1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Ordrop1Inputs, { locale?: "en" | "de" }, {}>;
+export { ordrop1 as "orDrop" };
+/**
+* | output |
+* | --- |
+* | "{left} mm from the left, {top} mm from the top" |
+*
+*/
+declare const placeonpage2: ((inputs: Placeonpage2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placeonpage2Inputs, { locale?: "en" | "de" }, {}>;
+export { placeonpage2 as "placeOnPage" };
+/**
+* | output |
+* | --- |
+* | "Page {page}" |
+*
+*/
+declare const placepage1: ((inputs: Placepage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placepage1Inputs, { locale?: "en" | "de" }, {}>;
+export { placepage1 as "placePage" };
+/**
+* | output |
+* | --- |
+* | "{files}, {found} with findings" |
+*
+*/
+declare const progressdone1: ((inputs: Progressdone1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Progressdone1Inputs, { locale?: "en" | "de" }, {}>;
+export { progressdone1 as "progressDone" };
+/**
+* | countPlural | output |
+* | --- | --- |
+* | "one" | "Checking {count} file" |
+* | "other" | "Checking {count} files" |
+*
+*/
+declare const progressrunning1: ((inputs: Progressrunning1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Progressrunning1Inputs, { locale?: "en" | "de" }, {}>;
+export { progressrunning1 as "progressRunning" };
+/**
+* | output |
+* | --- |
+* | "Share Check looks for things that are still in a PDF file although nobody sees them. It only reads the file, on this computer." |
+*
+*/
+declare const startexplanation1: ((inputs?: Startexplanation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Startexplanation1Inputs, { locale?: "en" | "de" }, {}>;
+export { startexplanation1 as "startExplanation" };
+/**
+* | output |
+* | --- |
+* | "Checking" |
+*
+*/
+declare const statechecking1: ((inputs?: Statechecking1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Statechecking1Inputs, { locale?: "en" | "de" }, {}>;
+export { statechecking1 as "stateChecking" };
+/**
+* | output |
+* | --- |
+* | "Not checked" |
+*
+*/
+declare const statenotchecked2: ((inputs?: Statenotchecked2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Statenotchecked2Inputs, { locale?: "en" | "de" }, {}>;
+export { statenotchecked2 as "stateNotChecked" };
+/**
+* | output |
+* | --- |
+* | "Nothing found" |
+*
+*/
+declare const statenothingfound2: ((inputs?: Statenothingfound2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Statenothingfound2Inputs, { locale?: "en" | "de" }, {}>;
+export { statenothingfound2 as "stateNothingFound" };
+/**
+* | output |
+* | --- |
 * | "Shows what a file would reveal before you send it." |
 *
 */
 export const summary: ((inputs?: SummaryInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<SummaryInputs, { locale?: "en" | "de" }, {}>;
 export type LocalizedString = import("../runtime.js").LocalizedString;
+export type Addfiles1Inputs = {};
+export type Advicecoveredtext2Inputs = {};
+export type Adviceredactionmark2Inputs = {};
 export type Checkcoveredtext2Inputs = {};
 export type CheckedInputs = { checks: NonNullable<unknown> };
-export type CheckingInputs = {};
+export type Choosefiles1Inputs = {};
+export type Countfiles1Inputs = { count: NonNullable<unknown> };
+export type Countfindings1Inputs = { count: NonNullable<unknown> };
 export type Coverdarkshape2Inputs = {};
 export type Coverimage1Inputs = {};
 export type Coverlightshape2Inputs = {};
 export type Coverredactionmark2Inputs = {};
 export type Coversamecolor2Inputs = {};
-export type Drophere1Inputs = {};
+export type Droptocheck2Inputs = {};
 export type Failuredamaged1Inputs = {};
 export type Failureencrypted1Inputs = {};
 export type Failurefolder1Inputs = {};
@@ -281,15 +395,23 @@ export type Failuretoolarge2Inputs = {};
 export type Failureunreadable1Inputs = {};
 export type Failureunsupported1Inputs = {};
 export type FilesInputs = {};
-export type Findingonpage2Inputs = { problem: NonNullable<unknown>, page: NonNullable<unknown>, left: NonNullable<unknown>, top: NonNullable<unknown> };
-export type FindingsInputs = {};
 export type Gapfurtherfindings2Inputs = {};
 export type Gaphiddenlayers2Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
+export type Kindpdf1Inputs = {};
 export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
 export type Nothingfound1Inputs = {};
 export type Openlog1Inputs = {};
 export type Openlogfailed2Inputs = {};
+export type Ordrop1Inputs = {};
+export type Placeonpage2Inputs = { left: NonNullable<unknown>, top: NonNullable<unknown> };
+export type Placepage1Inputs = { page: NonNullable<unknown> };
+export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
+export type Progressrunning1Inputs = { count: NonNullable<unknown> };
+export type Startexplanation1Inputs = {};
+export type Statechecking1Inputs = {};
+export type Statenotchecked2Inputs = {};
+export type Statenothingfound2Inputs = {};
 export type SummaryInputs = {};
 export {};
