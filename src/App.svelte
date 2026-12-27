@@ -7,11 +7,11 @@
   import { fileMenu } from "./features/files/file-menu";
   import FileListView from "./features/files/FileListView.svelte";
   import FileResult from "./features/files/FileResult.svelte";
-  import OpenLog from "./features/log/OpenLog.svelte";
+  import WindowFooter from "./features/footer/WindowFooter.svelte";
   import StartPage from "./features/start/StartPage.svelte";
   import type { FileActions, WindowState } from "./state/window-state";
 
-  const { fileList, isDropTarget, actions, openLog }: WindowState = $props();
+  const { fileList, isDropTarget, actions, language, openLog }: WindowState = $props();
   let menu = $state.raw<OpenMenu>();
 
   /** The number of the shown file. */
@@ -19,6 +19,10 @@
   const fileActions: FileActions = $derived({
     ...actions,
     remove: (numbers: readonly number[]) => void removeFiles(numbers),
+  });
+
+  $effect(() => {
+    document.documentElement.lang = language.locale;
   });
 
   /**
@@ -85,7 +89,7 @@
   {:else}
     <StartPage chooseFiles={actions.chooseFiles} />
   {/if}
-  <OpenLog {openLog} />
+  <WindowFooter {language} {openLog} />
 </div>
 <DropTarget isOver={isDropTarget} />
 {#if menu}

@@ -123,8 +123,8 @@
   "commentBy": "By {author}",
   "unnamedFile": "A file without a name",
   "emptySheet": "An empty sheet",
-  "showSecret": "Show",
-  "hideSecret": "Hide",
+  "showSecret": "Show secret",
+  "hideSecret": "Hide secret",
   "propertyAuthor": "Author",
   "propertyLastEditor": "Last changed by",
   "propertyCompany": "Company",
@@ -211,5 +211,7 @@
   "failureStopped": "The check stopped before its end, so this file is not checked. It may be damaged or need too much memory.",
   "failureInternal": "Share Check made a mistake with this file, so its check is not complete.",
   "openLog": "Open log",
+  "language": "Language",
+  "languageOfWindows": "As in Windows",
   "openLogFailed": "The log could not be opened."
 }

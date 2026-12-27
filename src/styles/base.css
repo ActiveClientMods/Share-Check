@@ -35,8 +35,14 @@ ul {
   list-style: none;
 }
 
-button {
+button,
+select,
+summary,
+label:has(select) {
   cursor: pointer;
+}
+
+button {
   font: var(--type-control);
 }
 

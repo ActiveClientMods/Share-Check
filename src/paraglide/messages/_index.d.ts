@@ -648,7 +648,7 @@ export { gapunreadableproperties2 as "gapUnreadableProperties" };
 /**
 * | output |
 * | --- |
-* | "Hide" |
+* | "Hide secret" |
 *
 */
 declare const hidesecret1: ((inputs?: Hidesecret1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Hidesecret1Inputs, { locale?: "en" | "de" }, {}>;
@@ -709,6 +709,21 @@ export { kindwebrequests2 as "kindWebRequests" };
 */
 declare const kindword1: ((inputs?: Kindword1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindword1Inputs, { locale?: "en" | "de" }, {}>;
 export { kindword1 as "kindWord" };
+/**
+* | output |
+* | --- |
+* | "Language" |
+*
+*/
+export const language: ((inputs?: LanguageInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<LanguageInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "As in Windows" |
+*
+*/
+declare const languageofwindows2: ((inputs?: Languageofwindows2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Languageofwindows2Inputs, { locale?: "en" | "de" }, {}>;
+export { languageofwindows2 as "languageOfWindows" };
 /**
 * | output |
 * | --- |
@@ -1200,7 +1215,7 @@ export { showpage1 as "showPage" };
 /**
 * | output |
 * | --- |
-* | "Show" |
+* | "Show secret" |
 *
 */
 declare const showsecret1: ((inputs?: Showsecret1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Showsecret1Inputs, { locale?: "en" | "de" }, {}>;
@@ -1494,6 +1509,8 @@ export type Kindpdf1Inputs = {};
 export type Kindtext1Inputs = {};
 export type Kindwebrequests2Inputs = {};
 export type Kindword1Inputs = {};
+export type LanguageInputs = {};
+export type Languageofwindows2Inputs = {};
 export type Nextpage1Inputs = {};
 export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
 export type Nothingfound1Inputs = {};

@@ -89,6 +89,8 @@
 /** @typedef {{}} Kindtext1Inputs */
 /** @typedef {{}} Kindwebrequests2Inputs */
 /** @typedef {{}} Kindword1Inputs */
+/** @typedef {{}} LanguageInputs */
+/** @typedef {{}} Languageofwindows2Inputs */
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
@@ -513,7 +515,7 @@ export const gapunreadableproperties2 = /** @type {(inputs: Gapunreadablepropert
 };
 
 export const hidesecret1 = /** @type {(inputs: Hidesecret1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Verbergen`)
+	return /** @type {LocalizedString} */ (`Geheimnis verbergen`)
 };
 
 export const keydelete1 = /** @type {(inputs: Keydelete1Inputs) => LocalizedString} */ () => {
@@ -542,6 +544,14 @@ export const kindwebrequests2 = /** @type {(inputs: Kindwebrequests2Inputs) => L
 
 export const kindword1 = /** @type {(inputs: Kindword1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Word-Dokument`)
+};
+
+export const language = /** @type {(inputs: LanguageInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Sprache`)
+};
+
+export const languageofwindows2 = /** @type {(inputs: Languageofwindows2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Wie Windows`)
 };
 
 export const nextpage1 = /** @type {(inputs: Nextpage1Inputs) => LocalizedString} */ () => {
@@ -792,7 +802,7 @@ export const showpage1 = /** @type {(inputs: Showpage1Inputs) => LocalizedString
 };
 
 export const showsecret1 = /** @type {(inputs: Showsecret1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Anzeigen`)
+	return /** @type {LocalizedString} */ (`Geheimnis anzeigen`)
 };
 
 export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {

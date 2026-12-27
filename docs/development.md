@@ -17,7 +17,7 @@ src/                  the window, in Svelte. It only shows results
   App.svelte          the whole window
   backend/            the one layer that talks to Rust, with types generated from the Rust types
   components/         parts of the interface that know nothing about files
-  features/           what the user sees and does, one folder each: start, files, findings, pages, drop and log
+  features/           what the user sees and does, one folder each: start, files, findings, pages, drop, footer and log
   log/                sends what the window logs to the log file
   paraglide/          the compiled messages, made by `bun run i18n`
   state/              what the window knows, in classes with runes
@@ -73,7 +73,9 @@ Every class, type, function, method and field has a comment that says what it do
 
 ## Texts and design
 
-Every text of the window is in `messages/en.json` and `messages/de.json`, in the same order. Run `bun run i18n` after a change. The window has the language of Windows, or English when there is no translation.
+Every text of the window is in `messages/en.json` and `messages/de.json`, in the same order. Run `bun run i18n` after a change. The window has the language of Windows, or English when there is no translation. The user can choose another one, which `src/state/language.svelte.ts` keeps. The messages read the language each time they are shown, so nothing has to be loaded again.
+
+A text must therefore not be kept in a constant. Keep the function instead, as `labels.ts` does.
 
 [Using Share Check](usage.md) describes what the app does and has to match it. [Design](../DESIGN.md) describes how the window looks and why. Components only use the tokens in `src/styles/tokens.css`.
 

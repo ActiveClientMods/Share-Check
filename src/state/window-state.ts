@@ -1,4 +1,5 @@
 import type { FileList } from "./file-list.svelte";
+import type { Language } from "./language.svelte";
 
 /** Gets the secret with this number in a file. There is none when the file was checked again meanwhile. */
 export type RevealSecret = (secret: number) => Promise<string | undefined>;
@@ -25,6 +26,8 @@ export interface WindowState {
   readonly isDropTarget: boolean;
   /** What the user can do with the files. */
   readonly actions: FileActions;
+  /** The language of the texts. */
+  readonly language: Language;
   /** Opens the log file and says whether that worked. */
   readonly openLog: () => Promise<boolean>;
 }
