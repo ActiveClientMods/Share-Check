@@ -24,7 +24,7 @@ src/                  the window, in Svelte. It only shows results
   styles/             tokens.css with all colours, sizes and times, and base.css for plain elements
 messages/             the texts of the window, one file per language
 project.inlang/       names the languages
-scripts/              compiles the messages and draws the logo
+scripts/              compiles the messages, draws the logo, collects licences and prepares releases
 crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
@@ -56,6 +56,8 @@ tests/installer/      the test of the finished installer
 | --- | --- |
 | `bun run dev` | Starts the app and reloads it after changes |
 | `bun run build` | Builds the app into `target/release` and its installer into `target/release/bundle/nsis` |
+| `bun run licenses` | Collects the licences of all libraries in the app in `target/licenses.txt`, for the installer |
+| `bun run release 1.1.0` | Prepares a release, see [Releases](releases.md) |
 | `bun run i18n` | Compiles `messages` into `src/paraglide`. The result is committed |
 | `bun run icon` | Draws the logo and makes the app icon from it. Both are committed |
 | `bun run lint` | Checks types, ESLint rules and formatting |
@@ -114,6 +116,8 @@ Tokens in tests are put together while they run, see `token` in `crates/test-fil
 A hook formats the staged files and stops the commit when types or lint rules fail. Another one rejects co-author lines.
 
 `.github/workflows/ci.yml` runs all checks for every pull request and every push to `main`. The rules for `main` only allow changes through a pull request whose `ci` job passed. This also applies to admins.
+
+A push to `main` with a new version also publishes a release, see [Releases](releases.md).
 
 ## End-to-end tests
 
