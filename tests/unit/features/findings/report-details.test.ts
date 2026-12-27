@@ -238,6 +238,36 @@ describe("Given the report of a file", () => {
     });
   });
 
+  describe("When a log has personal data", () => {
+    test("Then it is shown as it is, with all of its places", () => {
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "text",
+          pageCount: null,
+          findings: [
+            {
+              kind: "personalData",
+              data: "emailAddress",
+              text: "erika@muster.example",
+              severity: "medium",
+              place: { kind: "line", line: 1, column: 5 },
+              furtherPlaces: [{ kind: "line", line: 8, column: 5 }],
+              count: 2,
+            },
+          ],
+          checked: ["secrets", "personalData"],
+          notChecked: ["personalData"],
+        },
+        selection: new Selection([]),
+        revealSecret: mock(),
+      });
+
+      expect(getByRole("region", { name: "Email addresses" }).textContent).toMatch(
+        /erika@muster\.example\s*Line 1\s*Column 5\s*1 further place\s*Line 8/,
+      );
+    });
+  });
+
   describe("When a PDF has hidden layers", () => {
     test("Then each says on which page and layer it is, and an image that it has no text", () => {
       const { getByRole } = render(ReportDetails, {

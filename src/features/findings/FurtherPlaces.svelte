@@ -1,4 +1,4 @@
-<!-- The other places of a secret, which open on a click. -->
+<!-- The other places of a secret or of data about a person, which open on a click. -->
 <script lang="ts">
   import type { Place } from "../../backend/generated/Place";
   import { m } from "../../paraglide/messages";

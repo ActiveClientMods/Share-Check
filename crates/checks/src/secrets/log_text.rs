@@ -2,8 +2,9 @@
 
 use std::io::{self, Read};
 
-use super::found_secrets::FoundSecrets;
+use super::found_in_text::FoundInText;
 use super::scanner::Scanner;
+use crate::Options;
 use crate::error::CheckError;
 use crate::report::Place;
 
@@ -56,23 +57,24 @@ impl Position {
     }
 }
 
-/// Returns the secrets in a text.
+/// Returns the secrets in a text, and the data about people if it is searched for.
 ///
 /// # Errors
 ///
 /// Fails when the text can't be read.
-pub fn read_log(text: impl Read) -> Result<FoundSecrets, CheckError> {
-    read_in_blocks(text, BLOCK, OVERLAP)
+pub fn read_log(text: impl Read, options: Options) -> Result<FoundInText, CheckError> {
+    read_in_blocks(text, options, BLOCK, OVERLAP)
 }
 
 /// Does what [`read_log`] says with blocks of this size.
 fn read_in_blocks(
     mut text: impl Read,
+    options: Options,
     size: usize,
     overlap: usize,
-) -> Result<FoundSecrets, CheckError> {
-    let scanner = Scanner::new()?;
-    let mut found = FoundSecrets::default();
+) -> Result<FoundInText, CheckError> {
+    let scanner = Scanner::new(options)?;
+    let mut found = FoundInText::default();
     let mut position = Position { line: 1, column: 1 };
     let mut block = Vec::new();
     loop {

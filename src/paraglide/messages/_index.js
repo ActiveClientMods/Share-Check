@@ -23,6 +23,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Adviceobjectsbesideslide3Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Advicepasswords1Inputs */
+/** @typedef {{}} Advicepersonaldata2Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
 /** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
@@ -47,6 +48,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Checkhiddenslides2Inputs */
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checklocation1Inputs */
+/** @typedef {{}} Checkpersonaldata2Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{}} Checksecrets1Inputs */
 /** @typedef {{}} Checkspeakernotes2Inputs */
@@ -83,6 +85,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} FilesInputs */
 /** @typedef {{}} Fittowidth2Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Furtherplaces1Inputs */
+/** @typedef {{}} Gapcontactdata2Inputs */
 /** @typedef {{}} Gapdatabehindimage3Inputs */
 /** @typedef {{}} Gapdataconnections2Inputs */
 /** @typedef {{}} Gapembeddedfiles2Inputs */
@@ -173,6 +176,8 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
+/** @typedef {{}} Searchpersonaldata2Inputs */
+/** @typedef {{}} Searchpersonaldataexplanation3Inputs */
 /** @typedef {{}} Showonpage2Inputs */
 /** @typedef {{}} Showpage1Inputs */
 /** @typedef {{}} Showsecret1Inputs */
@@ -183,11 +188,13 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Statenotchecked2Inputs */
 /** @typedef {{}} Statenothingfound2Inputs */
 /** @typedef {{}} SummaryInputs */
+/** @typedef {{}} Titleaccountnumbers2Inputs */
 /** @typedef {{}} Titleattachedfiles2Inputs */
 /** @typedef {{}} Titleauthorization1Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
 /** @typedef {{}} Titlecookies1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
+/** @typedef {{}} Titleemailaddresses2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlefilesinside2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
@@ -202,6 +209,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Titlemovedtext2Inputs */
 /** @typedef {{}} Titleobjectsbesideslide3Inputs */
 /** @typedef {{}} Titlepasswords1Inputs */
+/** @typedef {{}} Titlephonenumbers2Inputs */
 /** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
 /** @typedef {{}} Titlepropertiesinside2Inputs */
@@ -528,6 +536,21 @@ const advicepasswords1 = /** @type {((inputs?: Advicepasswords1Inputs, options?:
 	return __en.advicepasswords1(inputs)
 });
 export { advicepasswords1 as "advicePasswords" }
+/**
+* | output |
+* | --- |
+* | "Replace them if the receiver doesn't need to know them. Some may only look like such data." |
+*
+* @param {Advicepersonaldata2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicepersonaldata2 = /** @type {((inputs?: Advicepersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicepersonaldata2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicepersonaldata2(inputs)
+	return __en.advicepersonaldata2(inputs)
+});
+export { advicepersonaldata2 as "advicePersonalData" }
 /**
 * | output |
 * | --- |
@@ -888,6 +911,21 @@ const checklocation1 = /** @type {((inputs?: Checklocation1Inputs, options?: { l
 	return __en.checklocation1(inputs)
 });
 export { checklocation1 as "checkLocation" }
+/**
+* | output |
+* | --- |
+* | "Email addresses, phone numbers and account numbers" |
+*
+* @param {Checkpersonaldata2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkpersonaldata2 = /** @type {((inputs?: Checkpersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkpersonaldata2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkpersonaldata2(inputs)
+	return __en.checkpersonaldata2(inputs)
+});
+export { checkpersonaldata2 as "checkPersonalData" }
 /**
 * | output |
 * | --- |
@@ -1426,6 +1464,21 @@ const furtherplaces1 = /** @type {((inputs: Furtherplaces1Inputs, options?: { lo
 	return __en.furtherplaces1(inputs)
 });
 export { furtherplaces1 as "furtherPlaces" }
+/**
+* | output |
+* | --- |
+* | "Email addresses, phone numbers and account numbers (switched off)" |
+*
+* @param {Gapcontactdata2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const gapcontactdata2 = /** @type {((inputs?: Gapcontactdata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Gapcontactdata2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.gapcontactdata2(inputs)
+	return __en.gapcontactdata2(inputs)
+});
+export { gapcontactdata2 as "gapContactData" }
 /**
 * | output |
 * | --- |
@@ -2778,6 +2831,36 @@ export { removenamedfile2 as "removeNamedFile" }
 /**
 * | output |
 * | --- |
+* | "Personal data in logs" |
+*
+* @param {Searchpersonaldata2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const searchpersonaldata2 = /** @type {((inputs?: Searchpersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Searchpersonaldata2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.searchpersonaldata2(inputs)
+	return __en.searchpersonaldata2(inputs)
+});
+export { searchpersonaldata2 as "searchPersonalData" }
+/**
+* | output |
+* | --- |
+* | "Also looks for email addresses, phone numbers and account numbers in logs and other texts. Some findings may be something else." |
+*
+* @param {Searchpersonaldataexplanation3Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const searchpersonaldataexplanation3 = /** @type {((inputs?: Searchpersonaldataexplanation3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Searchpersonaldataexplanation3Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.searchpersonaldataexplanation3(inputs)
+	return __en.searchpersonaldataexplanation3(inputs)
+});
+export { searchpersonaldataexplanation3 as "searchPersonalDataExplanation" }
+/**
+* | output |
+* | --- |
 * | "Show on the page" |
 *
 * @param {Showonpage2Inputs} inputs
@@ -2927,6 +3010,21 @@ export const summary = /** @type {((inputs?: SummaryInputs, options?: { locale?:
 /**
 * | output |
 * | --- |
+* | "Account numbers (IBAN)" |
+*
+* @param {Titleaccountnumbers2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleaccountnumbers2 = /** @type {((inputs?: Titleaccountnumbers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleaccountnumbers2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleaccountnumbers2(inputs)
+	return __en.titleaccountnumbers2(inputs)
+});
+export { titleaccountnumbers2 as "titleAccountNumbers" }
+/**
+* | output |
+* | --- |
 * | "Attached files" |
 *
 * @param {Titleattachedfiles2Inputs} inputs
@@ -2999,6 +3097,21 @@ const titledeletedtext2 = /** @type {((inputs?: Titledeletedtext2Inputs, options
 	return __en.titledeletedtext2(inputs)
 });
 export { titledeletedtext2 as "titleDeletedText" }
+/**
+* | output |
+* | --- |
+* | "Email addresses" |
+*
+* @param {Titleemailaddresses2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleemailaddresses2 = /** @type {((inputs?: Titleemailaddresses2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleemailaddresses2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleemailaddresses2(inputs)
+	return __en.titleemailaddresses2(inputs)
+});
+export { titleemailaddresses2 as "titleEmailAddresses" }
 /**
 * | output |
 * | --- |
@@ -3209,6 +3322,21 @@ const titlepasswords1 = /** @type {((inputs?: Titlepasswords1Inputs, options?: {
 	return __en.titlepasswords1(inputs)
 });
 export { titlepasswords1 as "titlePasswords" }
+/**
+* | output |
+* | --- |
+* | "Phone numbers" |
+*
+* @param {Titlephonenumbers2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlephonenumbers2 = /** @type {((inputs?: Titlephonenumbers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlephonenumbers2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlephonenumbers2(inputs)
+	return __en.titlephonenumbers2(inputs)
+});
+export { titlephonenumbers2 as "titlePhoneNumbers" }
 /**
 * | output |
 * | --- |

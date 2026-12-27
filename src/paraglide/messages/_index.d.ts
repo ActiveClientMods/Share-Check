@@ -170,6 +170,14 @@ export { advicepasswords1 as "advicePasswords" };
 /**
 * | output |
 * | --- |
+* | "Replace them if the receiver doesn't need to know them. Some may only look like such data." |
+*
+*/
+declare const advicepersonaldata2: ((inputs?: Advicepersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicepersonaldata2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicepersonaldata2 as "advicePersonalData" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can look them up. In Explorer, open Properties, then Details, and choose Remove Properties and Personal Information." |
 *
 */
@@ -359,6 +367,14 @@ export { checkhiddentext2 as "checkHiddenText" };
 */
 declare const checklocation1: ((inputs?: Checklocation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checklocation1Inputs, { locale?: "en" | "de" }, {}>;
 export { checklocation1 as "checkLocation" };
+/**
+* | output |
+* | --- |
+* | "Email addresses, phone numbers and account numbers" |
+*
+*/
+declare const checkpersonaldata2: ((inputs?: Checkpersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkpersonaldata2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkpersonaldata2 as "checkPersonalData" };
 /**
 * | output |
 * | --- |
@@ -645,6 +661,14 @@ export { fittowidth2 as "fitToWidth" };
 */
 declare const furtherplaces1: ((inputs: Furtherplaces1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Furtherplaces1Inputs, { locale?: "en" | "de" }, {}>;
 export { furtherplaces1 as "furtherPlaces" };
+/**
+* | output |
+* | --- |
+* | "Email addresses, phone numbers and account numbers (switched off)" |
+*
+*/
+declare const gapcontactdata2: ((inputs?: Gapcontactdata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapcontactdata2Inputs, { locale?: "en" | "de" }, {}>;
+export { gapcontactdata2 as "gapContactData" };
 /**
 * | output |
 * | --- |
@@ -1367,6 +1391,22 @@ export { removenamedfile2 as "removeNamedFile" };
 /**
 * | output |
 * | --- |
+* | "Personal data in logs" |
+*
+*/
+declare const searchpersonaldata2: ((inputs?: Searchpersonaldata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Searchpersonaldata2Inputs, { locale?: "en" | "de" }, {}>;
+export { searchpersonaldata2 as "searchPersonalData" };
+/**
+* | output |
+* | --- |
+* | "Also looks for email addresses, phone numbers and account numbers in logs and other texts. Some findings may be something else." |
+*
+*/
+declare const searchpersonaldataexplanation3: ((inputs?: Searchpersonaldataexplanation3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Searchpersonaldataexplanation3Inputs, { locale?: "en" | "de" }, {}>;
+export { searchpersonaldataexplanation3 as "searchPersonalDataExplanation" };
+/**
+* | output |
+* | --- |
 * | "Show on the page" |
 *
 */
@@ -1446,6 +1486,14 @@ export const summary: ((inputs?: SummaryInputs, options?: { locale?: "en" | "de"
 /**
 * | output |
 * | --- |
+* | "Account numbers (IBAN)" |
+*
+*/
+declare const titleaccountnumbers2: ((inputs?: Titleaccountnumbers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleaccountnumbers2Inputs, { locale?: "en" | "de" }, {}>;
+export { titleaccountnumbers2 as "titleAccountNumbers" };
+/**
+* | output |
+* | --- |
 * | "Attached files" |
 *
 */
@@ -1483,6 +1531,14 @@ export { titlecookies1 as "titleCookies" };
 */
 declare const titledeletedtext2: ((inputs?: Titledeletedtext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titledeletedtext2Inputs, { locale?: "en" | "de" }, {}>;
 export { titledeletedtext2 as "titleDeletedText" };
+/**
+* | output |
+* | --- |
+* | "Email addresses" |
+*
+*/
+declare const titleemailaddresses2: ((inputs?: Titleemailaddresses2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleemailaddresses2Inputs, { locale?: "en" | "de" }, {}>;
+export { titleemailaddresses2 as "titleEmailAddresses" };
 /**
 * | output |
 * | --- |
@@ -1598,6 +1654,14 @@ export { titlepasswords1 as "titlePasswords" };
 /**
 * | output |
 * | --- |
+* | "Phone numbers" |
+*
+*/
+declare const titlephonenumbers2: ((inputs?: Titlephonenumbers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlephonenumbers2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlephonenumbers2 as "titlePhoneNumbers" };
+/**
+* | output |
+* | --- |
 * | "Private keys" |
 *
 */
@@ -1689,6 +1753,7 @@ export type Advicelocationinside2Inputs = {};
 export type Adviceobjectsbesideslide3Inputs = {};
 export type Adviceofficeproperties2Inputs = {};
 export type Advicepasswords1Inputs = {};
+export type Advicepersonaldata2Inputs = {};
 export type Advicephotoproperties2Inputs = {};
 export type Adviceprivatekeys2Inputs = {};
 export type Adviceproperties1Inputs = {};
@@ -1713,6 +1778,7 @@ export type Checkhiddensheets2Inputs = {};
 export type Checkhiddenslides2Inputs = {};
 export type Checkhiddentext2Inputs = {};
 export type Checklocation1Inputs = {};
+export type Checkpersonaldata2Inputs = {};
 export type Checkproperties1Inputs = {};
 export type Checksecrets1Inputs = {};
 export type Checkspeakernotes2Inputs = {};
@@ -1749,6 +1815,7 @@ export type Failureunsupported1Inputs = {};
 export type FilesInputs = {};
 export type Fittowidth2Inputs = {};
 export type Furtherplaces1Inputs = { count: NonNullable<unknown> };
+export type Gapcontactdata2Inputs = {};
 export type Gapdatabehindimage3Inputs = {};
 export type Gapdataconnections2Inputs = {};
 export type Gapembeddedfiles2Inputs = {};
@@ -1839,6 +1906,8 @@ export type Propertytitle1Inputs = {};
 export type Removeallfiles2Inputs = {};
 export type Removefile1Inputs = {};
 export type Removenamedfile2Inputs = { name: NonNullable<unknown> };
+export type Searchpersonaldata2Inputs = {};
+export type Searchpersonaldataexplanation3Inputs = {};
 export type Showonpage2Inputs = {};
 export type Showpage1Inputs = {};
 export type Showsecret1Inputs = {};
@@ -1849,11 +1918,13 @@ export type Statechecking1Inputs = {};
 export type Statenotchecked2Inputs = {};
 export type Statenothingfound2Inputs = {};
 export type SummaryInputs = {};
+export type Titleaccountnumbers2Inputs = {};
 export type Titleattachedfiles2Inputs = {};
 export type Titleauthorization1Inputs = {};
 export type Titlecomments1Inputs = {};
 export type Titlecookies1Inputs = {};
 export type Titledeletedtext2Inputs = {};
+export type Titleemailaddresses2Inputs = {};
 export type Titleexternallinks2Inputs = {};
 export type Titlefilesinside2Inputs = {};
 export type Titlehiddencolumns2Inputs = {};
@@ -1868,6 +1939,7 @@ export type Titlelocation1Inputs = {};
 export type Titlemovedtext2Inputs = {};
 export type Titleobjectsbesideslide3Inputs = {};
 export type Titlepasswords1Inputs = {};
+export type Titlephonenumbers2Inputs = {};
 export type Titleprivatekeys2Inputs = {};
 export type Titleproperties1Inputs = {};
 export type Titlepropertiesinside2Inputs = {};

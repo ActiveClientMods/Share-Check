@@ -11,7 +11,8 @@
   import StartPage from "./features/start/StartPage.svelte";
   import type { FileActions, WindowState } from "./state/window-state";
 
-  const { fileList, isDropTarget, actions, language, openLog }: WindowState = $props();
+  const { fileList, isDropTarget, actions, language, personalDataSearch, searchPersonalData, openLog }: WindowState =
+    $props();
   let menu = $state.raw<OpenMenu>();
 
   /** The number of the shown file. */
@@ -89,7 +90,7 @@
   {:else}
     <StartPage chooseFiles={actions.chooseFiles} />
   {/if}
-  <WindowFooter {language} {openLog} />
+  <WindowFooter {language} isSearchOn={personalDataSearch.isOn} {searchPersonalData} {openLog} />
 </div>
 <DropTarget isOver={isDropTarget} />
 {#if menu}

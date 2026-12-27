@@ -33,9 +33,11 @@ fn main() -> tauri::Result<()> {
             },
         ))
         .plugin(tauri_plugin_dialog::init())
+        .manage(checking::chosen_options::ChosenOptions::default())
         .manage(intake::Intake::default())
         .manage(pages::LatestPage::default())
         .invoke_handler(tauri::generate_handler![
+            checking::chosen_options::search_personal_data,
             intake::check_again,
             intake::choose::choose_files,
             intake::remove_files,

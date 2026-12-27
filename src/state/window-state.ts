@@ -1,5 +1,6 @@
 import type { FileList } from "./file-list.svelte";
 import type { Language } from "./language.svelte";
+import type { PersonalDataSearch } from "./personal-data-search.svelte";
 
 /** Gets the secret with this number in a file. There is none when the file was checked again meanwhile. */
 export type RevealSecret = (secret: number) => Promise<string | undefined>;
@@ -28,6 +29,10 @@ export interface WindowState {
   readonly actions: FileActions;
   /** The language of the texts. */
   readonly language: Language;
+  /** Whether logs are searched for data about people. */
+  readonly personalDataSearch: PersonalDataSearch;
+  /** Switches that search on or off and checks the logs in the list again. */
+  readonly searchPersonalData: (isOn: boolean) => void;
   /** Opens the log file and says whether that worked. */
   readonly openLog: () => Promise<boolean>;
 }

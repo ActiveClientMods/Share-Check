@@ -3,7 +3,7 @@
 use std::io::{self, Read, Write};
 use std::path::Path;
 
-use checks::{CheckError, Report};
+use checks::{CheckError, Options, Report};
 use windows::Win32::System::Diagnostics::Debug::{
     SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode,
 };
@@ -25,7 +25,7 @@ use crate::task::Task;
 /// Fails when the app can't be talked to.
 pub fn serve(
     task: Task,
-    check: impl FnOnce(&Path) -> Result<Report, CheckError>,
+    check: impl FnOnce(&Path, Options) -> Result<Report, CheckError>,
     draw_page: impl FnOnce(&Path, u32) -> Result<Vec<u8>, CheckError>,
 ) -> io::Result<()> {
     keep_crashes_private();
@@ -35,7 +35,9 @@ pub fn serve(
         return Ok(());
     };
     let answer = match task {
-        Task::Check => serde_json::to_vec(&Answer::from(Outcome::from(check(&path)))),
+        Task::Check(options) => {
+            serde_json::to_vec(&Answer::from(Outcome::from(check(&path, options))))
+        }
         Task::DrawPage(number) => encode_picture(draw_page(&path, number)),
     }?;
     let mut output = io::stdout().lock();

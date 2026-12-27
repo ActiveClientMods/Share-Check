@@ -1,23 +1,45 @@
-//! A place in a text that holds a secret.
+//! A place in a text that holds a secret or data about a person.
 
 use std::collections::BTreeMap;
 use std::ops::Range;
 
-use crate::report::{SecretKind, Severity};
+use crate::report::{PersonalDataKind, SecretKind, Severity};
 
-/// A place in a text that holds a secret.
+/// What is in a place.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum What {
+    /// A secret of this kind.
+    Secret(SecretKind),
+    /// Data about a person of this kind.
+    Person(PersonalDataKind),
+}
+
+/// A place in a text that holds a secret or data about a person.
 #[derive(Debug)]
 pub struct Hit {
-    /// Where the words start that show that this is a secret, such as the name of a header.
+    /// Where the words start that show what this is, such as the name of a header.
     pub start: usize,
-    /// Where the secret itself is.
+    /// Where the secret or the data itself is.
     pub value: Range<usize>,
-    /// What it is for.
-    pub kind: SecretKind,
+    /// What it is.
+    pub kind: What,
     /// How the file calls it, or whose it is.
     pub name: Option<String>,
     /// How much it matters.
     pub severity: Severity,
+}
+
+impl Hit {
+    /// Returns a place that holds data about a person.
+    pub fn of_person(kind: PersonalDataKind, value: Range<usize>) -> Self {
+        Self {
+            start: value.start,
+            value,
+            kind: What::Person(kind),
+            name: None,
+            severity: Severity::Medium,
+        }
+    }
 }
 
 /// Places that don't overlap. Of two that do, the one that was added first stays.

@@ -10,6 +10,7 @@ import { logUncaughtErrors, startLogging } from "./log/logging";
 import { overwriteGetLocale } from "./paraglide/runtime";
 import { connect } from "./state/connect.svelte";
 import { Language } from "./state/language.svelte";
+import { PersonalDataSearch } from "./state/personal-data-search.svelte";
 import "./styles/tokens.css";
 import "./styles/base.css";
 
@@ -22,5 +23,5 @@ overwriteGetLocale(() => language.locale);
 const target = document.getElementById("app");
 if (!target) throw new Error("The page has no element for the app.");
 
-mount(App, { target, props: await connect(backend, language) });
+mount(App, { target, props: await connect(backend, language, new PersonalDataSearch(localStorage)) });
 await backend.windowReady();

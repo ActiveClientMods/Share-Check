@@ -3,4 +3,4 @@
 /**
  * Something in the file that no check looks at. The window lists it, so nobody relies on it.
  */
-export type Gap = "textInImages" | "hiddenLayers" | "embeddedFiles" | "pivotData" | "dataConnections" | "dataBehindImage" | "preview" | "makerNotes" | "pressData" | "personalData" | "encodedContent" | "unreadableFonts" | "unreadableProperties" | "furtherFindings";
+export type Gap = "textInImages" | "hiddenLayers" | "embeddedFiles" | "pivotData" | "dataConnections" | "dataBehindImage" | "preview" | "makerNotes" | "pressData" | "contactData" | "personalData" | "encodedContent" | "unreadableFonts" | "unreadableProperties" | "furtherFindings";

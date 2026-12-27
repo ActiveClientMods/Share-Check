@@ -2,7 +2,7 @@
 
 use regex::bytes::Regex;
 
-use super::hit::{Hit, Hits};
+use super::hit::{Hit, Hits, What};
 use crate::report::{SecretKind, Severity};
 
 /// Finds private keys.
@@ -28,7 +28,7 @@ impl PrivateKeys {
             hits.add(Hit {
                 start: found.start(),
                 value: found.range(),
-                kind: SecretKind::PrivateKey,
+                kind: What::Secret(SecretKind::PrivateKey),
                 name: None,
                 severity: Severity::High,
             });

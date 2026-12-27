@@ -179,7 +179,8 @@ fn server_log() -> String {
          2026-12-27 10:03:01 DEBUG login of erika password=Sommer-2026\n\
          2026-12-27 10:03:02 DEBUG cloning with {token}\n\
          2026-12-27 10:03:03 WARN  Invalid password: attempt 1 of 5\n\
-         2026-12-27 10:03:04 DEBUG login of erika password=Sommer-2026\n"
+         2026-12-27 10:03:04 DEBUG login of erika password=Sommer-2026\n\
+         2026-12-27 10:03:05 INFO  Mail to erika@muster.example sent\n"
     )
 }
 

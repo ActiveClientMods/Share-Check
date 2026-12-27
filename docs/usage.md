@@ -34,6 +34,7 @@ Share Check shows what is still in a file although nobody sees it, and finds pas
 | | Tokens and keys for services, such as GitHub, Slack, Stripe and AWS |
 | | Authorization headers and cookies |
 | | Private keys |
+| | Email addresses, phone numbers and account numbers (IBAN), if "Personal data in logs" is switched on |
 | Recorded web requests | The same, in the addresses, headers and contents of requests and answers |
 
 ## Add files
@@ -71,6 +72,18 @@ A secret that is in a file many times is one finding. "Further places" opens the
 Secrets are found by how they look, or by a name in front of them, such as `password=` or `Cookie:`. A password in the middle of a sentence can't be told from other words. Texts such as `password=***` don't count. What looks less certain has a yellow or blue sign.
 
 Logs can be of any size. Names, addresses and other data about people are not searched for, and the result says so.
+
+## Personal data in logs
+
+"Personal data in logs" at the lower edge of the window also searches logs, other texts and recorded web requests for email addresses, phone numbers and account numbers. It is off at first, as many logs are full of email addresses, and not everything that looks like such data is one. The choice is kept, and logs in the list are checked again when it changes.
+
+| What | How it is found |
+| --- | --- |
+| Email addresses | By how they look. Accounts of programs such as `git@` and `noreply@` don't count, and neither do logins to servers |
+| Phone numbers | With a plus and the code of the country, or with a name in front of them such as `phone=` or `Telefon:` |
+| Account numbers | In the international format (IBAN), when the check digits are right |
+
+A phone number without a plus and without a name in front of it can't be told from other numbers. In the pages and programs of recorded web requests only secrets are searched for, as they are full of the addresses of their authors.
 
 ## Check a file again
 

@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::time::Duration;
 
-use checks::FailureKind;
+use checks::{FailureKind, Options};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::{Child, ChildStdin, ChildStdout, Command};
 use tokio::sync::Semaphore;
@@ -67,15 +67,17 @@ impl Workers {
         }
     }
 
-    /// Checks the file at `path` as soon as a worker is free. Whatever the file does to its worker,
+    /// Checks the file at `path` as soon as a worker is free and looks for what `options` say. Whatever the file does to its worker,
     /// there is an outcome.
-    pub async fn check(&self, path: &Path) -> Outcome {
-        self.answer_check(path).await.unwrap_or_else(|cause| {
-            warn!(%cause, "A worker gave no answer");
-            Outcome::Failure {
-                failure: cause.kind(),
-            }
-        })
+    pub async fn check(&self, path: &Path, options: Options) -> Outcome {
+        self.answer_check(path, options)
+            .await
+            .unwrap_or_else(|cause| {
+                warn!(%cause, "A worker gave no answer");
+                Outcome::Failure {
+                    failure: cause.kind(),
+                }
+            })
     }
 
     /// Draws the page with this number of the file at `path` and returns it as a PNG file. It doesn't
@@ -94,9 +96,9 @@ impl Workers {
     }
 
     /// Lets a worker check the file at `path` as soon as one is free, and reads its answer.
-    async fn answer_check(&self, path: &Path) -> Result<Outcome, WorkerError> {
+    async fn answer_check(&self, path: &Path, options: Options) -> Result<Outcome, WorkerError> {
         let _permit = self.free.acquire().await?;
-        let answer = self.run(Task::Check, path).await?;
+        let answer = self.run(Task::Check(options), path).await?;
         serde_json::from_slice::<Answer>(&answer)
             .map(Outcome::from)
             .map_err(WorkerError::Answer)

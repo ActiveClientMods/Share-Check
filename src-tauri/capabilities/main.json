@@ -12,6 +12,7 @@
     "allow-open-log",
     "allow-remove-files",
     "allow-reveal-secret",
+    "allow-search-personal-data",
     "allow-window-ready",
     "allow-write-log"
   ]

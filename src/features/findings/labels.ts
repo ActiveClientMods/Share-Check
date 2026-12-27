@@ -3,6 +3,7 @@ import type { CheckId } from "../../backend/generated/CheckId";
 import type { Cover } from "../../backend/generated/Cover";
 import type { FileKind } from "../../backend/generated/FileKind";
 import type { Gap } from "../../backend/generated/Gap";
+import type { PersonalDataKind } from "../../backend/generated/PersonalDataKind";
 import type { Place } from "../../backend/generated/Place";
 import type { PropertyName } from "../../backend/generated/PropertyName";
 import type { RequestPart } from "../../backend/generated/RequestPart";
@@ -39,6 +40,7 @@ export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   embeddedFiles: m.checkEmbeddedFiles,
   properties: m.checkProperties,
   secrets: m.checkSecrets,
+  personalData: m.checkPersonalData,
 };
 
 /** Says what was not checked. */
@@ -52,6 +54,7 @@ export const GAPS: Readonly<Record<Gap, () => string>> = {
   preview: m.gapPreview,
   makerNotes: m.gapMakerNotes,
   pressData: m.gapPressData,
+  contactData: m.gapContactData,
   personalData: m.gapPersonalData,
   encodedContent: m.gapEncodedContent,
   unreadableFonts: m.gapUnreadableFonts,
@@ -112,6 +115,13 @@ export const SECRETS: Readonly<Record<SecretKind, () => { title: string; advice:
   authorization: () => ({ title: m.titleAuthorization(), advice: m.adviceAuthorization() }),
   token: () => ({ title: m.titleTokens(), advice: m.adviceTokens() }),
   cookie: () => ({ title: m.titleCookies(), advice: m.adviceCookies() }),
+};
+
+/** Names each kind of data about people. */
+export const PERSONAL_DATA: Readonly<Record<PersonalDataKind, () => string>> = {
+  emailAddress: m.titleEmailAddresses,
+  phoneNumber: m.titlePhoneNumbers,
+  accountNumber: m.titleAccountNumbers,
 };
 
 /** Names the properties that have the same meaning in every document. */

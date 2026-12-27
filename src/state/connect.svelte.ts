@@ -1,6 +1,7 @@
 import type { Backend } from "../backend/backend";
-import { FileList } from "./file-list.svelte";
+import { FileList, type ListedFile } from "./file-list.svelte";
 import type { Language } from "./language.svelte";
+import type { PersonalDataSearch } from "./personal-data-search.svelte";
 import type { FileActions, WindowState } from "./window-state";
 
 /**
@@ -8,9 +9,14 @@ import type { FileActions, WindowState } from "./window-state";
  *
  * @param backend - The Rust part.
  * @param language - The language of the texts.
+ * @param personalDataSearch - Whether logs are searched for data about people.
  * @returns A promise of what the window needs.
  */
-export async function connect(backend: Backend, language: Language): Promise<WindowState> {
+export async function connect(
+  backend: Backend,
+  language: Language,
+  personalDataSearch: PersonalDataSearch,
+): Promise<WindowState> {
   const fileList = new FileList();
   const actions: FileActions = {
     chooseFiles: () => {
@@ -32,8 +38,17 @@ export async function connect(backend: Backend, language: Language): Promise<Win
     isDropTarget: false,
     actions,
     language,
+    personalDataSearch,
+    searchPersonalData: (isOn: boolean) => {
+      personalDataSearch.choose(isOn);
+      void backend.searchPersonalData(isOn).then(() => {
+        const logs = fileList.files.filter(canHoldPersonalData).map((file) => file.number);
+        if (logs.length > 0) actions.checkAgain(logs);
+      });
+    },
     openLog: () => backend.openLog(),
   });
+  await backend.searchPersonalData(personalDataSearch.isOn);
   await backend.onFilesAdded((files) => {
     fileList.add(files);
   });
@@ -44,4 +59,15 @@ export async function connect(backend: Backend, language: Language): Promise<Win
     props.isDropTarget = isOver;
   });
   return props;
+}
+
+/**
+ * Says whether the search for data about people can change the outcome of a file.
+ *
+ * @param file - The file.
+ * @returns Whether it is a log or another text, or its check still runs.
+ */
+function canHoldPersonalData({ outcome }: ListedFile): boolean {
+  if (!outcome) return true;
+  return "report" in outcome && ["text", "webRequests"].includes(outcome.report.fileKind);
 }

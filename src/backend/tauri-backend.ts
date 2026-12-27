@@ -63,6 +63,16 @@ export class TauriBackend implements Backend {
   }
 
   /**
+   * Sets whether checks from now on search logs for data about people.
+   *
+   * @param isOn - Whether to search.
+   * @returns A promise that is done when the Rust part knows.
+   */
+  searchPersonalData(isOn: boolean): Promise<void> {
+    return invoke("search_personal_data", { isOn });
+  }
+
+  /**
    * Draws a page of a file as viewers show it.
    *
    * @param number - The number of the file.

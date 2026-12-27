@@ -27,19 +27,28 @@ pub use detect::FileKind;
 pub use error::{CheckError, FailureKind};
 pub use registry::CheckId;
 pub use report::{
-    ChangeKind, Concealment, Cover, Direction, Finding, Findings, Gap, PageArea, PageSize, Place,
-    PropertyName, Report, RequestPart, SecretKind, Secrets, Severity, TextPart,
+    ChangeKind, Concealment, Cover, Direction, Finding, Findings, Gap, PageArea, PageSize,
+    PersonalDataKind, Place, PropertyName, Report, RequestPart, SecretKind, Secrets, Severity,
+    TextPart,
 };
+
+/// What a check looks for besides what it always does.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Options {
+    /// Whether it looks for email addresses, phone numbers and account numbers in logs and other texts. Not
+    /// everything that looks like one is one.
+    pub personal_data: bool,
+}
 
 /// Checks the file at `path`.
 ///
 /// # Errors
 ///
 /// Fails when the file can't be read, is too large, isn't supported, is encrypted or is damaged.
-pub fn check_file(path: &Path) -> Result<Report, CheckError> {
+pub fn check_file(path: &Path, options: Options) -> Result<Report, CheckError> {
     let (start, content) = read::open_file(path, detect::START)?;
     match Container::detect(&start).ok_or(CheckError::Unsupported)? {
-        Container::Text(encoding) => check_text(content, encoding),
+        Container::Text(encoding) => check_text(content, encoding, options),
         container => check_document(container, read::read_file(path)?, 0),
     }
 }
@@ -50,8 +59,17 @@ pub fn check_file(path: &Path) -> Result<Report, CheckError> {
 ///
 /// Fails when the file isn't supported, is encrypted or is damaged.
 pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
+    check_bytes_for(content, Options::default())
+}
+
+/// Checks the content of a file and looks for what `options` say.
+///
+/// # Errors
+///
+/// Fails when the file isn't supported, is encrypted or is damaged.
+pub fn check_bytes_for(content: Vec<u8>, options: Options) -> Result<Report, CheckError> {
     match Container::detect(&content).ok_or(CheckError::Unsupported)? {
-        Container::Text(encoding) => check_text(Cursor::new(content), encoding),
+        Container::Text(encoding) => check_text(Cursor::new(content), encoding, options),
         container => check_document(container, content, 0),
     }
 }
@@ -61,9 +79,21 @@ pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
 /// # Errors
 ///
 /// Fails when it can't be read or is damaged.
-fn check_text(content: impl Read, encoding: secrets::Encoding) -> Result<Report, CheckError> {
-    let (found, file_kind) = secrets::read_text(content, encoding)?;
-    let findings = registry::run_all(registry::TEXT_CHECKS, &found)?;
+fn check_text(
+    content: impl Read,
+    encoding: secrets::Encoding,
+    options: Options,
+) -> Result<Report, CheckError> {
+    let (found, file_kind) = secrets::read_text(content, encoding, options)?;
+    let checks = if options.personal_data {
+        registry::TEXT_CHECKS_WITH_PEOPLE
+    } else {
+        registry::TEXT_CHECKS
+    };
+    let mut findings = registry::run_all(checks, &found)?;
+    if !options.personal_data {
+        findings.add_gap(Gap::ContactData);
+    }
     Ok(findings.into_report(file_kind, None))
 }
 

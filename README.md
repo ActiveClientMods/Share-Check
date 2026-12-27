@@ -31,7 +31,7 @@ A black bar in a PDF often only lies on top of the text. A Word file remembers w
 - <img src="docs/images/icons/file-spreadsheet.svg" width="18" height="18" align="absmiddle" alt=""> **Excel:** hidden sheets, rows and columns, comments and notes, links to other files, author and other properties
 - <img src="docs/images/icons/presentation.svg" width="18" height="18" align="absmiddle" alt=""> **PowerPoint:** hidden slides, hidden objects and objects beside a slide, speaker notes, comments, links to other files, author and other properties
 - <img src="docs/images/icons/camera.svg" width="18" height="18" align="absmiddle" alt=""> **Photos** (JPEG, PNG, HEIC and AVIF): the place, the serial number and owner of the camera, date and other properties, also of photos inside a PDF or Office file
-- <img src="docs/images/icons/key-round.svg" width="18" height="18" align="absmiddle" alt=""> **Logs, texts and recorded web requests** (HAR): passwords, tokens, cookies and private keys
+- <img src="docs/images/icons/key-round.svg" width="18" height="18" align="absmiddle" alt=""> **Logs, texts and recorded web requests** (HAR): passwords, tokens, cookies and private keys, and if wanted also email addresses, phone numbers and IBANs
 
 [Using Share Check](docs/usage.md) has the full list.
 

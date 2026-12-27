@@ -3,8 +3,8 @@
 use std::fmt::Write;
 
 use checks::{
-    CheckError, CheckId, FileKind, Finding, Gap, Place, Report, RequestPart, SecretKind, Severity,
-    check_bytes, check_file,
+    CheckError, CheckId, FileKind, Finding, Gap, Options, Place, Report, RequestPart, SecretKind,
+    Severity, check_bytes, check_file,
 };
 use proptest::prelude::*;
 use tempfile::tempdir;
@@ -348,7 +348,7 @@ mod given_a_log_without_a_secret {
         assert_eq!(secrets(&report), []);
         assert_eq!(report.file_kind, FileKind::Text);
         assert_eq!(report.checked, [CheckId::Secrets]);
-        assert_eq!(report.not_checked, [Gap::PersonalData]);
+        assert_eq!(report.not_checked, [Gap::PersonalData, Gap::ContactData]);
     }
 }
 
@@ -650,9 +650,12 @@ mod given_recorded_web_requests {
 
         assert_eq!(
             with_data.not_checked,
-            [Gap::EncodedContent, Gap::PersonalData]
+            [Gap::EncodedContent, Gap::PersonalData, Gap::ContactData]
         );
-        assert_eq!(with_image.not_checked, [Gap::PersonalData]);
+        assert_eq!(
+            with_image.not_checked,
+            [Gap::PersonalData, Gap::ContactData]
+        );
     }
 
     #[test]
@@ -704,7 +707,7 @@ mod given_a_log_on_the_disk {
         let path = folder.path().join("server.log");
         std::fs::write(&path, "x\n".repeat(10_000) + "password=hunter2").unwrap();
 
-        let report = check_file(&path).unwrap();
+        let report = check_file(&path, Options::default()).unwrap();
 
         assert_eq!(
             places(&report).0,

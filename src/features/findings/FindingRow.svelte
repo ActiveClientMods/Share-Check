@@ -53,7 +53,7 @@
   {:else}
     <p><PlaceText {place} documentLabel={documentPlace(finding)} {text} /></p>
   {/if}
-  {#if finding.kind === "secret" && finding.count > 1}
+  {#if (finding.kind === "secret" || finding.kind === "personalData") && finding.count > 1}
     <FurtherPlaces places={finding.furtherPlaces} count={finding.count - 1} />
   {/if}
 </li>

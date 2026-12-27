@@ -54,6 +54,14 @@ export interface Backend {
   checkAgain(numbers: readonly number[]): Promise<void>;
 
   /**
+   * Sets whether checks from now on search logs for email addresses, phone numbers and account numbers.
+   *
+   * @param isOn - Whether to search.
+   * @returns A promise that is done when the Rust part knows.
+   */
+  searchPersonalData(isOn: boolean): Promise<void>;
+
+  /**
    * Draws a page of a file as viewers show it, from what is on the disk now. A call stops an earlier
    * one that still runs.
    *

@@ -1,5 +1,6 @@
 //! Checks files in the background and tells the window what was found.
 
+pub mod chosen_options;
 mod file_checked;
 
 use std::path::PathBuf;
@@ -9,6 +10,7 @@ use tauri::{AppHandle, Emitter, Manager, Runtime};
 use tracing::{error, info, warn};
 use worker::{Outcome, Workers};
 
+use self::chosen_options::ChosenOptions;
 use self::file_checked::FileChecked;
 use crate::intake::Intake;
 
@@ -34,7 +36,8 @@ impl Drop for RunningCheck {
 /// Checks the file at `path` in the background. The window knows it by `number`.
 pub fn start<R: Runtime>(app: AppHandle<R>, number: u32, path: PathBuf) -> RunningCheck {
     RunningCheck::spawn(async move {
-        let mut outcome = app.state::<Workers>().check(&path).await;
+        let options = app.state::<ChosenOptions>().get();
+        let mut outcome = app.state::<Workers>().check(&path, options).await;
         app.state::<Intake>()
             .keep_secrets(number, outcome.take_secrets());
         log(number, &outcome);
