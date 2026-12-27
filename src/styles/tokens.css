@@ -49,6 +49,9 @@
   --space-8: 2rem;
   --space-12: 3rem;
 
+  /* The logo on the empty window */
+  --logo: 4rem;
+
   /* Corners. An inner corner is the outer one minus the distance between them, but at least 4px */
   --radius-inner: 4px;
   --radius: 8px;

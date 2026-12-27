@@ -12,6 +12,7 @@
     "build:e2e": "tauri build --debug --no-bundle --features e2e --config src-tauri/tauri.e2e.conf.json",
     "build:web": "bun --bun vite build",
     "dev:web": "bun --bun vite",
+    "icon": "bun scripts/icon.ts",
     "i18n": "node scripts/i18n.ts",
     "typecheck": "bun --bun svelte-check --fail-on-warnings && bun --bun svelte-check --fail-on-warnings --tsconfig tests/unit/tsconfig.json && tsc --noEmit -p tests/e2e && tsc --noEmit -p scripts",
     "lint": "bun run typecheck && bun --bun eslint --max-warnings=0 . && prettier --check .",
