@@ -40,6 +40,7 @@ src-tauri/            the app, in Rust
   src/intake/         how files get into the app
   src/log/            writes the log file
   src/pages/          gets pictures of pages for the window
+  src/window.rs       opens the window and keeps WebView2 as quiet as it can be
   capabilities/       what the window may use
   installer/          what the installer does besides copying the app
   tauri.conf.json     the window, its security policy and the build

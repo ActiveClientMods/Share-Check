@@ -25,6 +25,12 @@ tokio = { version = "1.55.0", features = ["rt"] }
 tracing = "0.1.45"
 tracing-subscriber = "0.3.24"
 ts-rs = "12.0.1"
+# The version that Tauri uses
+webview2-com = "0.39.1"
+windows = { version = "0.101.0", features = [
+  "Win32_Globalization",
+  "Win32_System_Com",
+] }
 worker = { path = "../crates/worker" }
 
 [dev-dependencies]

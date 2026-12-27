@@ -12,6 +12,7 @@
     "windows": [
       {
         "label": "main",
+        "create": false,
         "title": "Share Check",
         "width": 1240,
         "height": 800,
