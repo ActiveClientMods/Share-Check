@@ -45,6 +45,23 @@ export interface Backend {
   chooseFiles(): Promise<void>;
 
   /**
+   * Reads files from the disk and checks them once more. The results come like all others, see
+   * `onFileChecked`.
+   *
+   * @param numbers - The numbers of the files.
+   * @returns A promise that is done when the checks are started.
+   */
+  checkAgain(numbers: readonly number[]): Promise<void>;
+
+  /**
+   * Forgets files and stops their checks. The files on the disk stay as they are.
+   *
+   * @param numbers - The numbers of the files.
+   * @returns A promise that is done when they are forgotten.
+   */
+  removeFiles(numbers: readonly number[]): Promise<void>;
+
+  /**
    * Says that the window listens now. Only then the Rust part sends files, also those from before.
    *
    * @returns A promise that is done when the Rust part knows.

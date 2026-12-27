@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { copyFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { OUTPUT } from "./paths";
 
@@ -19,6 +19,18 @@ export function writeBuiltFiles(): void {
  */
 export function builtFile(name: string): string {
   return resolve(FOLDER, name);
+}
+
+/**
+ * Copies a file from `crates/test-files` for a test, over the copy of an earlier run.
+ *
+ * @param name - The name of the file.
+ * @param copy - The name of the copy.
+ * @returns The full path of the copy.
+ */
+export function copyBuiltFile(name: string, copy: string): string {
+  copyFileSync(builtFile(name), builtFile(copy));
+  return builtFile(copy);
 }
 
 /**

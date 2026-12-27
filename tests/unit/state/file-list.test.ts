@@ -49,6 +49,17 @@ describe("Given a file that Explorer just handed over", () => {
     });
   });
 
+  describe("When it is removed and another one comes a moment later", () => {
+    test("Then the new one is selected, as nothing else is", () => {
+      const list = new FileList();
+      list.add([{ number: 0, name: "a.pdf" }], 0);
+      list.remove([0]);
+      list.add([{ number: 1, name: "b.pdf" }], 500);
+
+      expect(list.selected?.name).toBe("b.pdf");
+    });
+  });
+
   describe("When the user adds another one later", () => {
     test("Then the new one is selected", () => {
       const list = new FileList();
@@ -56,6 +67,52 @@ describe("Given a file that Explorer just handed over", () => {
       list.add([{ number: 1, name: "b.pdf" }], 2001);
 
       expect(list.selected?.name).toBe("b.pdf");
+    });
+  });
+});
+
+describe("Given a list with three files, of which the second is shown", () => {
+  /**
+   * Returns the list.
+   *
+   * @returns The list.
+   */
+  function threeFiles(): FileList {
+    const list = new FileList();
+    list.add([
+      { number: 0, name: "a.pdf" },
+      { number: 1, name: "b.pdf" },
+      { number: 2, name: "c.pdf" },
+    ]);
+    list.select(1);
+    return list;
+  }
+
+  test.each([
+    ["the shown one is removed", [1], ["a.pdf", "c.pdf"], "c.pdf"],
+    ["another one is removed", [0], ["b.pdf", "c.pdf"], "b.pdf"],
+    ["the shown one and all after it are removed", [1, 2], ["a.pdf"], "a.pdf"],
+    ["all are removed", [0, 1, 2], [], undefined],
+  ])("When %s, then the nearest one that stays is shown", (_name, removed, left, shown) => {
+    const list = threeFiles();
+
+    list.remove(removed);
+
+    expect(list.files.map((file) => file.name)).toEqual(left);
+    expect(list.selected?.name).toBe(shown);
+  });
+
+  describe("When the outcome of a removed file still arrives", () => {
+    test("Then it changes nothing", () => {
+      const list = threeFiles();
+      list.remove([1]);
+
+      list.finish(1, { status: "failure", failure: "damaged" });
+
+      expect(list.files).toEqual([
+        { number: 0, name: "a.pdf" },
+        { number: 2, name: "c.pdf" },
+      ]);
     });
   });
 });

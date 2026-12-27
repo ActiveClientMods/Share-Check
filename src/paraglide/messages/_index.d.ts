@@ -26,6 +26,22 @@ export { adviceredactionmark2 as "adviceRedactionMark" };
 /**
 * | output |
 * | --- |
+* | "Check again" |
+*
+*/
+declare const checkagain1: ((inputs?: Checkagain1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkagain1Inputs, { locale?: "en" | "de" }, {}>;
+export { checkagain1 as "checkAgain" };
+/**
+* | output |
+* | --- |
+* | "Check all again" |
+*
+*/
+declare const checkallagain2: ((inputs?: Checkallagain2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkallagain2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkallagain2 as "checkAllAgain" };
+/**
+* | output |
+* | --- |
 * | "Covered text" |
 *
 */
@@ -46,6 +62,13 @@ export const checked: ((inputs: CheckedInputs, options?: { locale?: "en" | "de" 
 */
 declare const choosefiles1: ((inputs?: Choosefiles1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Choosefiles1Inputs, { locale?: "en" | "de" }, {}>;
 export { choosefiles1 as "chooseFiles" };
+/**
+* | output |
+* | --- |
+* | "Copy" |
+*
+*/
+export const copy: ((inputs?: CopyInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<CopyInputs, { locale?: "en" | "de" }, {}>;
 /**
 * | countPlural | output |
 * | --- | --- |
@@ -123,7 +146,7 @@ export { failuredamaged1 as "failureDamaged" };
 /**
 * | output |
 * | --- |
-* | "This file needs a password. Remove the password and add the file again." |
+* | "This file needs a password. Remove the password and check the file again." |
 *
 */
 declare const failureencrypted1: ((inputs?: Failureencrypted1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failureencrypted1Inputs, { locale?: "en" | "de" }, {}>;
@@ -139,7 +162,7 @@ export { failurefolder1 as "failureFolder" };
 /**
 * | output |
 * | --- |
-* | "Another program uses this file. Close it there and add the file again." |
+* | "Another program uses this file. Close it there and check the file again." |
 *
 */
 declare const failureinuse2: ((inputs?: Failureinuse2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failureinuse2Inputs, { locale?: "en" | "de" }, {}>;
@@ -250,6 +273,14 @@ export { gapunreadablefonts2 as "gapUnreadableFonts" };
 /**
 * | output |
 * | --- |
+* | "Del" |
+*
+*/
+declare const keydelete1: ((inputs?: Keydelete1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Keydelete1Inputs, { locale?: "en" | "de" }, {}>;
+export { keydelete1 as "keyDelete" };
+/**
+* | output |
+* | --- |
 * | "PDF document" |
 *
 */
@@ -331,6 +362,30 @@ export { progressrunning1 as "progressRunning" };
 /**
 * | output |
 * | --- |
+* | "Remove all from list" |
+*
+*/
+declare const removeallfiles2: ((inputs?: Removeallfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Removeallfiles2Inputs, { locale?: "en" | "de" }, {}>;
+export { removeallfiles2 as "removeAllFiles" };
+/**
+* | output |
+* | --- |
+* | "Remove from list" |
+*
+*/
+declare const removefile1: ((inputs?: Removefile1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Removefile1Inputs, { locale?: "en" | "de" }, {}>;
+export { removefile1 as "removeFile" };
+/**
+* | output |
+* | --- |
+* | "Remove {name} from list" |
+*
+*/
+declare const removenamedfile2: ((inputs: Removenamedfile2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Removenamedfile2Inputs, { locale?: "en" | "de" }, {}>;
+export { removenamedfile2 as "removeNamedFile" };
+/**
+* | output |
+* | --- |
 * | "Share Check looks for things that are still in a PDF file although nobody sees them. It only reads the file, on this computer." |
 *
 */
@@ -371,9 +426,12 @@ export type LocalizedString = import("../runtime.js").LocalizedString;
 export type Addfiles1Inputs = {};
 export type Advicecoveredtext2Inputs = {};
 export type Adviceredactionmark2Inputs = {};
+export type Checkagain1Inputs = {};
+export type Checkallagain2Inputs = {};
 export type Checkcoveredtext2Inputs = {};
 export type CheckedInputs = { checks: NonNullable<unknown> };
 export type Choosefiles1Inputs = {};
+export type CopyInputs = {};
 export type Countfiles1Inputs = { count: NonNullable<unknown> };
 export type Countfindings1Inputs = { count: NonNullable<unknown> };
 export type Coverdarkshape2Inputs = {};
@@ -399,6 +457,7 @@ export type Gapfurtherfindings2Inputs = {};
 export type Gaphiddenlayers2Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
+export type Keydelete1Inputs = {};
 export type Kindpdf1Inputs = {};
 export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
 export type Nothingfound1Inputs = {};
@@ -409,6 +468,9 @@ export type Placeonpage2Inputs = { left: NonNullable<unknown>, top: NonNullable<
 export type Placepage1Inputs = { page: NonNullable<unknown> };
 export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
 export type Progressrunning1Inputs = { count: NonNullable<unknown> };
+export type Removeallfiles2Inputs = {};
+export type Removefile1Inputs = {};
+export type Removenamedfile2Inputs = { name: NonNullable<unknown> };
 export type Startexplanation1Inputs = {};
 export type Statechecking1Inputs = {};
 export type Statenotchecked2Inputs = {};

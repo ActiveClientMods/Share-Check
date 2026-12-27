@@ -10,6 +10,9 @@ body {
   background: var(--paper);
   color: var(--text);
   font: var(--type-body);
+  /* The window is no web page. Only what comes from a file can be selected, see FileResult */
+  cursor: default;
+  user-select: none;
 }
 
 * {
@@ -33,6 +36,7 @@ ul {
 }
 
 button {
+  cursor: pointer;
   font: var(--type-control);
 }
 

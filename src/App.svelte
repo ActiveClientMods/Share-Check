@@ -1,31 +1,99 @@
 <!-- The whole window. -->
 <script lang="ts">
+  import { tick } from "svelte";
+  import type { OpenMenu } from "./components/menu";
+  import Menu from "./components/Menu.svelte";
   import DropTarget from "./features/drop/DropTarget.svelte";
+  import { fileMenu } from "./features/files/file-menu";
   import FileListView from "./features/files/FileListView.svelte";
   import FileResult from "./features/files/FileResult.svelte";
   import OpenLog from "./features/log/OpenLog.svelte";
   import StartPage from "./features/start/StartPage.svelte";
-  import type { WindowState } from "./state/window-state";
+  import type { FileActions, WindowState } from "./state/window-state";
 
-  const { fileList, isDropTarget, chooseFiles, openLog }: WindowState = $props();
+  const { fileList, isDropTarget, actions, openLog }: WindowState = $props();
+  let menu = $state.raw<OpenMenu>();
+
+  const fileActions: FileActions = $derived({
+    ...actions,
+    remove: (numbers: readonly number[]) => void removeFiles(numbers),
+  });
+
+  /**
+   * Takes files off the list. The focus was on something that is gone now, so it moves to the file
+   * that is shown next, or to the main button of the empty window.
+   *
+   * @param numbers - The numbers of the files.
+   * @returns A promise that is done when the focus moved.
+   */
+  async function removeFiles(numbers: readonly number[]): Promise<void> {
+    actions.remove(numbers);
+    await tick();
+    document.querySelector<HTMLElement>("nav [aria-current=true], main button")?.focus();
+  }
+
+  /**
+   * Opens a menu for what was clicked, instead of the menu of the browser that shows the window.
+   *
+   * @param event - The click with the right button, or the menu key.
+   */
+  function openMenu(event: MouseEvent): void {
+    event.preventDefault();
+    const clicked = event.target instanceof Element ? event.target : document.body;
+    if (clicked.closest("[role=menu]")) return;
+    const isFile = clicked.closest("nav li, article") !== null;
+    const text = isFile ? (getSelection()?.toString() ?? "") : "";
+    const groups = fileMenu({ isFile, text }, fileList, fileActions);
+    menu = groups.length > 0 ? { groups, left: event.clientX, top: event.clientY } : undefined;
+  }
+
+  /**
+   * Checks all files again on F5 and Ctrl+R. The browser would load the window itself again, and the
+   * list would be lost.
+   *
+   * @param event - The pressed key.
+   */
+  function checkAgainWithKeys(event: KeyboardEvent): void {
+    const isRefresh = event.key === "F5" || (event.ctrlKey && event.key.toLowerCase() === "r");
+    if (!isRefresh) return;
+    event.preventDefault();
+    actions.checkAgain(fileList.files.map((file) => file.number));
+  }
 </script>
+
+<svelte:window oncontextmenu={openMenu} onkeydown={checkAgainWithKeys} />
 
 <div class="window">
   {#if fileList.selected}
     <div class="files">
-      <FileListView {fileList} {chooseFiles} />
+      <FileListView {fileList} actions={fileActions} />
       <main>
         {#key fileList.selected.number}
-          <FileResult file={fileList.selected} />
+          <FileResult
+            file={fileList.selected}
+            checkAgain={() => {
+              if (fileList.selected) actions.checkAgain([fileList.selected.number]);
+            }}
+          />
         {/key}
       </main>
     </div>
   {:else}
-    <StartPage {chooseFiles} />
+    <StartPage chooseFiles={actions.chooseFiles} />
   {/if}
   <OpenLog {openLog} />
 </div>
 <DropTarget isOver={isDropTarget} />
+{#if menu}
+  {#key menu}
+    <Menu
+      {menu}
+      onclose={() => {
+        menu = undefined;
+      }}
+    />
+  {/key}
+{/if}
 
 <style>
   .window {

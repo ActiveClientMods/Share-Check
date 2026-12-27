@@ -6,8 +6,10 @@
   "permissions": [
     "core:event:allow-listen",
     "core:event:allow-unlisten",
+    "allow-check-again",
     "allow-choose-files",
     "allow-open-log",
+    "allow-remove-files",
     "allow-window-ready",
     "allow-write-log"
   ]

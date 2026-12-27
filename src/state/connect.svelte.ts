@@ -1,6 +1,6 @@
 import type { Backend } from "../backend/backend";
 import { FileList } from "./file-list.svelte";
-import type { WindowState } from "./window-state";
+import type { FileActions, WindowState } from "./window-state";
 
 /**
  * Connects the window to the Rust part. What the window shows changes by itself from now on.
@@ -9,19 +9,31 @@ import type { WindowState } from "./window-state";
  * @returns A promise of what the window needs.
  */
 export async function connect(backend: Backend): Promise<WindowState> {
-  const props = $state({
-    fileList: new FileList(),
-    isDropTarget: false,
+  const fileList = new FileList();
+  const actions: FileActions = {
     chooseFiles: () => {
       void backend.chooseFiles();
     },
+    checkAgain: (numbers) => {
+      fileList.restart(numbers);
+      void backend.checkAgain(numbers);
+    },
+    remove: (numbers) => {
+      fileList.remove(numbers);
+      void backend.removeFiles(numbers);
+    },
+  };
+  const props = $state({
+    fileList,
+    isDropTarget: false,
+    actions,
     openLog: () => backend.openLog(),
   });
   await backend.onFilesAdded((files) => {
-    props.fileList.add(files);
+    fileList.add(files);
   });
   await backend.onFileChecked(({ number, outcome }) => {
-    props.fileList.finish(number, outcome);
+    fileList.finish(number, outcome);
   });
   await backend.onFilesOverWindow((isOver) => {
     props.isDropTarget = isOver;

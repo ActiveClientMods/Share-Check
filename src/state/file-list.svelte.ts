@@ -48,7 +48,7 @@ export class FileList {
     const isNewBatch = now - this.#lastAdded > LONGEST_GAP;
     this.#lastAdded = now;
     this.#files = [...this.#files, ...files];
-    if (isNewBatch) this.#selected = files[0]?.number ?? this.#selected;
+    if (isNewBatch || !this.selected) this.#selected = files[0]?.number ?? this.#selected;
   }
 
   /**
@@ -58,6 +58,31 @@ export class FileList {
    */
   select(number: number): void {
     this.#selected = number;
+  }
+
+  /**
+   * Notes that files are checked once more. Their old outcome no longer counts.
+   *
+   * @param numbers - The numbers of the files.
+   */
+  restart(numbers: readonly number[]): void {
+    this.#files = this.#files.map(({ number, name, ...rest }) =>
+      numbers.includes(number) ? { number, name } : { number, name, ...rest },
+    );
+  }
+
+  /**
+   * Takes files off the list. When the shown one is among them, the next one that stays is shown, or
+   * the last one.
+   *
+   * @param numbers - The numbers of the files.
+   */
+  remove(numbers: readonly number[]): void {
+    const isKept = ({ number }: ListedFile): boolean => !numbers.includes(number);
+    const shown = this.#files.findIndex((file) => file.number === this.#selected);
+    const next = this.#files.slice(shown).find(isKept) ?? this.#files.findLast(isKept);
+    this.#selected = next?.number;
+    this.#files = this.#files.filter(isKept);
   }
 
   /**

@@ -3,9 +3,12 @@
 /** @typedef {{}} Addfiles1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Checkagain1Inputs */
+/** @typedef {{}} Checkallagain2Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
+/** @typedef {{}} CopyInputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfiles1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfindings1Inputs */
 /** @typedef {{}} Coverdarkshape2Inputs */
@@ -31,6 +34,7 @@
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
+/** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
@@ -41,6 +45,9 @@
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
+/** @typedef {{}} Removeallfiles2Inputs */
+/** @typedef {{}} Removefile1Inputs */
+/** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
@@ -61,6 +68,14 @@ export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inpu
 	return /** @type {LocalizedString} */ (`The text is only marked. Apply the marks in your PDF program, then it is gone.`)
 };
 
+export const checkagain1 = /** @type {(inputs: Checkagain1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Check again`)
+};
+
+export const checkallagain2 = /** @type {(inputs: Checkallagain2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Check all again`)
+};
+
 export const checkcoveredtext2 = /** @type {(inputs: Checkcoveredtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Covered text`)
 };
@@ -71,6 +86,10 @@ export const checked = /** @type {(inputs: CheckedInputs) => LocalizedString} */
 
 export const choosefiles1 = /** @type {(inputs: Choosefiles1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Choose files`)
+};
+
+export const copy = /** @type {(inputs: CopyInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Copy`)
 };
 
 export const countfiles1 = /** @type {(inputs: Countfiles1Inputs) => LocalizedString} */ (i) => {
@@ -116,7 +135,7 @@ export const failuredamaged1 = /** @type {(inputs: Failuredamaged1Inputs) => Loc
 };
 
 export const failureencrypted1 = /** @type {(inputs: Failureencrypted1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`This file needs a password. Remove the password and add the file again.`)
+	return /** @type {LocalizedString} */ (`This file needs a password. Remove the password and check the file again.`)
 };
 
 export const failurefolder1 = /** @type {(inputs: Failurefolder1Inputs) => LocalizedString} */ () => {
@@ -124,7 +143,7 @@ export const failurefolder1 = /** @type {(inputs: Failurefolder1Inputs) => Local
 };
 
 export const failureinuse2 = /** @type {(inputs: Failureinuse2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Another program uses this file. Close it there and add the file again.`)
+	return /** @type {LocalizedString} */ (`Another program uses this file. Close it there and check the file again.`)
 };
 
 export const failureinternal1 = /** @type {(inputs: Failureinternal1Inputs) => LocalizedString} */ () => {
@@ -179,6 +198,10 @@ export const gapunreadablefonts2 = /** @type {(inputs: Gapunreadablefonts2Inputs
 	return /** @type {LocalizedString} */ (`Text in a font that can't be read`)
 };
 
+export const keydelete1 = /** @type {(inputs: Keydelete1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Del`)
+};
+
 export const kindpdf1 = /** @type {(inputs: Kindpdf1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`PDF document`)
 };
@@ -220,6 +243,18 @@ export const progressrunning1 = /** @type {(inputs: Progressrunning1Inputs) => L
 	if (countPlural === "one") return /** @type {LocalizedString} */ (`Checking ${i?.count} file`);
 	if (countPlural === "other") return /** @type {LocalizedString} */ (`Checking ${i?.count} files`);
 	return /** @type {LocalizedString} */ ("progressRunning");
+};
+
+export const removeallfiles2 = /** @type {(inputs: Removeallfiles2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Remove all from list`)
+};
+
+export const removefile1 = /** @type {(inputs: Removefile1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Remove from list`)
+};
+
+export const removenamedfile2 = /** @type {(inputs: Removenamedfile2Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Remove ${i?.name} from list`)
 };
 
 export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {

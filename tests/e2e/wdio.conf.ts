@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
   // and waits five seconds for it before each lookup of an element
   before: async () => {
     await browser.switchToWindow("main");
-    // All test files share one app. Only the window remembers the files, so this empties the list
+    // All test files share one app. Only the window shows them, so loading it again empties the list
     await browser.refresh();
   },
 

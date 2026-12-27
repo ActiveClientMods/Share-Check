@@ -5,9 +5,12 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Addfiles1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Checkagain1Inputs */
+/** @typedef {{}} Checkallagain2Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
+/** @typedef {{}} CopyInputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfiles1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfindings1Inputs */
 /** @typedef {{}} Coverdarkshape2Inputs */
@@ -33,6 +36,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
+/** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
@@ -43,6 +47,9 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
+/** @typedef {{}} Removeallfiles2Inputs */
+/** @typedef {{}} Removefile1Inputs */
+/** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
@@ -98,6 +105,36 @@ export { adviceredactionmark2 as "adviceRedactionMark" }
 /**
 * | output |
 * | --- |
+* | "Check again" |
+*
+* @param {Checkagain1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkagain1 = /** @type {((inputs?: Checkagain1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkagain1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkagain1(inputs)
+	return __en.checkagain1(inputs)
+});
+export { checkagain1 as "checkAgain" }
+/**
+* | output |
+* | --- |
+* | "Check all again" |
+*
+* @param {Checkallagain2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkallagain2 = /** @type {((inputs?: Checkallagain2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkallagain2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkallagain2(inputs)
+	return __en.checkallagain2(inputs)
+});
+export { checkallagain2 as "checkAllAgain" }
+/**
+* | output |
+* | --- |
 * | "Covered text" |
 *
 * @param {Checkcoveredtext2Inputs} inputs
@@ -139,6 +176,20 @@ const choosefiles1 = /** @type {((inputs?: Choosefiles1Inputs, options?: { local
 	return __en.choosefiles1(inputs)
 });
 export { choosefiles1 as "chooseFiles" }
+/**
+* | output |
+* | --- |
+* | "Copy" |
+*
+* @param {CopyInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const copy = /** @type {((inputs?: CopyInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<CopyInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.copy(inputs)
+	return __en.copy(inputs)
+});
 /**
 * | countPlural | output |
 * | --- | --- |
@@ -279,7 +330,7 @@ export { failuredamaged1 as "failureDamaged" }
 /**
 * | output |
 * | --- |
-* | "This file needs a password. Remove the password and add the file again." |
+* | "This file needs a password. Remove the password and check the file again." |
 *
 * @param {Failureencrypted1Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -309,7 +360,7 @@ export { failurefolder1 as "failureFolder" }
 /**
 * | output |
 * | --- |
-* | "Another program uses this file. Close it there and add the file again." |
+* | "Another program uses this file. Close it there and check the file again." |
 *
 * @param {Failureinuse2Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -518,6 +569,21 @@ export { gapunreadablefonts2 as "gapUnreadableFonts" }
 /**
 * | output |
 * | --- |
+* | "Del" |
+*
+* @param {Keydelete1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const keydelete1 = /** @type {((inputs?: Keydelete1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Keydelete1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.keydelete1(inputs)
+	return __en.keydelete1(inputs)
+});
+export { keydelete1 as "keyDelete" }
+/**
+* | output |
+* | --- |
 * | "PDF document" |
 *
 * @param {Kindpdf1Inputs} inputs
@@ -666,6 +732,51 @@ const progressrunning1 = /** @type {((inputs: Progressrunning1Inputs, options?: 
 	return __en.progressrunning1(inputs)
 });
 export { progressrunning1 as "progressRunning" }
+/**
+* | output |
+* | --- |
+* | "Remove all from list" |
+*
+* @param {Removeallfiles2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const removeallfiles2 = /** @type {((inputs?: Removeallfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Removeallfiles2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.removeallfiles2(inputs)
+	return __en.removeallfiles2(inputs)
+});
+export { removeallfiles2 as "removeAllFiles" }
+/**
+* | output |
+* | --- |
+* | "Remove from list" |
+*
+* @param {Removefile1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const removefile1 = /** @type {((inputs?: Removefile1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Removefile1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.removefile1(inputs)
+	return __en.removefile1(inputs)
+});
+export { removefile1 as "removeFile" }
+/**
+* | output |
+* | --- |
+* | "Remove {name} from list" |
+*
+* @param {Removenamedfile2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const removenamedfile2 = /** @type {((inputs: Removenamedfile2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Removenamedfile2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.removenamedfile2(inputs)
+	return __en.removenamedfile2(inputs)
+});
+export { removenamedfile2 as "removeNamedFile" }
 /**
 * | output |
 * | --- |

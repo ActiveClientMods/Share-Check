@@ -6,6 +6,7 @@
 mod added_file;
 pub mod choose;
 mod drops;
+mod kept_files;
 mod start;
 mod waiting;
 
@@ -17,7 +18,7 @@ use tracing::{error, info};
 pub use self::drops::on_window_event;
 pub use self::start::{on_first_start, on_second_start};
 
-use self::added_file::FileNumbers;
+use self::kept_files::KeptFiles;
 use self::waiting::WaitingFiles;
 use crate::checking;
 
@@ -27,8 +28,8 @@ const FILES_ADDED: &str = "files-added";
 /// What the app remembers about added files while it runs.
 #[derive(Default)]
 pub struct Intake {
-    /// Numbers the files.
-    numbers: FileNumbers,
+    /// The files in the list of the window.
+    files: KeptFiles,
     /// The files that came before the window could show them.
     waiting: WaitingFiles,
 }
@@ -40,26 +41,56 @@ pub struct Intake {
     reason = "commands get their arguments by value"
 )]
 pub fn window_ready<R: Runtime>(app: AppHandle<R>, intake: State<'_, Intake>) {
-    hand_over(&app, &intake.waiting.release());
+    hand_over(&app, intake.waiting.release());
+}
+
+/// Reads files from the disk and checks them once more.
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "commands get their arguments by value"
+)]
+pub fn check_again<R: Runtime>(app: AppHandle<R>, numbers: Vec<u32>) {
+    info!(count = numbers.len(), "Files are checked again");
+    start_checks(&app, numbers);
+}
+
+/// Forgets files that the user removed from the list. The files on the disk stay as they are.
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "commands get their arguments by value"
+)]
+pub fn remove_files(intake: State<'_, Intake>, numbers: Vec<u32>) {
+    intake.files.remove(&numbers);
+    info!(count = numbers.len(), "Files were removed from the list");
 }
 
 /// Adds files, or keeps them until the window can show them.
 fn add<R: Runtime>(app: &AppHandle<R>, paths: Vec<PathBuf>) {
     let paths = app.state::<Intake>().waiting.pass_or_keep(paths);
-    hand_over(app, &paths);
+    hand_over(app, paths);
 }
 
 /// Tells the window about files and starts their checks.
-fn hand_over<R: Runtime>(app: &AppHandle<R>, paths: &[PathBuf]) {
+fn hand_over<R: Runtime>(app: &AppHandle<R>, paths: Vec<PathBuf>) {
     if paths.is_empty() {
         return;
     }
-    let files = app.state::<Intake>().numbers.add(paths);
+    let files = app.state::<Intake>().files.add(paths);
     info!(count = files.len(), "Files were added");
     if let Err(cause) = app.emit(FILES_ADDED, &files) {
         error!(%cause, "Could not tell the window about added files");
     }
-    for (file, path) in files.iter().zip(paths) {
-        checking::start(app.clone(), file.number, path.clone());
+    start_checks(app, files.into_iter().map(|file| file.number));
+}
+
+/// Starts the checks of the files with these numbers.
+fn start_checks<R: Runtime>(app: &AppHandle<R>, numbers: impl IntoIterator<Item = u32>) {
+    let intake = app.state::<Intake>();
+    for number in numbers {
+        intake
+            .files
+            .check(number, |path| checking::start(app.clone(), number, path));
     }
 }

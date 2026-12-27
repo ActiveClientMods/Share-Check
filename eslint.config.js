@@ -86,6 +86,8 @@ export default defineConfig(
   {
     files: ["**/*.svelte", "**/*.svelte.ts"],
     languageOptions: { parserOptions: { parser: tseslint.parser, svelteConfig } },
+    // TypeScript checks this and knows what the browser has, as in the other files
+    rules: { "no-undef": "off" },
   },
   { files: ["**/*.js"], extends: [js.configs.recommended] },
 );
