@@ -1,0 +1,295 @@
+type __ParaglideMessageMetadata<Inputs, Options, Markup extends import("../runtime.js").MessageMarkupSchema> = import("../runtime.js").MessageMetadata<Inputs, Options, Markup>;
+/**
+* | output |
+* | --- |
+* | "Covered text" |
+*
+*/
+declare const checkcoveredtext2: ((inputs?: Checkcoveredtext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkcoveredtext2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkcoveredtext2 as "checkCoveredText" };
+/**
+* | output |
+* | --- |
+* | "Checked: {checks}" |
+*
+*/
+export const checked: ((inputs: CheckedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<CheckedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Checking." |
+*
+*/
+export const checking: ((inputs?: CheckingInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<CheckingInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Text under a dark bar" |
+*
+*/
+declare const coverdarkshape2: ((inputs?: Coverdarkshape2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Coverdarkshape2Inputs, { locale?: "en" | "de" }, {}>;
+export { coverdarkshape2 as "coverDarkShape" };
+/**
+* | output |
+* | --- |
+* | "Text under an image" |
+*
+*/
+declare const coverimage1: ((inputs?: Coverimage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Coverimage1Inputs, { locale?: "en" | "de" }, {}>;
+export { coverimage1 as "coverImage" };
+/**
+* | output |
+* | --- |
+* | "Text under a light shape" |
+*
+*/
+declare const coverlightshape2: ((inputs?: Coverlightshape2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Coverlightshape2Inputs, { locale?: "en" | "de" }, {}>;
+export { coverlightshape2 as "coverLightShape" };
+/**
+* | output |
+* | --- |
+* | "Text that is marked for removal but still there" |
+*
+*/
+declare const coverredactionmark2: ((inputs?: Coverredactionmark2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Coverredactionmark2Inputs, { locale?: "en" | "de" }, {}>;
+export { coverredactionmark2 as "coverRedactionMark" };
+/**
+* | output |
+* | --- |
+* | "Text in the colour of its background" |
+*
+*/
+declare const coversamecolor2: ((inputs?: Coversamecolor2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Coversamecolor2Inputs, { locale?: "en" | "de" }, {}>;
+export { coversamecolor2 as "coverSameColor" };
+/**
+* | output |
+* | --- |
+* | "Drop files here." |
+*
+*/
+declare const drophere1: ((inputs?: Drophere1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Drophere1Inputs, { locale?: "en" | "de" }, {}>;
+export { drophere1 as "dropHere" };
+/**
+* | output |
+* | --- |
+* | "This file is damaged, so nothing in it was checked. Ask for a new copy." |
+*
+*/
+declare const failuredamaged1: ((inputs?: Failuredamaged1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failuredamaged1Inputs, { locale?: "en" | "de" }, {}>;
+export { failuredamaged1 as "failureDamaged" };
+/**
+* | output |
+* | --- |
+* | "This file needs a password. Remove the password and add the file again." |
+*
+*/
+declare const failureencrypted1: ((inputs?: Failureencrypted1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failureencrypted1Inputs, { locale?: "en" | "de" }, {}>;
+export { failureencrypted1 as "failureEncrypted" };
+/**
+* | output |
+* | --- |
+* | "This is a folder. Open it and add the files in it." |
+*
+*/
+declare const failurefolder1: ((inputs?: Failurefolder1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failurefolder1Inputs, { locale?: "en" | "de" }, {}>;
+export { failurefolder1 as "failureFolder" };
+/**
+* | output |
+* | --- |
+* | "Another program uses this file. Close it there and add the file again." |
+*
+*/
+declare const failureinuse2: ((inputs?: Failureinuse2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failureinuse2Inputs, { locale?: "en" | "de" }, {}>;
+export { failureinuse2 as "failureInUse" };
+/**
+* | output |
+* | --- |
+* | "Share Check made a mistake with this file, so its check is not complete." |
+*
+*/
+declare const failureinternal1: ((inputs?: Failureinternal1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failureinternal1Inputs, { locale?: "en" | "de" }, {}>;
+export { failureinternal1 as "failureInternal" };
+/**
+* | output |
+* | --- |
+* | "You may not open this file. Ask its owner for access, or copy it to a folder of your own." |
+*
+*/
+declare const failurenoaccess2: ((inputs?: Failurenoaccess2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failurenoaccess2Inputs, { locale?: "en" | "de" }, {}>;
+export { failurenoaccess2 as "failureNoAccess" };
+/**
+* | output |
+* | --- |
+* | "This file is no longer there. Check where it is and add it again." |
+*
+*/
+declare const failurenotfound2: ((inputs?: Failurenotfound2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failurenotfound2Inputs, { locale?: "en" | "de" }, {}>;
+export { failurenotfound2 as "failureNotFound" };
+/**
+* | output |
+* | --- |
+* | "The check stopped before its end, so this file is not checked. It may be damaged or need too much memory." |
+*
+*/
+declare const failurestopped1: ((inputs?: Failurestopped1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failurestopped1Inputs, { locale?: "en" | "de" }, {}>;
+export { failurestopped1 as "failureStopped" };
+/**
+* | output |
+* | --- |
+* | "The check took longer than a minute and was stopped, so this file is not checked." |
+*
+*/
+declare const failuretimedout2: ((inputs?: Failuretimedout2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failuretimedout2Inputs, { locale?: "en" | "de" }, {}>;
+export { failuretimedout2 as "failureTimedOut" };
+/**
+* | output |
+* | --- |
+* | "This file is larger than 500 MB, so it was not checked." |
+*
+*/
+declare const failuretoolarge2: ((inputs?: Failuretoolarge2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failuretoolarge2Inputs, { locale?: "en" | "de" }, {}>;
+export { failuretoolarge2 as "failureTooLarge" };
+/**
+* | output |
+* | --- |
+* | "Windows could not read this file. Copy it to this computer and add the copy." |
+*
+*/
+declare const failureunreadable1: ((inputs?: Failureunreadable1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failureunreadable1Inputs, { locale?: "en" | "de" }, {}>;
+export { failureunreadable1 as "failureUnreadable" };
+/**
+* | output |
+* | --- |
+* | "Share Check can't check files of this kind." |
+*
+*/
+declare const failureunsupported1: ((inputs?: Failureunsupported1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Failureunsupported1Inputs, { locale?: "en" | "de" }, {}>;
+export { failureunsupported1 as "failureUnsupported" };
+/**
+* | output |
+* | --- |
+* | "Files" |
+*
+*/
+export const files: ((inputs?: FilesInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<FilesInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "{problem}, page {page}, {left} mm from the left, {top} mm from the top" |
+*
+*/
+declare const findingonpage2: ((inputs: Findingonpage2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Findingonpage2Inputs, { locale?: "en" | "de" }, {}>;
+export { findingonpage2 as "findingOnPage" };
+/**
+* | output |
+* | --- |
+* | "Findings" |
+*
+*/
+export const findings: ((inputs?: FindingsInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<FindingsInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "More findings than the 1000 that are shown" |
+*
+*/
+declare const gapfurtherfindings2: ((inputs?: Gapfurtherfindings2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapfurtherfindings2Inputs, { locale?: "en" | "de" }, {}>;
+export { gapfurtherfindings2 as "gapFurtherFindings" };
+/**
+* | output |
+* | --- |
+* | "Hidden layers" |
+*
+*/
+declare const gaphiddenlayers2: ((inputs?: Gaphiddenlayers2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gaphiddenlayers2Inputs, { locale?: "en" | "de" }, {}>;
+export { gaphiddenlayers2 as "gapHiddenLayers" };
+/**
+* | output |
+* | --- |
+* | "Text in images" |
+*
+*/
+declare const gaptextinimages3: ((inputs?: Gaptextinimages3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gaptextinimages3Inputs, { locale?: "en" | "de" }, {}>;
+export { gaptextinimages3 as "gapTextInImages" };
+/**
+* | output |
+* | --- |
+* | "Text in a font that can't be read" |
+*
+*/
+declare const gapunreadablefonts2: ((inputs?: Gapunreadablefonts2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapunreadablefonts2Inputs, { locale?: "en" | "de" }, {}>;
+export { gapunreadablefonts2 as "gapUnreadableFonts" };
+/**
+* | output |
+* | --- |
+* | "Not checked: {gaps}" |
+*
+*/
+declare const notchecked1: ((inputs: Notchecked1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Notchecked1Inputs, { locale?: "en" | "de" }, {}>;
+export { notchecked1 as "notChecked" };
+/**
+* | output |
+* | --- |
+* | "Nothing found in what was checked." |
+*
+*/
+declare const nothingfound1: ((inputs?: Nothingfound1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Nothingfound1Inputs, { locale?: "en" | "de" }, {}>;
+export { nothingfound1 as "nothingFound" };
+/**
+* | output |
+* | --- |
+* | "Open log" |
+*
+*/
+declare const openlog1: ((inputs?: Openlog1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Openlog1Inputs, { locale?: "en" | "de" }, {}>;
+export { openlog1 as "openLog" };
+/**
+* | output |
+* | --- |
+* | "The log could not be opened." |
+*
+*/
+declare const openlogfailed2: ((inputs?: Openlogfailed2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Openlogfailed2Inputs, { locale?: "en" | "de" }, {}>;
+export { openlogfailed2 as "openLogFailed" };
+/**
+* | output |
+* | --- |
+* | "Shows what a file would reveal before you send it." |
+*
+*/
+export const summary: ((inputs?: SummaryInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<SummaryInputs, { locale?: "en" | "de" }, {}>;
+export type LocalizedString = import("../runtime.js").LocalizedString;
+export type Checkcoveredtext2Inputs = {};
+export type CheckedInputs = { checks: NonNullable<unknown> };
+export type CheckingInputs = {};
+export type Coverdarkshape2Inputs = {};
+export type Coverimage1Inputs = {};
+export type Coverlightshape2Inputs = {};
+export type Coverredactionmark2Inputs = {};
+export type Coversamecolor2Inputs = {};
+export type Drophere1Inputs = {};
+export type Failuredamaged1Inputs = {};
+export type Failureencrypted1Inputs = {};
+export type Failurefolder1Inputs = {};
+export type Failureinuse2Inputs = {};
+export type Failureinternal1Inputs = {};
+export type Failurenoaccess2Inputs = {};
+export type Failurenotfound2Inputs = {};
+export type Failurestopped1Inputs = {};
+export type Failuretimedout2Inputs = {};
+export type Failuretoolarge2Inputs = {};
+export type Failureunreadable1Inputs = {};
+export type Failureunsupported1Inputs = {};
+export type FilesInputs = {};
+export type Findingonpage2Inputs = { problem: NonNullable<unknown>, page: NonNullable<unknown>, left: NonNullable<unknown>, top: NonNullable<unknown> };
+export type FindingsInputs = {};
+export type Gapfurtherfindings2Inputs = {};
+export type Gaphiddenlayers2Inputs = {};
+export type Gaptextinimages3Inputs = {};
+export type Gapunreadablefonts2Inputs = {};
+export type Notchecked1Inputs = { gaps: NonNullable<unknown> };
+export type Nothingfound1Inputs = {};
+export type Openlog1Inputs = {};
+export type Openlogfailed2Inputs = {};
+export type SummaryInputs = {};
+export {};

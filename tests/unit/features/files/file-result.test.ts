@@ -1,6 +1,13 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, test } from "bun:test";
 import { render } from "@testing-library/svelte";
 import FileResult from "../../../../src/features/files/FileResult.svelte";
+import { getLocale, overwriteGetLocale } from "../../../../src/paraglide/runtime";
+
+const usualLocale = getLocale;
+
+afterEach(() => {
+  overwriteGetLocale(usualLocale);
+});
 
 describe("Given a file that was added", () => {
   describe("When its check still runs", () => {
@@ -19,6 +26,18 @@ describe("Given a file that was added", () => {
       });
 
       expect(getByText(/damaged, so nothing in it was checked/)).toBeTruthy();
+    });
+  });
+
+  describe("When it needs a password and Windows is German", () => {
+    test("Then it says so in German", () => {
+      overwriteGetLocale(() => "de");
+
+      const { getByText } = render(FileResult, {
+        file: { number: 0, name: "Angebot.pdf", outcome: { status: "failure", failure: "encrypted" } },
+      });
+
+      expect(getByText(/mit einem Passwort geschützt/)).toBeTruthy();
     });
   });
 });

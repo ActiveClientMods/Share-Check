@@ -3,6 +3,7 @@
   import PageHeading from "./components/PageHeading.svelte";
   import FileResult from "./features/files/FileResult.svelte";
   import OpenLog from "./features/log/OpenLog.svelte";
+  import { m } from "./paraglide/messages";
   import type { FileList } from "./state/file-list.svelte";
 
   /** What the window shows. */
@@ -17,15 +18,15 @@
 </script>
 
 <main>
-  <PageHeading title="Share Check" summary="Shows what a file would reveal before you send it." />
+  <PageHeading title="Share Check" summary={m.summary()} />
   {#if fileList.files.length > 0}
-    <ul aria-label="Files">
+    <ul aria-label={m.files()}>
       {#each fileList.files as file (file.number)}
         <li><FileResult {file} /></li>
       {/each}
     </ul>
   {:else}
-    <p>Drop files here.</p>
+    <p>{m.dropHere()}</p>
   {/if}
   <OpenLog {openLog} />
 </main>

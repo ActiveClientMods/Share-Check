@@ -3,5 +3,8 @@ target/
 tests/out/
 src-tauri/gen/
 src/backend/generated/
+src/paraglide/
 bun.lock
 *.md
+project.inlang/.meta.json
+project.inlang/.lix/

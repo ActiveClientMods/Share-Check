@@ -1,0 +1,43 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "summary": "Shows what a file would reveal before you send it.",
+  "dropHere": "Drop files here.",
+  "files": "Files",
+  "checking": "Checking.",
+
+  "findings": "Findings",
+  "nothingFound": "Nothing found in what was checked.",
+  "checked": "Checked: {checks}",
+  "notChecked": "Not checked: {gaps}",
+  "findingOnPage": "{problem}, page {page}, {left} mm from the left, {top} mm from the top",
+
+  "checkCoveredText": "Covered text",
+
+  "gapTextInImages": "Text in images",
+  "gapHiddenLayers": "Hidden layers",
+  "gapUnreadableFonts": "Text in a font that can't be read",
+  "gapFurtherFindings": "More findings than the 1000 that are shown",
+
+  "coverDarkShape": "Text under a dark bar",
+  "coverLightShape": "Text under a light shape",
+  "coverImage": "Text under an image",
+  "coverSameColor": "Text in the colour of its background",
+  "coverRedactionMark": "Text that is marked for removal but still there",
+
+  "failureNotFound": "This file is no longer there. Check where it is and add it again.",
+  "failureNoAccess": "You may not open this file. Ask its owner for access, or copy it to a folder of your own.",
+  "failureInUse": "Another program uses this file. Close it there and add the file again.",
+  "failureUnreadable": "Windows could not read this file. Copy it to this computer and add the copy.",
+  "failureFolder": "This is a folder. Open it and add the files in it.",
+  "failureTooLarge": "This file is larger than 500 MB, so it was not checked.",
+  "failureUnsupported": "Share Check can't check files of this kind.",
+  "failureEncrypted": "This file needs a password. Remove the password and add the file again.",
+  "failureDamaged": "This file is damaged, so nothing in it was checked. Ask for a new copy.",
+  "failureTimedOut": "The check took longer than a minute and was stopped, so this file is not checked.",
+  "failureStopped": "The check stopped before its end, so this file is not checked. It may be damaged or need too much memory.",
+  "failureInternal": "Share Check made a mistake with this file, so its check is not complete.",
+
+  "openLog": "Open log",
+  "openLogFailed": "The log could not be opened."
+}
