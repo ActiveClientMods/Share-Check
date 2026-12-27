@@ -4,7 +4,7 @@
 
 - Windows 11 with the Microsoft C++ build tools
 - [Bun](https://bun.sh) 1.5
-- [Node](https://nodejs.org) 26 for the end-to-end tests, as WebdriverIO doesn't run on Bun
+- [Node](https://nodejs.org) 26 for the end-to-end tests and for compiling the messages. WebdriverIO doesn't run on Bun, and the message compiler isn't reliable on it
 - [Rust](https://rustup.rs). `rustup` installs the version in `rust-toolchain.toml` on the first build
 
 `bun install` installs the tools and sets up the commit hooks.
@@ -19,8 +19,12 @@ src/                  the window, in Svelte. It only shows results
   components/         parts of the interface that know nothing about files
   features/           what the user sees and does, one folder each
   log/                sends what the window logs to the log file
+  paraglide/          the compiled messages, made by `bun run i18n`
   state/              what the window knows, in classes with runes
-  styles/             style sheets
+  styles/             tokens.css with all colours, sizes and times, and base.css for plain elements
+messages/             the texts of the window, one file per language
+project.inlang/       names the languages
+scripts/              compiles the messages
 crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
@@ -47,6 +51,7 @@ tests/installer/      the test of the finished installer
 | --- | --- |
 | `bun run dev` | Starts the app and reloads it after changes |
 | `bun run build` | Builds the app into `target/release` and its installer into `target/release/bundle/nsis` |
+| `bun run i18n` | Compiles `messages` into `src/paraglide`. The result is committed |
 | `bun run lint` | Checks types, ESLint rules and formatting |
 | `bun run lint:rust` | Checks the formatting of Rust code and runs Clippy |
 | `bun run format` | Formats all code and fixes what ESLint can |
@@ -59,6 +64,12 @@ TypeScript stays on version 6 until `typescript-eslint` supports version 7.
 ## Comments
 
 Every class, type, function, method and field has a comment that says what it does, also private ones. ESLint and Clippy check this.
+
+## Texts and design
+
+Every text of the window is in `messages/en.json` and `messages/de.json`, in the same order. Run `bun run i18n` after a change. The window has the language of Windows, or English when there is no translation.
+
+[Design](../DESIGN.md) describes how the window looks and why. Components only use the tokens in `src/styles/tokens.css`.
 
 ## Test files
 

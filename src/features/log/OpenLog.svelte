@@ -1,5 +1,7 @@
 <!-- Opens the log file, for example to send it with a question. -->
 <script lang="ts">
+  import { m } from "../../paraglide/messages";
+
   /** What it needs. */
   interface Props {
     /** Opens the log file and says whether that worked. */
@@ -15,7 +17,7 @@
   }
 </script>
 
-<button type="button" onclick={open}>Open log</button>
+<button type="button" onclick={open}>{m.openLog()}</button>
 {#if hasFailed}
-  <p role="alert">The log could not be opened.</p>
+  <p role="alert">{m.openLogFailed()}</p>
 {/if}

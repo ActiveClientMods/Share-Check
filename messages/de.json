@@ -1,0 +1,43 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "summary": "Zeigt, was eine Datei verraten würde, bevor sie verschickt wird.",
+  "dropHere": "Dateien hier ablegen.",
+  "files": "Dateien",
+  "checking": "Wird geprüft.",
+
+  "findings": "Funde",
+  "nothingFound": "In dem, was geprüft wurde, wurde nichts gefunden.",
+  "checked": "Geprüft: {checks}",
+  "notChecked": "Nicht geprüft: {gaps}",
+  "findingOnPage": "{problem}, Seite {page}, {left} mm von links, {top} mm von oben",
+
+  "checkCoveredText": "Verdeckter Text",
+
+  "gapTextInImages": "Text in Bildern",
+  "gapHiddenLayers": "Ausgeblendete Ebenen",
+  "gapUnreadableFonts": "Text in einer Schrift, die nicht lesbar ist",
+  "gapFurtherFindings": "Weitere Funde nach den 1000, die angezeigt werden",
+
+  "coverDarkShape": "Text unter einem dunklen Balken",
+  "coverLightShape": "Text unter einer hellen Fläche",
+  "coverImage": "Text unter einem Bild",
+  "coverSameColor": "Text in der Farbe seines Hintergrunds",
+  "coverRedactionMark": "Text, der zum Schwärzen markiert, aber noch da ist",
+
+  "failureNotFound": "Diese Datei ist nicht mehr da. Nachsehen, wo sie liegt, und sie erneut hinzufügen.",
+  "failureNoAccess": "Für diese Datei fehlt die Berechtigung. Beim Besitzer nachfragen oder sie in einen eigenen Ordner kopieren.",
+  "failureInUse": "Ein anderes Programm verwendet diese Datei. Dort schließen und die Datei erneut hinzufügen.",
+  "failureUnreadable": "Windows konnte diese Datei nicht lesen. Auf diesen Computer kopieren und die Kopie hinzufügen.",
+  "failureFolder": "Das ist ein Ordner. Öffnen und die Dateien darin hinzufügen.",
+  "failureTooLarge": "Diese Datei ist größer als 500 MB und wurde deshalb nicht geprüft.",
+  "failureUnsupported": "Share Check kann Dateien dieser Art nicht prüfen.",
+  "failureEncrypted": "Diese Datei ist mit einem Passwort geschützt. Das Passwort entfernen und die Datei erneut hinzufügen.",
+  "failureDamaged": "Diese Datei ist beschädigt, deshalb wurde nichts darin geprüft. Um eine neue Kopie bitten.",
+  "failureTimedOut": "Die Prüfung dauerte länger als eine Minute und wurde beendet. Diese Datei ist nicht geprüft.",
+  "failureStopped": "Die Prüfung brach vorzeitig ab. Diese Datei ist nicht geprüft. Vielleicht ist sie beschädigt oder braucht zu viel Speicher.",
+  "failureInternal": "Share Check hat bei dieser Datei einen Fehler gemacht. Ihre Prüfung ist nicht vollständig.",
+
+  "openLog": "Protokoll öffnen",
+  "openLogFailed": "Das Protokoll konnte nicht geöffnet werden."
+}

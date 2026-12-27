@@ -1,0 +1,72 @@
+/*
+ * Every colour, size, distance and time of the interface. Components use only these, see DESIGN.md.
+ * A pair of colours holds the light one first. tests/unit/styles checks their contrast.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --paper: light-dark(oklch(99.4% 0.002 215), oklch(19% 0.006 215));
+  --side: light-dark(oklch(96.8% 0.004 215), oklch(22.5% 0.007 215));
+  --raised: light-dark(oklch(100% 0 0), oklch(26% 0.008 215));
+  --hover: light-dark(oklch(94.4% 0.006 215), oklch(27% 0.009 215));
+  --selected: light-dark(oklch(92.5% 0.022 210), oklch(32% 0.035 210));
+
+  /* Lines */
+  --rule: light-dark(oklch(89% 0.006 215), oklch(32% 0.009 215));
+  --control-rule: light-dark(oklch(62% 0.012 215), oklch(56% 0.014 215));
+
+  /* Text */
+  --text: light-dark(oklch(24% 0.012 215), oklch(93% 0.005 215));
+  --text-muted: light-dark(oklch(46% 0.014 215), oklch(74% 0.011 215));
+
+  /* The one ink, for what can be done and what is chosen */
+  --action: light-dark(oklch(43% 0.075 215), oklch(79% 0.085 205));
+  --action-hover: light-dark(oklch(37% 0.066 215), oklch(85% 0.075 205));
+  --on-action: light-dark(oklch(99% 0.004 215), oklch(20% 0.02 215));
+
+  /* States, always with an icon and a word */
+  --danger: light-dark(oklch(47% 0.165 27), oklch(77% 0.125 25));
+  --warning: light-dark(oklch(46% 0.1 65), oklch(81% 0.115 80));
+  --info: light-dark(oklch(45% 0.09 250), oklch(79% 0.08 245));
+
+  /* Type */
+  --family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --family-file: "Cascadia Mono", Consolas, monospace;
+  --type-small: 400 0.75rem/1rem var(--family);
+  --type-body: 400 0.875rem/1.25rem var(--family);
+  --type-control: 600 0.875rem/1.25rem var(--family);
+  --type-heading: 600 1rem/1.375rem var(--family);
+  --type-title: 600 1.375rem/1.75rem var(--family);
+  --type-file: 400 0.8125rem/1.25rem var(--family-file);
+
+  /* Distances */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Corners. An inner corner is the outer one minus the distance between them, but at least 4px */
+  --radius-inner: 4px;
+  --radius: 8px;
+
+  /* Only below things that float */
+  --shadow: 0 8px 24px light-dark(oklch(24% 0.012 215 / 0.16), oklch(0% 0 0 / 0.5));
+
+  /* Motion */
+  --fast: 120ms;
+  --medium: 180ms;
+  --slow: 240ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --medium: 0ms;
+    --slow: 0ms;
+  }
+}

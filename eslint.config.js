@@ -18,6 +18,7 @@ export default defineConfig(
       "tests/out/",
       "src-tauri/gen/",
       "src/backend/generated/",
+      "src/paraglide/",
       ".claude/",
     ],
   },
