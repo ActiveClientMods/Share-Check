@@ -1,7 +1,7 @@
 //! Reads files from the disk.
 
 use std::fs::{self, File};
-use std::io::Read;
+use std::io::{Cursor, Read};
 use std::path::Path;
 
 use crate::error::CheckError;
@@ -16,6 +16,22 @@ const LARGEST_FILE: u64 = 500 * 1024 * 1024;
 /// Fails when Windows can't read it, it is a folder or it is too large.
 pub fn read_file(path: &Path) -> Result<Vec<u8>, CheckError> {
     read_up_to(path, LARGEST_FILE)
+}
+
+/// Returns the first `length` bytes of the file at `path`, and all of its content to read it bit by bit.
+///
+/// # Errors
+///
+/// Fails when Windows can't read it or it is a folder.
+pub fn open_file(path: &Path, length: usize) -> Result<(Vec<u8>, impl Read), CheckError> {
+    if fs::metadata(path)?.is_dir() {
+        return Err(CheckError::Folder);
+    }
+    let mut file = File::open(path)?;
+    let mut start = Vec::new();
+    file.by_ref().take(length as u64).read_to_end(&mut start)?;
+    let content = Cursor::new(start.clone()).chain(file);
+    Ok((start, content))
 }
 
 /// Returns the content of the file at `path` if it has at most `limit` bytes.

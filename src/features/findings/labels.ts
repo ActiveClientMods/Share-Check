@@ -4,6 +4,8 @@ import type { Cover } from "../../backend/generated/Cover";
 import type { FileKind } from "../../backend/generated/FileKind";
 import type { Gap } from "../../backend/generated/Gap";
 import type { PropertyName } from "../../backend/generated/PropertyName";
+import type { RequestPart } from "../../backend/generated/RequestPart";
+import type { SecretKind } from "../../backend/generated/SecretKind";
 import type { TextPart } from "../../backend/generated/TextPart";
 import { m } from "../../paraglide/messages";
 
@@ -13,6 +15,8 @@ export const FILE_KINDS: Readonly<Record<FileKind, () => string>> = {
   word: m.kindWord,
   excel: m.kindExcel,
   image: m.kindImage,
+  webRequests: m.kindWebRequests,
+  text: m.kindText,
 };
 
 /** Says what each check looks for. */
@@ -27,6 +31,7 @@ export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   comments: m.checkComments,
   attachedFiles: m.checkAttachedFiles,
   properties: m.checkProperties,
+  secrets: m.checkSecrets,
 };
 
 /** Says what was not checked. */
@@ -40,17 +45,21 @@ export const GAPS: Readonly<Record<Gap, () => string>> = {
   preview: m.gapPreview,
   makerNotes: m.gapMakerNotes,
   pressData: m.gapPressData,
+  personalData: m.gapPersonalData,
+  encodedContent: m.gapEncodedContent,
   unreadableFonts: m.gapUnreadableFonts,
   unreadableProperties: m.gapUnreadableProperties,
   furtherFindings: m.gapFurtherFindings,
 };
 
-/** Says how to remove the properties of each kind of file. */
+/** Says how to remove the properties of each kind of file. Texts have none. */
 export const PROPERTY_ADVICE: Readonly<Record<FileKind, () => string>> = {
   pdf: m.adviceProperties,
   word: m.adviceOfficeProperties,
   excel: m.adviceOfficeProperties,
   image: m.advicePhotoProperties,
+  webRequests: m.adviceProperties,
+  text: m.adviceProperties,
 };
 
 /** Says what a tracked change did, and what to do about it. */
@@ -76,6 +85,25 @@ export const TEXT_PARTS: Readonly<Record<TextPart, (place: { number: number }) =
   footer: m.placeFooter,
   footnotes: m.placeFootnotes,
   endnotes: m.placeEndnotes,
+};
+
+/** Says in which part of a web request something is. */
+export const REQUEST_PARTS: Readonly<Record<RequestPart, () => string>> = {
+  address: m.partAddress,
+  requestHeaders: m.partRequestHeaders,
+  requestBody: m.partRequestBody,
+  responseHeaders: m.partResponseHeaders,
+  responseBody: m.partResponseBody,
+  messages: m.partMessages,
+};
+
+/** Says what a secret is for, and what to do about it. */
+export const SECRETS: Readonly<Record<SecretKind, () => { title: string; advice: string }>> = {
+  privateKey: () => ({ title: m.titlePrivateKeys(), advice: m.advicePrivateKeys() }),
+  password: () => ({ title: m.titlePasswords(), advice: m.advicePasswords() }),
+  authorization: () => ({ title: m.titleAuthorization(), advice: m.adviceAuthorization() }),
+  token: () => ({ title: m.titleTokens(), advice: m.adviceTokens() }),
+  cookie: () => ({ title: m.titleCookies(), advice: m.adviceCookies() }),
 };
 
 /** Names the properties that have the same meaning in every document. */

@@ -3,7 +3,7 @@ import type { Finding } from "../../backend/generated/Finding";
 import type { Report } from "../../backend/generated/Report";
 import type { Severity } from "../../backend/generated/Severity";
 import { m } from "../../paraglide/messages";
-import { CHANGES, COVERS, PROPERTY_ADVICE, propertyLabel } from "./labels";
+import { CHANGES, COVERS, PROPERTY_ADVICE, propertyLabel, SECRETS } from "./labels";
 
 /** Findings with the same problem. */
 export interface FindingGroup {
@@ -52,6 +52,8 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
       return { title: m.titleComments(), advice: m.adviceComments() };
     case "attachedFile":
       return { title: m.titleAttachedFiles(), advice: m.adviceAttachedFiles() };
+    case "secret":
+      return SECRETS[finding.secret]();
     case "property":
       return {
         title: m.titleProperties(),
@@ -64,7 +66,7 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
  * Returns what the file would reveal.
  *
  * @param finding - The finding.
- * @returns A text from the file, or a few words when it has none.
+ * @returns A text from the file, or a few words when it has none. Secrets are masked.
  */
 export function revealedText(finding: Finding): string {
   switch (finding.kind) {
@@ -72,6 +74,8 @@ export function revealedText(finding: Finding): string {
       return finding.name ?? m.unnamedFile();
     case "property":
       return finding.value;
+    case "secret":
+      return finding.masked;
     case "hiddenSheet":
       return finding.text ?? m.emptySheet();
     case "externalLink":

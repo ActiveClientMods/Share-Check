@@ -29,6 +29,10 @@ crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
   src/pdf/            the checks of PDF files, and pictures of their pages
+  src/office/         what Word and Excel files have in common
+  src/word/, excel/   the checks of these files
+  src/photo/          the checks of photos
+  src/secrets/        finds secrets in logs, other texts and recorded web requests
 crates/worker/        reads each file in a process of its own, with limits
 crates/test-files/    builds the files that the tests check
 src-tauri/            the app, in Rust
@@ -85,6 +89,23 @@ Every text of the window is in `messages/en.json` and `messages/de.json`, in the
 - A letter in the colour of its background counts as covered too. This finds black text on a black marker.
 - An image of almost the whole page is a scan. The invisible text of a scan comes from text recognition and is only reported under a bar.
 - When it isn't known what is behind a letter, for example an image or a gradient, nothing is reported.
+
+## How secrets are found and kept
+
+`crates/checks/src/secrets` reads texts in blocks of 1 MB, so a log can be of any size. Blocks overlap, so no secret is cut in two. Recorded web requests (HAR) are read one request at a time.
+
+Four searches run over each block. When two find the same place, the first one counts:
+
+1. Private keys
+2. The headers `Authorization`, `Cookie` and `Set-Cookie`
+3. Tokens that can be told by how they look, see `FORMATS` in `formats.rs`
+4. Values with a name in front of them, such as `password=`
+
+False alarms are bugs. `value.rs` says what is no secret: placeholders, words in a sentence, and types and names in program code. Pages and programs in recorded web requests are only searched for private keys and known tokens. A new rule needs an example in `crates/checks/tests/secrets.rs`.
+
+A report never holds a secret, only its masked text and its number. The worker sends the secrets beside the report, the app keeps them until the file is checked again or removed, and the window gets a single one through `reveal_secret` when the user asks for it.
+
+Tokens in tests are put together while they run, see `token` in `crates/test-files/src/text.rs`. GitHub would take whole ones for real and refuse the push.
 
 ## Commits and CI
 

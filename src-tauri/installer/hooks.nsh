@@ -11,6 +11,9 @@
   !insertmacro ${Action} ".jpg"
   !insertmacro ${Action} ".jpeg"
   !insertmacro ${Action} ".png"
+  !insertmacro ${Action} ".har"
+  !insertmacro ${Action} ".log"
+  !insertmacro ${Action} ".txt"
 !macroend
 
 !define EXPLORER_ENTRY "Software\Classes\SystemFileAssociations"

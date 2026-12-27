@@ -65,6 +65,20 @@ mod given_good_workers {
     }
 
     #[tokio::test]
+    async fn when_a_log_has_a_secret_then_it_arrives_beside_the_report() {
+        let folder = tempdir().unwrap();
+        let path = folder.path().join("server.log");
+        fs::write(&path, "password=hunter2").unwrap();
+
+        let outcome = Workers::new(PROGRAM.into(), SMALL).check(&path).await;
+
+        let Outcome::Report { report } = outcome else {
+            panic!("got {outcome:?}");
+        };
+        assert_eq!(report.secrets.get(0), Some("hunter2"));
+    }
+
+    #[tokio::test]
     async fn when_the_file_is_gone_then_that_arrives() {
         let (folder, _path) = folder_with_document();
         let workers = Workers::new(PROGRAM.into(), SMALL);

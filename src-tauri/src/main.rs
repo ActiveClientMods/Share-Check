@@ -38,6 +38,7 @@ fn main() -> tauri::Result<()> {
             intake::check_again,
             intake::choose::choose_files,
             intake::remove_files,
+            intake::reveal_secret,
             intake::window_ready,
             log::open_log,
             log::window_entry::write_log,

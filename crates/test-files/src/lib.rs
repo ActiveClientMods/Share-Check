@@ -4,6 +4,7 @@ pub mod excel;
 pub mod image;
 mod office;
 pub mod pdf;
+pub mod text;
 pub mod word;
 
 /// Tests use it to name what cameras write.

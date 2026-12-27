@@ -4,6 +4,7 @@ import type { Cover } from "./Cover";
 import type { Direction } from "./Direction";
 import type { Place } from "./Place";
 import type { PropertyName } from "./PropertyName";
+import type { SecretKind } from "./SecretKind";
 import type { Severity } from "./Severity";
 
 /**
@@ -145,7 +146,39 @@ severity: Severity,
 /**
  * Where it is.
  */
-place: Place, } | { "kind": "property", 
+place: Place, } | { "kind": "secret", 
+/**
+ * What it is for.
+ */
+secret: SecretKind, 
+/**
+ * How the file calls it, or whose it is.
+ */
+name: string | null, 
+/**
+ * What is shown until the user wants to see the secret.
+ */
+masked: string, 
+/**
+ * Its number among the secrets of the file.
+ */
+number: number, 
+/**
+ * How much it matters.
+ */
+severity: Severity, 
+/**
+ * Where it is first.
+ */
+place: Place, 
+/**
+ * Where else it is. Very many places are cut.
+ */
+furtherPlaces: Array<Place>, 
+/**
+ * How often it is there, also at places that were cut.
+ */
+count: number, } | { "kind": "property", 
 /**
  * What it tells.
  */

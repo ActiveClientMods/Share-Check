@@ -3,4 +3,4 @@
 /**
  * A kind of file that can be checked.
  */
-export type FileKind = "pdf" | "word" | "excel" | "image";
+export type FileKind = "pdf" | "word" | "excel" | "image" | "webRequests" | "text";

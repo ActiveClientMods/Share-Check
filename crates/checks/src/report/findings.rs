@@ -3,12 +3,12 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::{Finding, Gap};
+use super::{Finding, Gap, Secrets};
 use crate::detect::FileKind;
 use crate::registry::CheckId;
 
 /// The most findings a report holds, so the window can always show them.
-const MOST_FINDINGS: usize = 1000;
+pub(crate) const MOST_FINDINGS: usize = 1000;
 
 /// Collects findings while the checks of a file run.
 #[derive(Debug, Default)]
@@ -19,12 +19,19 @@ pub struct Findings {
     checked: Vec<CheckId>,
     /// What no check looked at.
     gaps: Vec<Gap>,
+    /// The secrets that findings name by their number.
+    secrets: Secrets,
 }
 
 impl Findings {
     /// Adds something that was found.
     pub fn add(&mut self, finding: Finding) {
         self.found.push(finding);
+    }
+
+    /// Keeps a secret and returns the number that its finding needs.
+    pub fn keep_secret(&mut self, secret: String) -> u32 {
+        self.secrets.keep(secret)
     }
 
     /// Adds something no check looks at. Adding it again changes nothing.
@@ -56,6 +63,7 @@ impl Findings {
             findings: self.found,
             checked: self.checked,
             not_checked: self.gaps,
+            secrets: self.secrets,
         }
     }
 }
@@ -75,6 +83,11 @@ pub struct Report {
     pub checked: Vec<CheckId>,
     /// What no check looked at.
     pub not_checked: Vec<Gap>,
+    /// The secrets that findings name by their number. They are left out wherever a report is sent, so
+    /// the window can't get them by accident.
+    #[serde(skip)]
+    #[ts(skip)]
+    pub secrets: Secrets,
 }
 
 #[cfg(test)]

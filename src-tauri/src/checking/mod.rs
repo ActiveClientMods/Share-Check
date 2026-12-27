@@ -10,6 +10,7 @@ use tracing::{error, info, warn};
 use worker::{Outcome, Workers};
 
 use self::file_checked::FileChecked;
+use crate::intake::Intake;
 
 /// The event that tells the window how the check of a file ended. Its payload is a `FileChecked`.
 const FILE_CHECKED: &str = "file-checked";
@@ -33,7 +34,9 @@ impl Drop for RunningCheck {
 /// Checks the file at `path` in the background. The window knows it by `number`.
 pub fn start<R: Runtime>(app: AppHandle<R>, number: u32, path: PathBuf) -> RunningCheck {
     RunningCheck::spawn(async move {
-        let outcome = app.state::<Workers>().check(&path).await;
+        let mut outcome = app.state::<Workers>().check(&path).await;
+        app.state::<Intake>()
+            .keep_secrets(number, outcome.take_secrets());
         log(number, &outcome);
         if let Err(cause) = app.emit(FILE_CHECKED, FileChecked { number, outcome }) {
             error!(number, %cause, "Could not tell the window about a checked file");

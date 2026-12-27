@@ -40,6 +40,9 @@ pub enum CheckError {
     /// A page was asked for that the document doesn't have, or not any more.
     #[error("the document has no such page")]
     NoSuchPage,
+    /// A pattern to search for is wrong.
+    #[error("a pattern is wrong")]
+    Pattern(#[source] Cause),
     /// The picture of a page could not be written.
     #[error("the picture can't be written")]
     Picture(#[source] Cause),
@@ -85,7 +88,7 @@ impl CheckError {
         match self {
             Self::Read(cause) => read_failure(cause),
             Self::NoSuchPage => FailureKind::NotFound,
-            Self::Picture(_) => FailureKind::Internal,
+            Self::Pattern(_) | Self::Picture(_) => FailureKind::Internal,
             Self::Folder => FailureKind::Folder,
             Self::TooLarge => FailureKind::TooLarge,
             Self::UnpacksTooLarge => FailureKind::UnpacksTooLarge,

@@ -51,7 +51,7 @@ impl Sample {
 }
 
 /// Does what [`tidy`] says with this many letters at most.
-fn cut(text: &str, longest: usize) -> Option<String> {
+pub fn cut(text: &str, longest: usize) -> Option<String> {
     let text = text.replace("\r\n", "\n").replace('\r', "\n");
     let text: String = text
         .chars()

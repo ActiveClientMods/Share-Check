@@ -12,5 +12,11 @@ export type FakeActions = {
  * @returns The actions.
  */
 export function fakeActions(): FakeActions {
-  return { chooseFiles: mock(), checkAgain: mock(), drawPage: mock(() => Promise.resolve(undefined)), remove: mock() };
+  return {
+    chooseFiles: mock(),
+    checkAgain: mock(),
+    drawPage: mock(() => Promise.resolve(undefined)),
+    revealSecret: mock(() => Promise.resolve(undefined)),
+    remove: mock(),
+  };
 }

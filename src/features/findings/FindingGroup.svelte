@@ -1,5 +1,6 @@
 <!-- Findings with the same problem: what it is, what to do, and each place. -->
 <script lang="ts">
+  import type { RevealSecret } from "../../state/window-state";
   import FindingRow from "./FindingRow.svelte";
   import type { FindingGroup } from "./groups";
   import type { Selection } from "./selection.svelte";
@@ -11,9 +12,11 @@
     group: FindingGroup;
     /** Which finding stands out. */
     selection: Selection;
+    /** Gets the secret with this number. */
+    revealSecret: RevealSecret;
   }
 
-  const { group, selection }: Props = $props();
+  const { group, selection, revealSecret }: Props = $props();
   const { icon: Icon, tone } = $derived(SEVERITIES[group.severity]);
 </script>
 
@@ -27,6 +30,7 @@
       <FindingRow
         {finding}
         isSelected={finding === selection.finding}
+        {revealSecret}
         onselect={() => {
           selection.showFinding(finding);
         }}

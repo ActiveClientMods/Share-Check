@@ -5,6 +5,10 @@ use ts_rs::TS;
 
 use crate::office::COMPOUND_FILE;
 use crate::photo::{JPEG_START, PNG_START};
+use crate::secrets::Encoding;
+
+/// How much of a file has to be known to tell its kind, in bytes.
+pub const START: usize = 8 * 1024;
 
 /// How far into the file the header of a PDF may start. Readers accept some bytes in front of it.
 const PDF_HEADER_RANGE: usize = 1024;
@@ -22,6 +26,10 @@ pub enum FileKind {
     Excel,
     /// A photo or another image.
     Image,
+    /// Web requests that a browser recorded, in the format HAR.
+    WebRequests,
+    /// A log or another text.
+    Text,
 }
 
 /// How the content of a file is packed. Several kinds of files can share this.
@@ -35,11 +43,14 @@ pub enum Container {
     Compound,
     /// A JPEG or PNG file.
     Image,
+    /// A text with this encoding.
+    Text(Encoding),
 }
 
 impl Container {
-    /// Tells it by the first bytes of the file.
+    /// Tells it by the first [`START`] bytes of the file. More of it can be given.
     pub fn detect(content: &[u8]) -> Option<Self> {
+        let content = &content[..content.len().min(START)];
         if content.starts_with(b"PK\x03\x04") {
             return Some(Self::Zip);
         }
@@ -49,9 +60,12 @@ impl Container {
         if content.starts_with(JPEG_START) || content.starts_with(PNG_START) {
             return Some(Self::Image);
         }
-        content[..content.len().min(PDF_HEADER_RANGE)]
+        let is_pdf = content[..content.len().min(PDF_HEADER_RANGE)]
             .windows(b"%PDF-".len())
-            .any(|bytes| bytes == b"%PDF-")
-            .then_some(Self::Pdf)
+            .any(|bytes| bytes == b"%PDF-");
+        if is_pdf {
+            return Some(Self::Pdf);
+        }
+        Encoding::detect(content).map(Self::Text)
     }
 }

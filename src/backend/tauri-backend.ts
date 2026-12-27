@@ -75,6 +75,17 @@ export class TauriBackend implements Backend {
   }
 
   /**
+   * Gets a secret that was found in a file.
+   *
+   * @param number - The number of the file.
+   * @param secret - The number of the secret, as its finding has it.
+   * @returns A promise of the secret, or of nothing when it is not known any more.
+   */
+  async revealSecret(number: number, secret: number): Promise<string | undefined> {
+    return (await invoke<string | null>("reveal_secret", { number, secret })) ?? undefined;
+  }
+
+  /**
    * Forgets files and stops their checks.
    *
    * @param numbers - The numbers of the files.
