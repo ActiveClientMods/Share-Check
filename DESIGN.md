@@ -19,6 +19,7 @@ A page with a folded corner. Two lines cut it into an S, for Share. The lines st
 - It has two flat colours, `#17808f` and `#8fd3dc`. They work on light and dark, so there is only one version. There is no gradient, shadow or tile behind it.
 - `scripts/icon.ts` draws it. Each size of the app icon is drawn on its own with edges on whole pixels, so it stays sharp at 16 pixels.
 - It is on the program, the window, the installer, the entry in the Explorer menu, the empty window and the README. Once there are files, the window doesn't show it, as the findings come first.
+- The installer shows it on `--side` of the light mode, beside its first and last page. `scripts/icon.ts` draws this picture too.
 - Leave free space around it of at least the thickness of the S.
 
 ## Colours

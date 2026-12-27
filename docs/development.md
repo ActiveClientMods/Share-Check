@@ -42,7 +42,7 @@ src-tauri/            the app, in Rust
   src/pages/          gets pictures of pages for the window
   src/window.rs       opens the window and keeps WebView2 as quiet as it can be
   capabilities/       what the window may use
-  installer/          what the installer does besides copying the app
+  installer/          what the installer does besides copying the app, and its picture
   tauri.conf.json     the window, its security policy and the build
   tauri.e2e.conf.json what the build for the end-to-end tests may do besides
 assets/logo.svg       the logo, made by `bun run icon`
@@ -60,7 +60,7 @@ tests/installer/      the test of the finished installer
 | `bun run licenses` | Collects the licences of all libraries in the app in `target/licenses.txt`, for the installer |
 | `bun run release 1.1.0` | Prepares a release, see [Releases](releases.md) |
 | `bun run i18n` | Compiles `messages` into `src/paraglide`. The result is committed |
-| `bun run icon` | Draws the logo and makes the app icon from it. Both are committed |
+| `bun run icon` | Draws the logo and makes the app icon and the picture in the installer from it. All are committed |
 | `bun run lint` | Checks types, ESLint rules and formatting |
 | `bun run lint:rust` | Checks the formatting of Rust code and runs Clippy |
 | `bun run format` | Formats all code and fixes what ESLint can |
