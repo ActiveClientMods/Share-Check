@@ -28,6 +28,7 @@ Share Check shows what is still in a file although nobody sees it, and finds pas
 | Photos | The place where it was taken |
 | | Serial numbers and owner of the camera |
 | | Other properties, such as camera, date, author and program |
+| Photos and files inside a PDF or Office file | The same, for example the place in a photo or a hidden sheet in a workbook |
 | Logs and other texts | Passwords, also in addresses such as `https://user:password@example.com` |
 | | Tokens and keys for services, such as GitHub, Slack, Stripe and AWS |
 | | Authorization headers and cookies |
@@ -53,6 +54,8 @@ In a log the place is a line and a column. In recorded web requests it is the nu
 In an Excel file the place is a sheet and its cells. Numbers are shown as they are in the file, so a date can be a number such as 46383.
 
 In a PowerPoint file the place is a slide with its title. For an object it is also the name that the Selection Pane of PowerPoint shows. A title beside its slide is not reported, as PowerPoint puts it there for screen readers.
+
+Photos and files inside a file are checked like others. The place then also says in which one it is, such as "In image1.jpeg, Slide 3". Only what has a red or yellow sign is shown of them, and nothing that the outer file tells too. A chart brings a small table with its numbers, which has a blue sign. Files of other kinds inside, such as videos, are not checked, and the result says so.
 
 In a PDF, the page is next to its findings, as the receiver would see it. There is a frame around each thing that was found on it. Press the place of a finding, such as "Page 2", and the page shows it. Press a frame, and the list shows the finding. The arrows above the page go to the other pages, and the magnifier makes it larger. In a small window, "Show page" opens the page and "Findings" leads back.
 

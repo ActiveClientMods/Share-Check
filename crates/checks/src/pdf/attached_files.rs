@@ -21,37 +21,60 @@ impl Check<PdfDocument> for AttachedFiles {
     }
 
     fn run(&self, document: &PdfDocument, findings: &mut Findings) -> Result<(), CheckError> {
-        for file in attached_to(document) {
-            add(&file, Place::Document, findings);
-        }
-        for (page, number) in document.pdf().pages().iter().zip(1..) {
-            for annotation in annotations(page) {
-                let Some(file) = annotation.get::<Dict<'_>>(b"FS") else {
-                    continue;
-                };
-                let area =
-                    to_page(page).transform_rect_bbox(rectangle(&annotation).unwrap_or(Rect::ZERO));
-                add(&file, place(page, number, area), findings);
-            }
+        for file in attached_files(document) {
+            findings.add(Finding::AttachedFile {
+                name: file.name,
+                severity: Severity::Medium,
+                place: file.place,
+            });
         }
         Ok(())
     }
 }
 
-/// Adds a file to `findings` if it is inside the document. Others are only links to a file elsewhere.
-fn add(file: &Dict<'_>, place: Place, findings: &mut Findings) {
-    if !file.contains_key(b"EF") {
-        return;
+/// A file inside the document.
+pub struct AttachedFile<'a> {
+    /// Its name, if it has one.
+    pub name: Option<String>,
+    /// What the document says about it. It leads to the content.
+    pub description: Dict<'a>,
+    /// Where it is.
+    pub place: Place,
+}
+
+/// Returns the files that are attached to the document or hang on a page.
+pub fn attached_files(document: &PdfDocument) -> Vec<AttachedFile<'_>> {
+    let mut files: Vec<AttachedFile<'_>> = attached_to(document)
+        .into_iter()
+        .filter_map(|description| describe(description, Place::Document))
+        .collect();
+    for (page, number) in document.pdf().pages().iter().zip(1..) {
+        for annotation in annotations(page) {
+            let Some(description) = annotation.get::<Dict<'_>>(b"FS") else {
+                continue;
+            };
+            let area =
+                to_page(page).transform_rect_bbox(rectangle(&annotation).unwrap_or(Rect::ZERO));
+            files.extend(describe(description, place(page, number, area)));
+        }
+    }
+    files
+}
+
+/// Returns a file if it is inside the document. Others are only links to a file elsewhere.
+fn describe(description: Dict<'_>, place: Place) -> Option<AttachedFile<'_>> {
+    if !description.contains_key(b"EF") {
+        return None;
     }
     // The newer key can hold all letters
     let name = [b"UF".as_slice(), b"F", b"Desc"]
         .into_iter()
-        .find_map(|key| read_text(file.get::<PdfString<'_>>(key)?.as_bytes()));
-    findings.add(Finding::AttachedFile {
+        .find_map(|key| read_text(description.get::<PdfString<'_>>(key)?.as_bytes()));
+    Some(AttachedFile {
         name,
-        severity: Severity::Medium,
+        description,
         place,
-    });
+    })
 }
 
 /// Returns the descriptions of the files that are attached to the document as a whole.

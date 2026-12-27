@@ -3,6 +3,7 @@ import type { CheckId } from "../../backend/generated/CheckId";
 import type { Cover } from "../../backend/generated/Cover";
 import type { FileKind } from "../../backend/generated/FileKind";
 import type { Gap } from "../../backend/generated/Gap";
+import type { Place } from "../../backend/generated/Place";
 import type { PropertyName } from "../../backend/generated/PropertyName";
 import type { RequestPart } from "../../backend/generated/RequestPart";
 import type { SecretKind } from "../../backend/generated/SecretKind";
@@ -34,6 +35,7 @@ export const CHECKS: Readonly<Record<CheckId, () => string>> = {
   externalLinks: m.checkExternalLinks,
   comments: m.checkComments,
   attachedFiles: m.checkAttachedFiles,
+  embeddedFiles: m.checkEmbeddedFiles,
   properties: m.checkProperties,
   secrets: m.checkSecrets,
 };
@@ -147,4 +149,37 @@ const PROPERTIES: Readonly<Record<Extract<PropertyName, string>, () => string>> 
  */
 export function propertyLabel(name: PropertyName): string {
   return typeof name === "string" ? PROPERTIES[name]() : name.custom;
+}
+
+/**
+ * Says where a file is that is inside another one.
+ *
+ * @param place - A place inside a file.
+ * @returns Its file and where this file is, in a few words.
+ */
+export function insideLabel({ file, holder }: Extract<Place, { kind: "inside" }>): string {
+  const name = file ?? m.unnamedPhoto();
+  const outer = shortPlace(holder);
+  return outer ? m.placeInsideAt({ file: name, holder: outer }) : m.placeInside({ file: name });
+}
+
+/**
+ * Says where a file is shown.
+ *
+ * @param place - Its place.
+ * @returns A few words, or nothing when it belongs to the document as a whole.
+ */
+function shortPlace(place: Place): string | undefined {
+  switch (place.kind) {
+    case "page":
+      return m.placePage({ page: place.page });
+    case "paragraph":
+      return TEXT_PARTS[place.part]({ number: place.number });
+    case "sheet":
+      return m.placeSheet({ name: place.name });
+    case "slide":
+      return m.placeSlide({ number: place.number });
+    default:
+      return undefined;
+  }
 }

@@ -3,4 +3,4 @@
 /**
  * The checks there are.
  */
-export type CheckId = "coveredText" | "trackedChanges" | "hiddenText" | "hiddenSheets" | "hiddenCells" | "hiddenSlides" | "speakerNotes" | "hiddenObjects" | "location" | "externalLinks" | "comments" | "attachedFiles" | "properties" | "secrets";
+export type CheckId = "coveredText" | "trackedChanges" | "hiddenText" | "hiddenSheets" | "hiddenCells" | "hiddenSlides" | "speakerNotes" | "hiddenObjects" | "location" | "externalLinks" | "comments" | "attachedFiles" | "embeddedFiles" | "properties" | "secrets";

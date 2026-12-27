@@ -327,7 +327,8 @@ mod given_a_plain_document {
                 CheckId::TrackedChanges,
                 CheckId::HiddenText,
                 CheckId::Comments,
-                CheckId::Properties
+                CheckId::Properties,
+                CheckId::EmbeddedFiles
             ]
         );
     }

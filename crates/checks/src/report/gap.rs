@@ -12,7 +12,7 @@ pub enum Gap {
     TextInImages,
     /// Layers that are switched off.
     HiddenLayers,
-    /// Files inside the file, such as the table behind a chart.
+    /// Files inside the file of a kind that can't be checked, such as videos.
     EmbeddedFiles,
     /// The data behind pivot tables.
     PivotData,

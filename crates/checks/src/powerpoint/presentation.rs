@@ -14,6 +14,8 @@ use crate::xml::{Element, Visitor, XmlError};
 pub struct Presentation {
     /// The slides, in the order of the show.
     pub slides: Vec<Slide>,
+    /// Where the images and files inside are shown, by the names of their parts.
+    pub holders: HashMap<String, Place>,
     /// The names and values of the properties.
     properties: Vec<(PropertyName, String)>,
     /// What it holds that no check looks at.
@@ -63,6 +65,7 @@ impl Presentation {
         }
 
         let mut slides = Vec::new();
+        let mut holders = HashMap::new();
         for (number, id) in (1..).zip(list.ids) {
             if let Some(target) = relationships.iter().find(|part| part.id == id) {
                 let content = read_content(package, &target.target, list.slide_size)?;
@@ -76,11 +79,15 @@ impl Presentation {
                 for part in package.relationships(&target.target)? {
                     slide.add_part(package, part, &authors)?;
                 }
+                for file in package.files_behind(&target.target)? {
+                    holders.entry(file).or_insert_with(|| slide.place(None));
+                }
                 slides.push(slide);
             }
         }
         Ok(Self {
             slides,
+            holders,
             properties: read_properties(package)?,
             gaps: gaps(package),
         })
@@ -141,7 +148,6 @@ impl Slide {
 fn gaps(package: &Package) -> Vec<Gap> {
     [
         ("ppt/media/", Gap::TextInImages),
-        ("ppt/embeddings/", Gap::EmbeddedFiles),
         ("docProps/thumbnail", Gap::Preview),
     ]
     .into_iter()

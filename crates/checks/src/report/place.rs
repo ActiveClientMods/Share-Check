@@ -68,6 +68,15 @@ pub enum Place {
         /// The part of the request or of its answer.
         part: RequestPart,
     },
+    /// In a file inside the file, such as a photo in a document.
+    Inside {
+        /// The name of the inner file, if it has one.
+        file: Option<String>,
+        /// Where the inner file is.
+        holder: Box<Self>,
+        /// Where in the inner file.
+        place: Box<Self>,
+    },
     /// It belongs to the document as a whole.
     Document,
 }

@@ -449,7 +449,8 @@ mod given_a_plain_presentation {
                 CheckId::SpeakerNotes,
                 CheckId::Comments,
                 CheckId::ExternalLinks,
-                CheckId::Properties
+                CheckId::Properties,
+                CheckId::EmbeddedFiles
             ]
         );
     }
@@ -465,7 +466,7 @@ mod given_a_plain_presentation {
 
         assert_eq!(
             report.not_checked,
-            [Gap::TextInImages, Gap::EmbeddedFiles, Gap::Preview]
+            [Gap::TextInImages, Gap::Preview, Gap::EmbeddedFiles]
         );
     }
 }

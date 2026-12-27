@@ -165,7 +165,8 @@ mod given_a_plain_document {
                 CheckId::CoveredText,
                 CheckId::Comments,
                 CheckId::AttachedFiles,
-                CheckId::Properties
+                CheckId::Properties,
+                CheckId::EmbeddedFiles
             ]
         );
     }

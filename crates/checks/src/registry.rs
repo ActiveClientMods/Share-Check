@@ -55,6 +55,8 @@ pub enum CheckId {
     Comments,
     /// Files inside the file.
     AttachedFiles,
+    /// Photos and files inside the file, which are checked like others.
+    EmbeddedFiles,
     /// The properties of the document, such as its author.
     Properties,
     /// Tokens, passwords, cookies and other secrets.

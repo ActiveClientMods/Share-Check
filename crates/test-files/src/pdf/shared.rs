@@ -70,19 +70,23 @@ impl Shared {
         shared
     }
 
-    /// Lists the objects by name in the resources of a page.
-    pub(super) fn list_in(&self, resources: &mut Resources<'_>) {
+    /// Lists the objects by name in the resources of a page, and the `photos` that only it has.
+    pub(super) fn list_in(&self, resources: &mut Resources<'_>, photos: &[Ref]) {
         resources
             .fonts()
             .pair(Name(b"Text"), self.font)
             .pair(Name(b"Broken"), self.broken_font);
-        resources
-            .x_objects()
+        let mut objects = resources.x_objects();
+        for (photo, number) in photos.iter().zip(0..) {
+            objects.pair(Name(format!("Photo{number}").as_bytes()), *photo);
+        }
+        objects
             .pair(Name(b"Black"), self.black)
             .pair(Name(b"Photo"), self.photo)
             .pair(Name(b"SeeThrough"), self.see_through)
             .pair(Name(b"Stencil"), self.stencil)
             .pair(Name(b"Group"), self.group);
+        objects.finish();
         resources
             .patterns()
             .pair(Name(b"Gradient"), self.gradient)

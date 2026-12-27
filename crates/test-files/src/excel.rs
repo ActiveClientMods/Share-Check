@@ -35,6 +35,8 @@ struct Sheet {
     content: String,
     /// Where it leads to: a purpose, a target and the content of a part.
     parts: Vec<(&'static str, String, Option<String>)>,
+    /// The images and files on it: purpose, name and content.
+    objects: Vec<(&'static str, &'static str, Vec<u8>)>,
 }
 
 impl Workbook {
@@ -46,6 +48,7 @@ impl Workbook {
             state,
             content: content.to_owned(),
             parts: Vec::new(),
+            objects: Vec::new(),
         });
         self
     }
@@ -78,6 +81,16 @@ impl Workbook {
     #[must_use]
     pub fn hyperlink(self, target: &str) -> Self {
         self.part("hyperlink", target.to_owned(), None)
+    }
+
+    /// Adds an image or file to the drawing on the last sheet. The kind says what it is for, such as `image` or `package`, and the name is the
+    /// one in the folder of the document, such as `media/image1.jpeg`.
+    #[must_use]
+    pub fn object(mut self, kind: &'static str, name: &'static str, content: Vec<u8>) -> Self {
+        if let Some(sheet) = self.sheets.last_mut() {
+            sheet.objects.push((kind, name, content));
+        }
+        self
     }
 
     /// Adds the people who wrote newer comments.
@@ -145,6 +158,7 @@ impl Workbook {
                 state,
                 content,
                 parts,
+                objects,
             } = sheet;
             list += &format!(
                 "<sheet name='{name}' sheetId='{}' state='{state}' r:id='r{index}'/>",
@@ -155,15 +169,28 @@ impl Workbook {
                 &format!("xl/sheet{index}.xml"),
                 format!("<worksheet {NAMESPACES}>{content}</worksheet>"),
             );
-            let links: Vec<(&str, &str)> = parts
+            let drawing = format!("drawing{index}.xml");
+            let mut links: Vec<(&str, &str)> = parts
                 .iter()
                 .map(|(kind, target, _)| (*kind, target.as_str()))
                 .collect();
+            if !objects.is_empty() {
+                links.push(("drawing", &drawing));
+                package.add(&format!("xl/{drawing}"), "<wsDr/>");
+                let targets: Vec<(&str, &str)> = objects
+                    .iter()
+                    .map(|(kind, name, _)| (*kind, *name))
+                    .collect();
+                package.add_relationships(&format!("xl/_rels/{drawing}.rels"), &targets);
+            }
             package.add_relationships(&format!("xl/_rels/sheet{index}.xml.rels"), &links);
             for (_, target, content) in parts {
                 if let Some(content) = content {
                     package.add(&format!("xl/{target}"), content);
                 }
+            }
+            for (_, name, content) in objects {
+                package.add(&format!("xl/{name}"), content);
             }
         }
         for (index, target) in self.links.into_iter().enumerate() {

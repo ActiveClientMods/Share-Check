@@ -22,6 +22,8 @@ pub struct Paragraph {
     pub pieces: Vec<Piece>,
     /// The identifiers of the comments on it.
     pub comments: Vec<String>,
+    /// What refers to the images, charts and files in it.
+    pub objects: Vec<String>,
     /// Its style.
     style: Option<String>,
     /// Whether it is a heading, if it says so itself.
@@ -222,6 +224,15 @@ impl Visitor for Reader<'_> {
             return Ok(());
         }
         if !is_word(namespace) {
+            // Images of new and old versions, files and charts
+            let id = match name {
+                "blip" => element.attribute("embed")?,
+                "imagedata" | "OLEObject" | "chart" => element.attribute("id")?,
+                _ => None,
+            };
+            if let Some(paragraph) = self.paragraph() {
+                paragraph.objects.extend(id);
+            }
             self.path.push(Step::Other);
             return Ok(());
         }
@@ -238,6 +249,7 @@ impl Visitor for Reader<'_> {
                     heading: None,
                     pieces: Vec::new(),
                     comments: Vec::new(),
+                    objects: Vec::new(),
                     style: None,
                     is_heading: None,
                 });

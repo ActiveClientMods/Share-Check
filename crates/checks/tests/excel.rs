@@ -251,7 +251,8 @@ mod given_a_plain_workbook {
                 CheckId::HiddenCells,
                 CheckId::Comments,
                 CheckId::ExternalLinks,
-                CheckId::Properties
+                CheckId::Properties,
+                CheckId::EmbeddedFiles
             ]
         );
     }
@@ -267,7 +268,12 @@ mod given_a_plain_workbook {
 
         assert_eq!(
             report.not_checked,
-            [Gap::TextInImages, Gap::PivotData, Gap::DataConnections]
+            [
+                Gap::TextInImages,
+                Gap::PivotData,
+                Gap::DataConnections,
+                Gap::EmbeddedFiles
+            ]
         );
     }
 }

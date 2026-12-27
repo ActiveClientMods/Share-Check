@@ -23,6 +23,7 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("offer.docx"), offer())?;
     fs::write(folder.join("prices.xlsx"), prices())?;
     fs::write(folder.join("talk.pptx"), talk())?;
+    fs::write(folder.join("trip.docx"), trip())?;
     fs::write(folder.join("photo.jpg"), photo())?;
     fs::write(folder.join("server.log"), server_log())?;
     fs::write(folder.join("session.har"), session())?;
@@ -127,6 +128,17 @@ fn talk() -> Vec<u8> {
         .hidden_slide(&(placeholder("title", "Margin") + &placeholder("body", "It is 42 percent")))
         .core("<dc:creator>Erika Muster</dc:creator>")
         .build()
+}
+
+/// Returns a Word document with a photo and a workbook inside.
+fn trip() -> Vec<u8> {
+    word::Document::new(
+        "<w:p><w:r><w:t>Our trip</w:t><w:drawing><a:blip r:embed='r0'/></w:drawing></w:r></w:p>\
+         <w:p><w:r><w:t>What it cost</w:t><w:object><o:OLEObject r:id='r1'/></w:object></w:r></w:p>",
+    )
+    .object("image", "media/image1.jpeg", photo())
+    .object("package", "embeddings/Costs.xlsx", prices())
+    .build()
 }
 
 /// Returns a photo that tells where, when and with what it was taken. The place is in the open sea.

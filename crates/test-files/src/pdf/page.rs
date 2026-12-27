@@ -21,6 +21,16 @@ pub struct Page {
     pub(super) rotation: i32,
     /// The part of the page that viewers show, if not all of it.
     pub(super) visible_part: Option<Box>,
+    /// The photos on it.
+    pub(super) photos: Vec<Photo>,
+}
+
+/// A photo as the camera wrote it.
+pub(super) struct Photo {
+    /// The JPEG file.
+    pub(super) content: Vec<u8>,
+    /// Whether it is in a group instead of on the page itself.
+    pub(super) is_in_group: bool,
 }
 
 impl Default for Page {
@@ -30,6 +40,7 @@ impl Default for Page {
             annotations: Vec::new(),
             rotation: 0,
             visible_part: None,
+            photos: Vec::new(),
         }
     }
 }
@@ -90,6 +101,16 @@ impl Page {
             content.transform([width, 0.0, 0.0, height, x, y]);
             content.x_object(Name(name.as_bytes()));
         })
+    }
+
+    /// Adds a JPEG file, which can be in a group.
+    #[must_use]
+    pub fn photo(mut self, content: Vec<u8>, is_in_group: bool) -> Self {
+        self.photos.push(Photo {
+            content,
+            is_in_group,
+        });
+        self
     }
 
     /// Paints with any instructions. What they set, such as colours, ends with them.

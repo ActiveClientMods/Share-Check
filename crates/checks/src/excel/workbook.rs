@@ -1,6 +1,6 @@
 //! An open Excel workbook.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 use super::comments::{Comment, SheetComments, read_people};
 use super::shared_strings::read_shared_strings;
@@ -8,7 +8,7 @@ use super::sheet::{Cells, read_cells};
 use crate::error::CheckError;
 use crate::office::{Package, read_properties};
 use crate::properties::HasProperties;
-use crate::report::{Findings, Gap, PropertyName};
+use crate::report::{Findings, Gap, Place, PropertyName};
 use crate::text::tidy;
 use crate::xml::{Element, Visitor, XmlError};
 
@@ -18,6 +18,8 @@ pub struct Workbook {
     pub sheets: Vec<Sheet>,
     /// The places of other files that it links to.
     pub linked_files: BTreeSet<String>,
+    /// Where the images and files inside are shown, by the names of their parts.
+    pub holders: HashMap<String, Place>,
     /// The names and values of the properties.
     properties: Vec<(PropertyName, String)>,
     /// What it holds that no check looks at.
@@ -87,6 +89,7 @@ impl Workbook {
         }
 
         let mut sheets = Vec::new();
+        let mut holders = HashMap::new();
         for entry in list.sheets {
             let target = relationships.iter().find(|part| part.id == entry.id);
             let Some(target) = target.map(|part| part.target.as_str()) else {
@@ -103,6 +106,12 @@ impl Workbook {
                     }
                     _ => {}
                 }
+            }
+            for file in package.files_behind(target)? {
+                holders.entry(file).or_insert_with(|| Place::Sheet {
+                    name: entry.name.clone(),
+                    cells: None,
+                });
             }
             sheets.push(Sheet {
                 cells: read_cells(package, target, &shared_strings)?,
@@ -123,6 +132,7 @@ impl Workbook {
         Ok(Self {
             sheets,
             linked_files,
+            holders,
             properties,
             gaps: gaps(package),
         })
@@ -146,7 +156,6 @@ impl HasProperties for Workbook {
 fn gaps(package: &Package) -> Vec<Gap> {
     [
         ("xl/media/", Gap::TextInImages),
-        ("xl/embeddings/", Gap::EmbeddedFiles),
         ("xl/pivotCache/", Gap::PivotData),
         ("xl/connections.xml", Gap::DataConnections),
     ]

@@ -1,5 +1,6 @@
 //! An Office file, which is a ZIP file with many parts.
 
+use std::collections::HashSet;
 use std::io::{Cursor, Read};
 
 use zip::ZipArchive;
@@ -79,6 +80,15 @@ impl Package {
     ///
     /// Fails when the part is damaged or unpacks to too much.
     pub fn read(&mut self, part: &str) -> Result<Option<String>, CheckError> {
+        Ok(self.read_bytes(part)?.map(decode_xml))
+    }
+
+    /// Returns the content of a part, or `None` when there is no such part.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the part is damaged or unpacks to too much.
+    pub fn read_bytes(&mut self, part: &str) -> Result<Option<Vec<u8>>, CheckError> {
         let file = match self.archive.by_name(part) {
             Ok(file) => file,
             Err(ZipError::FileNotFound) => return Ok(None),
@@ -93,7 +103,67 @@ impl Package {
             .left
             .checked_sub(content.len() as u64)
             .ok_or(CheckError::UnpacksTooLarge)?;
-        Ok(Some(decode_xml(content)))
+        Ok(Some(content))
+    }
+
+    /// Returns the first `length` bytes of a part. It has none when there is no such part.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the part is damaged.
+    pub fn read_start(&mut self, part: &str, length: usize) -> Result<Vec<u8>, CheckError> {
+        let mut start = Vec::new();
+        match self.archive.by_name(part) {
+            Ok(file) => file
+                .take(length as u64)
+                .read_to_end(&mut start)
+                .map_err(|cause| CheckError::Damaged(cause.into()))?,
+            Err(ZipError::FileNotFound) => 0,
+            Err(cause) => return Err(CheckError::Damaged(cause.into())),
+        };
+        Ok(start)
+    }
+
+    /// Returns the names of all parts that start like this, in alphabetical order.
+    pub fn parts_in(&self, folder: &str) -> Vec<String> {
+        let mut names: Vec<String> = self
+            .archive
+            .file_names_raw()
+            .filter(|name| name.starts_with(folder.as_bytes()) && !name.ends_with(b"/"))
+            // Nobody finds a part whose name is damaged, so the report says that it wasn't checked
+            .map(|name| String::from_utf8_lossy(name).into_owned())
+            .collect();
+        names.sort();
+        names
+    }
+
+    /// Returns the names of the images and files that a part shows, also those behind its charts and
+    /// drawings. If it is one of them itself, it is the only one.
+    ///
+    /// # Errors
+    ///
+    /// Fails when a list of what a part leads to is damaged or unpacks to too much.
+    pub fn files_behind(&mut self, part: &str) -> Result<Vec<String>, CheckError> {
+        let mut files = Vec::new();
+        let mut seen = HashSet::new();
+        let mut open = vec![part.to_owned()];
+        while let Some(part) = open.pop() {
+            if part.contains("/media/") || part.contains("/embeddings/") {
+                files.push(part);
+            } else if seen.insert(part.clone()) {
+                let parts = self.relationships(&part)?.into_iter();
+                // What all slides share doesn't belong to one of them
+                let is_shared = |kind: &str| {
+                    ["slide", "slideLayout", "slideMaster", "notesMaster"].contains(&kind)
+                };
+                open.extend(
+                    parts
+                        .filter(|part| !part.is_external && !is_shared(&part.kind))
+                        .map(|part| part.target),
+                );
+            }
+        }
+        Ok(files)
     }
 
     /// Shows `visitor` everything in a part. Does nothing when there is no such part.

@@ -1,8 +1,9 @@
 //! Puts the parts of a PDF file together.
 
 use pdf_writer::types::AnnotationType;
-use pdf_writer::{Content, Finish, Name, Pdf, Rect, Ref, Str, TextStr};
+use pdf_writer::{Content, Filter, Finish, Name, Pdf, Rect, Ref, Str, TextStr};
 
+use super::page::Photo;
 use super::shared::Shared;
 use super::{Annotation, Box, Page};
 
@@ -34,7 +35,7 @@ pub struct Document {
     /// Whether it has a layer.
     has_layer: bool,
     /// The names of the files attached to the document as a whole.
-    attached: Vec<&'static str>,
+    attached: Vec<(&'static str, Vec<u8>)>,
     /// Whether the list of attached files leads back to itself.
     has_endless_list: bool,
     /// The names and values in the older list of properties.
@@ -62,8 +63,14 @@ impl Document {
 
     /// Attaches a small file to the document as a whole.
     #[must_use]
-    pub fn attach(mut self, name: &'static str) -> Self {
-        self.attached.push(name);
+    pub fn attach(self, name: &'static str) -> Self {
+        self.attach_file(name, b"Invented content".to_vec())
+    }
+
+    /// Attaches a file with this content to the document as a whole.
+    #[must_use]
+    pub fn attach_file(mut self, name: &'static str, content: Vec<u8>) -> Self {
+        self.attached.push((name, content));
         self
     }
 
@@ -101,7 +108,7 @@ impl Document {
         let attached: Vec<(&str, Ref)> = self
             .attached
             .into_iter()
-            .map(|name| (name, write_attached(&mut pdf, &mut numbers, name)))
+            .map(|(name, content)| (name, write_attached(&mut pdf, &mut numbers, name, &content)))
             .collect();
 
         let list = numbers.next();
@@ -162,13 +169,13 @@ fn write_file_list(pdf: &mut Pdf, id: Ref, files: &[(&str, Ref)], is_endless: bo
 }
 
 /// Writes a file inside the document and returns the number of its description.
-fn write_attached(pdf: &mut Pdf, numbers: &mut Numbers, name: &str) -> Ref {
-    let (id, content) = (numbers.next(), numbers.next());
-    pdf.embedded_file(content, b"Invented content");
+fn write_attached(pdf: &mut Pdf, numbers: &mut Numbers, name: &str, content: &[u8]) -> Ref {
+    let (id, file) = (numbers.next(), numbers.next());
+    pdf.embedded_file(file, content);
     pdf.file_spec(id)
         .path(Str(b"old-name"))
         .unic_file(TextStr(name))
-        .embedded_file(content);
+        .embedded_file(file);
     id
 }
 
@@ -195,6 +202,12 @@ fn write_page(pdf: &mut Pdf, numbers: &mut Numbers, tree: Ref, shared: &Shared, 
         .map(|annotation| write_annotation(pdf, numbers, annotation))
         .collect();
 
+    let photos: Vec<Ref> = page
+        .photos
+        .iter()
+        .map(|photo| write_photo(pdf, numbers, photo))
+        .collect();
+
     let mut writer = pdf.page(id);
     writer.parent(tree);
     writer.media_box(Rect::new(0.0, 0.0, A4.0, A4.1));
@@ -204,8 +217,32 @@ fn write_page(pdf: &mut Pdf, numbers: &mut Numbers, tree: Ref, shared: &Shared, 
     writer.rotate(page.rotation);
     writer.contents(content);
     writer.annotations(annotations);
-    shared.list_in(&mut writer.resources());
+    shared.list_in(&mut writer.resources(), &photos);
     id
+}
+
+/// Writes a photo the way the camera wrote it and returns its number, or that of a group with it inside.
+fn write_photo(pdf: &mut Pdf, numbers: &mut Numbers, photo: &Photo) -> Ref {
+    let id = numbers.next();
+    let mut image = pdf.image_xobject(id, &photo.content);
+    image.width(1).height(1);
+    image.color_space().device_gray();
+    image.bits_per_component(8);
+    image.filter(Filter::DctDecode);
+    image.finish();
+    if !photo.is_in_group {
+        return id;
+    }
+    let group = numbers.next();
+    let mut form = pdf.form_xobject(group, b"");
+    form.bbox(Rect::new(0.0, 0.0, 1.0, 1.0));
+    // A hostile document can have a group that holds itself
+    form.resources()
+        .x_objects()
+        .pair(Name(b"Photo"), id)
+        .pair(Name(b"Itself"), group);
+    form.finish();
+    group
 }
 
 /// Writes an annotation with what it looks like and returns its number.
@@ -237,7 +274,7 @@ fn write_annotation(pdf: &mut Pdf, numbers: &mut Numbers, annotation: Annotation
             writer.pair(Name(b"T"), TextStr(author));
         }
         Annotation::File(_, name) => {
-            let file = write_attached(pdf, numbers, name);
+            let file = write_attached(pdf, numbers, name, b"Invented content");
             let mut writer = pdf.indirect(id).dict();
             writer.pair(Name(b"Type"), Name(b"Annot"));
             writer.pair(Name(b"Subtype"), Name(b"FileAttachment"));

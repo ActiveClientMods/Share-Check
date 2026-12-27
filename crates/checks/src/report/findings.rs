@@ -29,6 +29,18 @@ impl Findings {
         self.found.push(finding);
     }
 
+    /// Returns whether the same property with the same value was already found. It is `false` for all other
+    /// findings.
+    pub fn has_property_of(&self, finding: &Finding) -> bool {
+        let Finding::Property { name, value, .. } = finding else {
+            return false;
+        };
+        self.found.iter().any(|known| {
+            matches!(known, Finding::Property { name: known_name, value: known_value, .. }
+                if known_name == name && known_value == value)
+        })
+    }
+
     /// Keeps a secret and returns the number that its finding needs.
     pub fn keep_secret(&mut self, secret: String) -> u32 {
         self.secrets.keep(secret)
