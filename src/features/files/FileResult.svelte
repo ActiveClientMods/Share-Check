@@ -11,8 +11,10 @@
   import ReportDetails from "../findings/ReportDetails.svelte";
   import { Selection } from "../findings/selection.svelte";
   import PageView from "../pages/PageView.svelte";
+  import CopyResult from "./CopyResult.svelte";
   import { FAILURES } from "./failures";
   import { fileState } from "./file-state";
+  import { resultText } from "./result-text";
 
   /** What is shown. */
   interface Props {
@@ -39,7 +41,10 @@
     <header>
       <div>
         <h1>{file.name}</h1>
-        <Button icon={RotateCw} onclick={checkAgain}>{m.checkAgain()}</Button>
+        <p class="actions">
+          <Button icon={RotateCw} onclick={checkAgain}>{m.checkAgain()}</Button>
+          {#if outcome}<CopyResult write={() => resultText(file)} />{/if}
+        </p>
       </div>
       <p class="facts">
         {#if report}<span>{FILE_KINDS[report.fileKind]()}</span>{/if}
@@ -124,6 +129,13 @@
     flex: 1 1 12rem;
     font: var(--type-title);
     overflow-wrap: anywhere;
+  }
+
+  .actions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .facts,

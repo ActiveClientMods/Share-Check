@@ -4,7 +4,7 @@
   import type { Finding } from "../../backend/generated/Finding";
   import { m } from "../../paraglide/messages";
   import type { RevealSecret } from "../../state/window-state";
-  import { documentPlace, revealedText } from "./groups";
+  import { documentPlace, remark, revealedText } from "./groups";
   import FurtherPlaces from "./FurtherPlaces.svelte";
   import PlaceText from "./PlaceText.svelte";
   import SecretText from "./SecretText.svelte";
@@ -37,12 +37,7 @@
   {:else}
     <div>
       <q>{text}</q>
-      {#if "author" in finding && finding.author}
-        <small>{m.commentBy({ author: finding.author })}</small>
-      {/if}
-      {#if finding.kind === "hiddenLayer" && finding.names.length > 0}
-        <small>{m.hiddenLayer({ name: finding.names.join(", ") })}</small>
-      {/if}
+      {#if remark(finding)}<small>{remark(finding)}</small>{/if}
     </div>
   {/if}
   {#if place.kind === "page"}

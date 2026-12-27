@@ -445,6 +445,14 @@ export const coordinates: ((inputs?: CoordinatesInputs, options?: { locale?: "en
 */
 export const copy: ((inputs?: CopyInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<CopyInputs, { locale?: "en" | "de" }, {}>;
 /**
+* | output |
+* | --- |
+* | "Copy result" |
+*
+*/
+declare const copyresult1: ((inputs?: Copyresult1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Copyresult1Inputs, { locale?: "en" | "de" }, {}>;
+export { copyresult1 as "copyResult" };
+/**
 * | countPlural | output |
 * | --- | --- |
 * | "one" | "{count} file" |
@@ -1391,6 +1399,14 @@ export { removenamedfile2 as "removeNamedFile" };
 /**
 * | output |
 * | --- |
+* | "Copied" |
+*
+*/
+declare const resultcopied1: ((inputs?: Resultcopied1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Resultcopied1Inputs, { locale?: "en" | "de" }, {}>;
+export { resultcopied1 as "resultCopied" };
+/**
+* | output |
+* | --- |
 * | "Personal data in logs" |
 *
 */
@@ -1788,6 +1804,7 @@ export type Choosefiles1Inputs = {};
 export type Commentby1Inputs = { author: NonNullable<unknown> };
 export type CoordinatesInputs = {};
 export type CopyInputs = {};
+export type Copyresult1Inputs = {};
 export type Countfiles1Inputs = { count: NonNullable<unknown> };
 export type Countfindings1Inputs = { count: NonNullable<unknown> };
 export type Coverdarkshape2Inputs = {};
@@ -1906,6 +1923,7 @@ export type Propertytitle1Inputs = {};
 export type Removeallfiles2Inputs = {};
 export type Removefile1Inputs = {};
 export type Removenamedfile2Inputs = { name: NonNullable<unknown> };
+export type Resultcopied1Inputs = {};
 export type Searchpersonaldata2Inputs = {};
 export type Searchpersonaldataexplanation3Inputs = {};
 export type Showonpage2Inputs = {};

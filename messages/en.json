@@ -13,6 +13,8 @@
   "removeNamedFile": "Remove {name} from list",
   "removeAllFiles": "Remove all from list",
   "copy": "Copy",
+  "copyResult": "Copy result",
+  "resultCopied": "Copied",
   "keyDelete": "Del",
   "countFiles": [
     {

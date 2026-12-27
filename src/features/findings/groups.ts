@@ -112,6 +112,20 @@ export function revealedText(finding: Finding): string {
 }
 
 /**
+ * Says what else is known about a finding.
+ *
+ * @param finding - The finding.
+ * @returns Who wrote it or on which layer it is, or nothing.
+ */
+export function remark(finding: Finding): string | undefined {
+  if ("author" in finding && finding.author) return m.commentBy({ author: finding.author });
+  if (finding.kind === "hiddenLayer" && finding.names.length > 0) {
+    return m.hiddenLayer({ name: finding.names.join(", ") });
+  }
+  return undefined;
+}
+
+/**
  * Says where a finding is that belongs to the document as a whole.
  *
  * @param finding - The finding.

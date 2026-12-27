@@ -56,6 +56,7 @@
 /** @typedef {{ author: NonNullable<unknown> }} Commentby1Inputs */
 /** @typedef {{}} CoordinatesInputs */
 /** @typedef {{}} CopyInputs */
+/** @typedef {{}} Copyresult1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfiles1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfindings1Inputs */
 /** @typedef {{}} Coverdarkshape2Inputs */
@@ -174,6 +175,7 @@
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
+/** @typedef {{}} Resultcopied1Inputs */
 /** @typedef {{}} Searchpersonaldata2Inputs */
 /** @typedef {{}} Searchpersonaldataexplanation3Inputs */
 /** @typedef {{}} Showonpage2Inputs */
@@ -442,6 +444,10 @@ export const coordinates = /** @type {(inputs: CoordinatesInputs) => LocalizedSt
 
 export const copy = /** @type {(inputs: CopyInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Kopieren`)
+};
+
+export const copyresult1 = /** @type {(inputs: Copyresult1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ergebnis kopieren`)
 };
 
 export const countfiles1 = /** @type {(inputs: Countfiles1Inputs) => LocalizedString} */ (i) => {
@@ -926,6 +932,10 @@ export const removefile1 = /** @type {(inputs: Removefile1Inputs) => LocalizedSt
 
 export const removenamedfile2 = /** @type {(inputs: Removenamedfile2Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`${i?.name} aus der Liste entfernen`)
+};
+
+export const resultcopied1 = /** @type {(inputs: Resultcopied1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Kopiert`)
 };
 
 export const searchpersonaldata2 = /** @type {(inputs: Searchpersonaldata2Inputs) => LocalizedString} */ () => {

@@ -85,6 +85,10 @@ Logs can be of any size. Names, addresses and other data about people are not se
 
 A phone number without a plus and without a name in front of it can't be told from other numbers. In the pages and programs of recorded web requests only secrets are searched for, as they are full of the addresses of their authors.
 
+## Copy the result
+
+The button with two sheets next to the name of the file copies its result as text, for example for a message or a note. "Copy result" in the menu of the right mouse button does the same. The text has the name of the file, what was checked and what was not, and all findings with their places. Secrets stay masked, also while the window shows them. All other findings are written out, so look at the text before you send it.
+
 ## Check a file again
 
 When you changed a file, press "Check again". Share Check reads it from the disk once more. F5 does this for all files.
