@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::{env, fs, io};
 
-use test_files::pdf::{Page, build};
+use test_files::pdf::{Page, bomb, build};
 
 /// Writes all files over those of an earlier run.
 ///
@@ -17,6 +17,7 @@ fn main() -> io::Result<()> {
     fs::create_dir_all(&folder)?;
     fs::write(folder.join("covered-name.pdf"), covered_name())?;
     fs::write(folder.join("clean.pdf"), clean())?;
+    fs::write(folder.join("bomb.pdf"), bomb()?)?;
     fs::write(folder.join("damaged.pdf"), &clean()[..40])
 }
 
