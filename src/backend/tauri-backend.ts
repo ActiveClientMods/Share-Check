@@ -32,6 +32,27 @@ export class TauriBackend implements Backend {
   }
 
   /**
+   * Calls a function each time files are held over the window or no longer are.
+   *
+   * @param listener - Gets whether files are over the window.
+   * @returns A promise of the function that ends the subscription.
+   */
+  onFilesOverWindow(listener: (isOver: boolean) => void): Promise<Unsubscribe> {
+    return listen<boolean>("files-over-window", ({ payload }) => {
+      listener(payload);
+    });
+  }
+
+  /**
+   * Opens the dialog of Windows to choose files.
+   *
+   * @returns A promise that is done when the dialog opens.
+   */
+  chooseFiles(): Promise<void> {
+    return invoke("choose_files");
+  }
+
+  /**
    * Says that the window listens now.
    *
    * @returns A promise that is done when the Rust part knows.

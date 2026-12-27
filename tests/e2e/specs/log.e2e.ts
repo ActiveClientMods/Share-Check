@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from "node:fs";
-import { $$, expect } from "@wdio/globals";
+import { $, expect } from "@wdio/globals";
 import { LOG } from "../support/paths";
 import { startAgain } from "../support/start-again";
 import { builtFile } from "../support/test-files";
@@ -10,7 +10,7 @@ describe("Given the open app without files", () => {
       const start = statSync(LOG).size;
 
       startAgain(builtFile("covered-name.pdf"), builtFile("damaged.pdf"));
-      await expect($$("article[aria-busy=false]")).toBeElementsArrayOfSize(2);
+      await expect($("nav [role=status]")).toHaveText("2 files, 1 with findings");
 
       const log = readFileSync(LOG).subarray(start).toString();
       expect(log).toContain("Files were added count=2");

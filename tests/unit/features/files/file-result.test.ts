@@ -15,7 +15,7 @@ describe("Given a file that was added", () => {
       const { getByRole, getByText } = render(FileResult, { file: { number: 0, name: "offer.pdf" } });
 
       expect(getByRole("article").getAttribute("aria-busy")).toBe("true");
-      expect(getByText("Checking.")).toBeTruthy();
+      expect(getByText("Checking")).toBeTruthy();
     });
   });
 

@@ -33,8 +33,10 @@ fn main() -> tauri::Result<()> {
                 intake::on_second_start(app, arguments, Path::new(&folder));
             },
         ))
+        .plugin(tauri_plugin_dialog::init())
         .manage(intake::Intake::default())
         .invoke_handler(tauri::generate_handler![
+            intake::choose::choose_files,
             intake::window_ready,
             log::open_log,
             log::window_entry::write_log

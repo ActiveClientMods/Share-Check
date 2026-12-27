@@ -58,7 +58,7 @@ Sizes are in `rem`, so they follow the text size of the user.
 
 ## Layout
 
-The files are on the left with their state, the selected file is on the right. Its facts are on top, then the findings in groups, then what was checked and what was not. In a narrow window the list moves above the file.
+The files are on the left with their state, the selected file is on the right. Its facts are on top, with what was checked and what was not, so nobody has to scroll past the findings for them. Then come the findings in groups. In a narrow window the list moves above the file.
 
 ## Motion
 

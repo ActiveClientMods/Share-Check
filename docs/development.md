@@ -17,7 +17,7 @@ src/                  the window, in Svelte. It only shows results
   App.svelte          the whole window
   backend/            the one layer that talks to Rust, with types generated from the Rust types
   components/         parts of the interface that know nothing about files
-  features/           what the user sees and does, one folder each
+  features/           what the user sees and does, one folder each: start, files, findings, drop and log
   log/                sends what the window logs to the log file
   paraglide/          the compiled messages, made by `bun run i18n`
   state/              what the window knows, in classes with runes
@@ -100,7 +100,7 @@ Dropping files uses the real mouse, so the tests take it over for a moment. Don'
 
 ## How files get into the app
 
-Files are dropped on the window or named when the app starts. Both ways end in `src-tauri/src/intake`. Files that come before the window can show them wait there.
+Files are dropped on the window, chosen in the dialog of Windows, or named when the app starts. All ways end in `src-tauri/src/intake`. Files that come before the window can show them wait there.
 
 The installer adds the entry "Check with Share Check" to the Explorer menu, in the language of the installer. `src-tauri/installer/hooks.nsh` lists the kinds of files that get it. Windows 11 only shows it under "Show more options", as the first level needs a signed app.
 
@@ -130,7 +130,7 @@ A worker reads nothing before its limits are set, and its error messages are thr
 
 ```
 cargo run -p test-files -- tests/out/files
-tests/installer/check-installer.ps1 -Installer <setup.exe> -Folder tests/out/files -ExpectedText 'Erika Muster'
+tests/installer/check-installer.ps1 -Installer <setup.exe> -Folder tests/out/files -File covered-name.pdf -ExpectedText 'Erika Muster'
 ```
 
 It installs the app for the current user, runs the menu entry, reads the window and uninstalls the app. It stops when Share Check is already installed. CI runs it on every change to the code. The installer only downloads something when WebView2 is missing, which is part of Windows 11.

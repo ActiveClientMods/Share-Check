@@ -1,30 +1,64 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-
   "summary": "Zeigt, was eine Datei verraten würde, bevor sie verschickt wird.",
-  "dropHere": "Dateien hier ablegen.",
+  "startExplanation": "Share Check sucht nach Dingen, die noch in einer PDF-Datei stecken, obwohl sie niemand sieht. Die Datei wird nur gelesen, und zwar auf diesem Computer.",
+  "chooseFiles": "Dateien auswählen",
+  "orDrop": "oder in dieses Fenster ziehen",
+  "dropToCheck": "Zum Prüfen ablegen",
   "files": "Dateien",
-  "checking": "Wird geprüft.",
-
-  "findings": "Funde",
+  "addFiles": "Hinzufügen",
+  "countFiles": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} Datei",
+        "countPlural=other": "{count} Dateien"
+      }
+    }
+  ],
+  "progressRunning": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} Datei wird geprüft",
+        "countPlural=other": "{count} Dateien werden geprüft"
+      }
+    }
+  ],
+  "progressDone": "{files}, {found} mit Funden",
+  "stateChecking": "Wird geprüft",
+  "stateNotChecked": "Nicht geprüft",
+  "stateNothingFound": "Nichts gefunden",
+  "countFindings": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} Fund",
+        "countPlural=other": "{count} Funde"
+      }
+    }
+  ],
+  "kindPdf": "PDF-Dokument",
   "nothingFound": "In dem, was geprüft wurde, wurde nichts gefunden.",
   "checked": "Geprüft: {checks}",
   "notChecked": "Nicht geprüft: {gaps}",
-  "findingOnPage": "{problem}, Seite {page}, {left} mm von links, {top} mm von oben",
-
+  "placePage": "Seite {page}",
+  "placeOnPage": "{left} mm von links, {top} mm von oben",
+  "adviceCoveredText": "Der Text steckt noch in der Datei, und jeder kann ihn herauskopieren. Im Original löschen und die Datei neu erstellen.",
+  "adviceRedactionMark": "Der Text ist nur markiert. Die Markierungen im PDF-Programm anwenden, dann ist er weg.",
   "checkCoveredText": "Verdeckter Text",
-
   "gapTextInImages": "Text in Bildern",
   "gapHiddenLayers": "Ausgeblendete Ebenen",
   "gapUnreadableFonts": "Text in einer Schrift, die nicht lesbar ist",
-  "gapFurtherFindings": "Weitere Funde nach den 1000, die angezeigt werden",
-
+  "gapFurtherFindings": "Funde nach den ersten 1000",
   "coverDarkShape": "Text unter einem dunklen Balken",
   "coverLightShape": "Text unter einer hellen Fläche",
   "coverImage": "Text unter einem Bild",
   "coverSameColor": "Text in der Farbe seines Hintergrunds",
   "coverRedactionMark": "Text, der zum Schwärzen markiert, aber noch da ist",
-
   "failureNotFound": "Diese Datei ist nicht mehr da. Nachsehen, wo sie liegt, und sie erneut hinzufügen.",
   "failureNoAccess": "Für diese Datei fehlt die Berechtigung. Beim Besitzer nachfragen oder sie in einen eigenen Ordner kopieren.",
   "failureInUse": "Ein anderes Programm verwendet diese Datei. Dort schließen und die Datei erneut hinzufügen.",
@@ -37,7 +71,6 @@
   "failureTimedOut": "Die Prüfung dauerte länger als eine Minute und wurde beendet. Diese Datei ist nicht geprüft.",
   "failureStopped": "Die Prüfung brach vorzeitig ab. Diese Datei ist nicht geprüft. Vielleicht ist sie beschädigt oder braucht zu viel Speicher.",
   "failureInternal": "Share Check hat bei dieser Datei einen Fehler gemacht. Ihre Prüfung ist nicht vollständig.",
-
   "openLog": "Protokoll öffnen",
   "openLogFailed": "Das Protokoll konnte nicht geöffnet werden."
 }

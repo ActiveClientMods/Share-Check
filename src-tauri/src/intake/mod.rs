@@ -1,8 +1,10 @@
-//! How files get into the app. They are dropped on the window, or named when the app is started.
+//! How files get into the app. They are dropped on the window, chosen in a dialog, or
+//! named when the app is started.
 //!
 //! All ways end in [`add`], which tells the window about the files and starts their checks.
 
 mod added_file;
+pub mod choose;
 mod drops;
 mod start;
 mod waiting;
