@@ -1,4 +1,4 @@
-//! Takes the parts that don't belong to the picture out of JPEG and PNG files.
+//! Takes the parts that don't belong to the picture out of JPEG and PNG files. HEIC files have their own reader.
 
 use std::io::Read;
 

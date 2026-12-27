@@ -26,6 +26,19 @@ pub fn field(tag: Tag, value: Value) -> Field {
 /// Degrees, minutes and seconds with the letter of a direction.
 pub type Angle<'a> = ([u32; 3], &'a str);
 
+/// Returns the fields that say where a photo was taken.
+#[must_use]
+pub fn location(latitude: Angle<'_>, longitude: Angle<'_>) -> [Field; 4] {
+    let angle =
+        |parts: [u32; 3]| Value::Rational(parts.map(|num| Rational { num, denom: 1 }).to_vec());
+    [
+        text(Tag::GPSLatitudeRef, latitude.1),
+        field(Tag::GPSLatitude, angle(latitude.0)),
+        text(Tag::GPSLongitudeRef, longitude.1),
+        field(Tag::GPSLongitude, angle(longitude.0)),
+    ]
+}
+
 /// Returns the data of a camera with these fields.
 ///
 /// # Panics
@@ -67,12 +80,9 @@ impl Jpeg {
     /// Adds where the photo was taken.
     #[must_use]
     pub fn location(self, latitude: Angle<'_>, longitude: Angle<'_>) -> Self {
-        let angle =
-            |parts: [u32; 3]| Value::Rational(parts.map(|num| Rational { num, denom: 1 }).to_vec());
-        self.field(text(Tag::GPSLatitudeRef, latitude.1))
-            .field(field(Tag::GPSLatitude, angle(latitude.0)))
-            .field(text(Tag::GPSLongitudeRef, longitude.1))
-            .field(field(Tag::GPSLongitude, angle(longitude.0)))
+        location(latitude, longitude)
+            .into_iter()
+            .fold(self, Self::field)
     }
 
     /// Adds a segment, such as 0xFE for a remark.

@@ -1,6 +1,6 @@
 # Using Share Check
 
-Share Check shows what is still in a file although nobody sees it, and finds passwords and other secrets in logs. It only reads files, on your computer, and never changes them. [Privacy](privacy.md) says what leaves your computer. At the moment it checks PDF, Word, Excel and PowerPoint files, photos (JPEG and PNG), logs and other texts, and recorded web requests (HAR).
+Share Check shows what is still in a file although nobody sees it, and finds passwords and other secrets in logs. It only reads files, on your computer, and never changes them. [Privacy](privacy.md) says what leaves your computer. At the moment it checks PDF, Word, Excel and PowerPoint files, photos (JPEG, PNG, HEIC and AVIF), logs and other texts, and recorded web requests (HAR).
 
 ## What it finds
 
