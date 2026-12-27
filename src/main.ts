@@ -17,4 +17,7 @@ const fileList = new FileList();
 await backend.onFilesAdded((files) => {
   fileList.add(files);
 });
+await backend.onFileChecked(({ number, outcome }) => {
+  fileList.finish(number, outcome);
+});
 mount(App, { target, props: { fileList } });

@@ -3088,6 +3088,7 @@ dependencies = [
 name = "share-check"
 version = "0.1.0"
 dependencies = [
+ "checks",
  "serde",
  "tauri",
  "tauri-build",

@@ -1,6 +1,7 @@
 <!-- The whole window. -->
 <script lang="ts">
   import PageHeading from "./components/PageHeading.svelte";
+  import FileResult from "./features/files/FileResult.svelte";
   import type { FileList } from "./state/file-list.svelte";
 
   /** What the window shows. */
@@ -17,7 +18,7 @@
   {#if fileList.files.length > 0}
     <ul aria-label="Files">
       {#each fileList.files as file (file.number)}
-        <li>{file.name}</li>
+        <li><FileResult {file} /></li>
       {/each}
     </ul>
   {:else}

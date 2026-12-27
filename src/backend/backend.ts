@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 import type { AddedFile } from "./generated/AddedFile";
+import type { FileChecked } from "./generated/FileChecked";
 
 /** Ends a subscription. */
 export type Unsubscribe = () => void;
@@ -18,4 +19,12 @@ export interface Backend {
    * @returns A promise of the function that ends the subscription.
    */
   onFilesAdded(listener: (files: readonly AddedFile[]) => void): Promise<Unsubscribe>;
+
+  /**
+   * Calls a function each time the check of a file ended.
+   *
+   * @param listener - Gets the number of the file and how its check ended.
+   * @returns A promise of the function that ends the subscription.
+   */
+  onFileChecked(listener: (file: FileChecked) => void): Promise<Unsubscribe>;
 }

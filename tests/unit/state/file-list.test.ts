@@ -16,3 +16,19 @@ describe("Given a list with one file", () => {
     });
   });
 });
+
+describe("Given a list with two files", () => {
+  describe("When the check of one ends", () => {
+    test("Then only this file has an outcome", () => {
+      const list = new FileList();
+      list.add([
+        { number: 0, name: "a.pdf" },
+        { number: 1, name: "b.pdf" },
+      ]);
+
+      list.finish(1, { status: "failure", failure: "damaged" });
+
+      expect(list.files.map((file) => file.outcome)).toEqual([undefined, { status: "failure", failure: "damaged" }]);
+    });
+  });
+});
