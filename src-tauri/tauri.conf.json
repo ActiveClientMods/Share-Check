@@ -39,6 +39,7 @@
         "installMode": "currentUser",
         "languages": ["English", "German"],
         "installerIcon": "icons/icon.ico",
+        "sidebarImage": "installer/sidebar.bmp",
         "uninstallerIcon": "icons/icon.ico",
         "installerHooks": "installer/hooks.nsh"
       }

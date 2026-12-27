@@ -1,5 +1,5 @@
 /**
- * Draws the logo and makes the icon of the app from it. Run it with `bun run icon` after a change.
+ * Draws the logo and makes the icon of the app and the picture in the installer from it. Run it with `bun run icon` after a change.
  *
  * @remarks
  * The logo is a page with a folded corner. Two lines cut it into an S. Windows shows it in many
@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { toBitmap } from "./bitmap";
 
 /** The logo at one size, in pixels. */
 interface Drawing {
@@ -28,6 +29,8 @@ interface Drawing {
 
 const PAGE = "#17808f";
 const FOLD = "#8fd3dc";
+/** The side of the window in light mode, `--side` in `tokens.css`. */
+const SIDE = "#f1f5f6";
 const ROOT = resolve(import.meta.dirname, "..");
 
 /** The logo for everything that isn't an icon of Windows. */
@@ -45,13 +48,18 @@ const ICONS: readonly Drawing[] = [
   { size: 256, stroke: 54, line: 27, width: 172, radius: 11 },
 ];
 
+/** The picture beside the first and the last page of the installer, in the size that Windows shows without scaling. */
+const SIDEBAR = { width: 164, height: 314 };
+/** How much larger the picture is in the file, so it stays sharp on screens with scaling. */
+const SIDEBAR_SCALE = 2;
+
 /**
- * Draws the logo.
+ * Draws the shapes of the logo.
  *
  * @param drawing - The logo at one size.
- * @returns The picture as SVG.
+ * @returns The shapes as SVG.
  */
-function draw({ size, stroke, line, width, radius: r }: Drawing): string {
+function shapes({ size, stroke, line, width, radius: r }: Drawing): string {
   const left = Math.floor((size - width) / 2);
   const top = Math.floor((size - 3 * stroke - 2 * line) / 2);
   const right = left + width;
@@ -66,25 +74,48 @@ function draw({ size, stroke, line, width, radius: r }: Drawing): string {
     `H${left + r}a${r} ${r} 0 0 1-${r}-${r}V${top + r}a${r} ${r} 0 0 1 ${r}-${r}Z`,
   ].join("");
   const corner = `M${fold} ${top}L${right} ${a}H${fold + r}a${r} ${r} 0 0 1-${r}-${r}Z`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
-  <path fill="${PAGE}" d="${page}" />
+  return `  <path fill="${PAGE}" d="${page}" />
   <path fill="${FOLD}" d="${corner}" />
-</svg>
 `;
 }
 
 /**
- * Turns the logo into a PNG file.
+ * Puts shapes into a square picture.
  *
- * @param drawing - The logo at one size.
+ * @param size - The width and height of the picture.
+ * @param content - The shapes as SVG.
+ * @returns The picture as SVG.
+ */
+function picture(size: number, content: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">\n${content}</svg>\n`;
+}
+
+/**
+ * Draws the picture in the installer, with the logo in its middle.
+ *
+ * @returns The picture as SVG. It is square, as Tauri only takes such pictures, and only its left part counts.
+ */
+function drawSidebar(): string {
+  const { width, height } = SIDEBAR;
+  const scale = 2;
+  const [x, y] = [width, height].map((length) => (length - scale * LOGO.size) / 2);
+  const logo = `<g transform="translate(${x} ${y}) scale(${scale})">\n${shapes(LOGO)}</g>\n`;
+  return picture(height, `<rect width="${height}" height="${height}" fill="${SIDE}" />\n${logo}`);
+}
+
+/**
+ * Turns a square picture into a PNG file.
+ *
+ * @param svg - The picture.
+ * @param pixels - The width and height of the file.
  * @returns The content of the file.
  */
-function render(drawing: Drawing): Buffer {
+function render(svg: string, pixels: number): Buffer {
   const folder = mkdtempSync(join(tmpdir(), "share-check-icon-"));
   const source = join(folder, "icon.svg");
-  writeFileSync(source, draw(drawing));
+  writeFileSync(source, svg);
   const tauri = resolve(ROOT, "node_modules/@tauri-apps/cli/tauri.js");
-  const size = drawing.size.toString();
+  const size = pixels.toString();
   // Its warnings are about fonts of this computer, which the logo doesn't use. A failure still throws
   execFileSync(process.execPath, [tauri, "icon", source, "--output", folder, "--png", size], {
     cwd: ROOT,
@@ -120,7 +151,12 @@ function pack(pictures: readonly { readonly size: number; readonly png: Buffer }
   return Buffer.concat([header, ...pictures.map(({ png }) => png)]);
 }
 
-writeFileSync(resolve(ROOT, "assets/logo.svg"), draw(LOGO));
-const icon = pack(ICONS.map((drawing) => ({ size: drawing.size, png: render(drawing) })));
+writeFileSync(resolve(ROOT, "assets/logo.svg"), picture(LOGO.size, shapes(LOGO)));
+const icon = pack(
+  ICONS.map((drawing) => ({ size: drawing.size, png: render(picture(drawing.size, shapes(drawing)), drawing.size) })),
+);
 writeFileSync(resolve(ROOT, "src-tauri/icons/icon.ico"), icon);
-console.log("Drew assets/logo.svg and src-tauri/icons/icon.ico");
+const height = SIDEBAR.height * SIDEBAR_SCALE;
+const sidebar = toBitmap(render(drawSidebar(), height), height, SIDEBAR.width * SIDEBAR_SCALE);
+writeFileSync(resolve(ROOT, "src-tauri/installer/sidebar.bmp"), sidebar);
+console.log("Drew assets/logo.svg, src-tauri/icons/icon.ico and src-tauri/installer/sidebar.bmp");

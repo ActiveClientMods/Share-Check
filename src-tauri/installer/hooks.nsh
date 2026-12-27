@@ -1,5 +1,10 @@
 ; Adds the entry "Check with Share Check" to the menu of Explorer and removes it again.
-; Windows 11 shows it under "Show more options". Tauri calls the macros named NSIS_HOOK.
+; Windows 11 shows it under "Show more options". Tauri includes this file before the pages of the
+; installer and calls the macros named NSIS_HOOK.
+
+; Lets Windows scale the window on a screen with another scaling. Tauri sets PerMonitorV2, but then the
+; titles of the first and the last page keep the wrong size there and are cut off
+ManifestDPIAwareness System
 
 ; Calls a macro with the extension of each kind of file that Share Check can check
 !macro ForEachFileType Action
