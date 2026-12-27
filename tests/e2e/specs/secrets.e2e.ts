@@ -17,9 +17,9 @@ describe("Given the open app without files", () => {
       await expect($("section[aria-label='Tokens and keys for services']")).toHaveText(/ghp_•{8}\s+GitHub\s+Line 3/);
       await expect($("body")).not.toHaveText(/Sommer-2026/);
 
-      await passwords.$("button[aria-label=Show]").click();
+      await passwords.$("button[aria-label='Show secret']").click();
       await expect(passwords.$("q")).toHaveText("Sommer-2026");
-      await passwords.$("button[aria-label=Hide]").click();
+      await passwords.$("button[aria-label='Hide secret']").click();
       await expect(passwords.$("q")).toHaveText("••••••••");
 
       expect(readFileSync(LOG).subarray(start).toString()).not.toMatch(/Sommer|ghp_|server\.log/);

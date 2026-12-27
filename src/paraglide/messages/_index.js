@@ -91,6 +91,8 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Kindtext1Inputs */
 /** @typedef {{}} Kindwebrequests2Inputs */
 /** @typedef {{}} Kindword1Inputs */
+/** @typedef {{}} LanguageInputs */
+/** @typedef {{}} Languageofwindows2Inputs */
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
@@ -1396,7 +1398,7 @@ export { gapunreadableproperties2 as "gapUnreadableProperties" }
 /**
 * | output |
 * | --- |
-* | "Hide" |
+* | "Hide secret" |
 *
 * @param {Hidesecret1Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -1513,6 +1515,35 @@ const kindword1 = /** @type {((inputs?: Kindword1Inputs, options?: { locale?: "e
 	return __en.kindword1(inputs)
 });
 export { kindword1 as "kindWord" }
+/**
+* | output |
+* | --- |
+* | "Language" |
+*
+* @param {LanguageInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const language = /** @type {((inputs?: LanguageInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<LanguageInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.language(inputs)
+	return __en.language(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "As in Windows" |
+*
+* @param {Languageofwindows2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const languageofwindows2 = /** @type {((inputs?: Languageofwindows2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Languageofwindows2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.languageofwindows2(inputs)
+	return __en.languageofwindows2(inputs)
+});
+export { languageofwindows2 as "languageOfWindows" }
 /**
 * | output |
 * | --- |
@@ -2431,7 +2462,7 @@ export { showpage1 as "showPage" }
 /**
 * | output |
 * | --- |
-* | "Show" |
+* | "Show secret" |
 *
 * @param {Showsecret1Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options

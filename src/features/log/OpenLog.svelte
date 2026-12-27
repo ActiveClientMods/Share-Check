@@ -17,21 +17,16 @@
   }
 </script>
 
-<footer>
+<div>
   {#if hasFailed}<p role="alert">{m.openLogFailed()}</p>{/if}
   <button type="button" onclick={open}>{m.openLog()}</button>
-</footer>
+</div>
 
 <style>
-  footer {
+  div {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: var(--space-3);
-    padding: var(--space-1) var(--space-3);
-    border-top: 1px solid var(--rule);
-    background: var(--side);
-    font: var(--type-small);
   }
 
   button {

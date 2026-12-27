@@ -251,11 +251,11 @@ describe("Given the report of a file", () => {
       const revealSecret = mock(() => Promise.resolve("hunter2"));
       const { getByRole, findByText, queryByText } = renderLog(revealSecret);
 
-      await fireEvent.click(getByRole("button", { name: "Show" }));
+      await fireEvent.click(getByRole("button", { name: "Show secret" }));
       expect(await findByText("hunter2")).toBeTruthy();
       expect(revealSecret).toHaveBeenCalledWith(4);
 
-      await fireEvent.click(getByRole("button", { name: "Hide" }));
+      await fireEvent.click(getByRole("button", { name: "Hide secret" }));
       expect(queryByText("hunter2")).toBeNull();
     });
   });

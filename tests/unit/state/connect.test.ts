@@ -3,6 +3,7 @@ import type { Backend } from "../../../src/backend/backend";
 import type { AddedFile } from "../../../src/backend/generated/AddedFile";
 import type { FileChecked } from "../../../src/backend/generated/FileChecked";
 import { connect } from "../../../src/state/connect.svelte";
+import { Language } from "../../../src/state/language.svelte";
 import { reportOf } from "../support/files";
 
 /** Gets what the Rust part sends. */
@@ -135,7 +136,7 @@ describe("Given a window that is connected to the Rust part", () => {
   describe("When a file is held over it, dropped and checked", () => {
     test("Then the window follows each step", async () => {
       const backend = new FakeBackend();
-      const props = await connect(backend);
+      const props = await connect(backend, new Language(localStorage));
 
       backend.hover?.(true);
       expect(props.isDropTarget).toBe(true);
@@ -153,7 +154,7 @@ describe("Given a window that is connected to the Rust part", () => {
   describe("When a secret is shown, two checked files are checked again and one of them is removed", () => {
     test("Then the Rust part hears of it, and the list forgets the old outcome and the file", async () => {
       const backend = new FakeBackend();
-      const { actions, fileList } = await connect(backend);
+      const { actions, fileList } = await connect(backend, new Language(localStorage));
       backend.add?.([
         { number: 3, name: "a.pdf" },
         { number: 4, name: "b.pdf" },

@@ -123,8 +123,8 @@
   "commentBy": "Von {author}",
   "unnamedFile": "Eine Datei ohne Namen",
   "emptySheet": "Ein leeres Blatt",
-  "showSecret": "Anzeigen",
-  "hideSecret": "Verbergen",
+  "showSecret": "Geheimnis anzeigen",
+  "hideSecret": "Geheimnis verbergen",
   "propertyAuthor": "Autor",
   "propertyLastEditor": "Zuletzt geändert von",
   "propertyCompany": "Firma",
@@ -211,5 +211,7 @@
   "failureStopped": "Die Prüfung brach vorzeitig ab. Diese Datei ist nicht geprüft. Vielleicht ist sie beschädigt oder braucht zu viel Speicher.",
   "failureInternal": "Share Check hat bei dieser Datei einen Fehler gemacht. Ihre Prüfung ist nicht vollständig.",
   "openLog": "Protokoll öffnen",
+  "language": "Sprache",
+  "languageOfWindows": "Wie Windows",
   "openLogFailed": "Das Protokoll konnte nicht geöffnet werden."
 }

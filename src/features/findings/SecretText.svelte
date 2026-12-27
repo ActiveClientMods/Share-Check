@@ -30,7 +30,7 @@
 
 <div>
   <span>
-    <q>{secret ?? masked}</q>
+    <q aria-live="polite">{secret ?? masked}</q>
     {#if name}<small>{name}</small>{/if}
   </span>
   <IconButton

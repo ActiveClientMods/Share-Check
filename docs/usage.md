@@ -78,6 +78,11 @@ A right click on a file has all of this in a menu. "Remove all from list" is the
 | Delete | Takes the selected file off the list |
 | F5 | Checks all files again |
 | Shift+F10 or the menu key | Opens the menu of the selected file |
+| Tab, then Enter or Space | Reaches and uses everything else |
+
+## Language
+
+The window is in English or German, as Windows is. "Language" at the lower left changes that at once, and Share Check remembers it. The entry in the Explorer menu keeps the language that was chosen when Share Check was installed.
 
 ## When something goes wrong
 
