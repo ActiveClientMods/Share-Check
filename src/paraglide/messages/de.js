@@ -8,16 +8,21 @@
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Advicedeletedtext2Inputs */
 /** @typedef {{}} Adviceexternallinks2Inputs */
+/** @typedef {{}} Adviceexternallinksonslides4Inputs */
 /** @typedef {{}} Advicehiddencells2Inputs */
+/** @typedef {{}} Advicehiddenobjects2Inputs */
 /** @typedef {{}} Advicehiddensheets2Inputs */
+/** @typedef {{}} Advicehiddenslides2Inputs */
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Advicelocation1Inputs */
+/** @typedef {{}} Adviceobjectsbesideslide3Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Advicepasswords1Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
 /** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Advicespeakernotes2Inputs */
 /** @typedef {{}} Advicetokens1Inputs */
 /** @typedef {{}} Advicetrackedtext2Inputs */
 /** @typedef {{}} Adviceveryhiddensheets3Inputs */
@@ -29,11 +34,14 @@
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{}} Checkexternallinks2Inputs */
 /** @typedef {{}} Checkhiddencells2Inputs */
+/** @typedef {{}} Checkhiddenobjects2Inputs */
 /** @typedef {{}} Checkhiddensheets2Inputs */
+/** @typedef {{}} Checkhiddenslides2Inputs */
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checklocation1Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{}} Checksecrets1Inputs */
+/** @typedef {{}} Checkspeakernotes2Inputs */
 /** @typedef {{}} Checktrackedchanges2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
@@ -86,6 +94,7 @@
 /** @typedef {{}} Kindexcel1Inputs */
 /** @typedef {{}} Kindimage1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
+/** @typedef {{}} Kindpowerpoint2Inputs */
 /** @typedef {{}} Kindtext1Inputs */
 /** @typedef {{}} Kindwebrequests2Inputs */
 /** @typedef {{}} Kindword1Inputs */
@@ -94,6 +103,7 @@
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
+/** @typedef {{}} Objectwithouttext2Inputs */
 /** @typedef {{}} Openlog1Inputs */
 /** @typedef {{}} Openlogfailed2Inputs */
 /** @typedef {{}} Ordrop1Inputs */
@@ -120,6 +130,7 @@
 /** @typedef {{ number: NonNullable<unknown> }} Placeparagraph1Inputs */
 /** @typedef {{ number: NonNullable<unknown>, part: NonNullable<unknown> }} Placerequest1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Placesheet1Inputs */
+/** @typedef {{ number: NonNullable<unknown> }} Placeslide1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
@@ -153,6 +164,8 @@
 /** @typedef {{}} Showonpage2Inputs */
 /** @typedef {{}} Showpage1Inputs */
 /** @typedef {{}} Showsecret1Inputs */
+/** @typedef {{ title: NonNullable<unknown> }} Slidetitle1Inputs */
+/** @typedef {{}} Slidewithouttext2Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
@@ -165,15 +178,19 @@
 /** @typedef {{}} Titledeletedtext2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
+/** @typedef {{}} Titlehiddenobjects2Inputs */
 /** @typedef {{}} Titlehiddenrows2Inputs */
 /** @typedef {{}} Titlehiddensheets2Inputs */
+/** @typedef {{}} Titlehiddenslides2Inputs */
 /** @typedef {{}} Titlehiddentext2Inputs */
 /** @typedef {{}} Titleinsertedtext2Inputs */
 /** @typedef {{}} Titlelocation1Inputs */
 /** @typedef {{}} Titlemovedtext2Inputs */
+/** @typedef {{}} Titleobjectsbesideslide3Inputs */
 /** @typedef {{}} Titlepasswords1Inputs */
 /** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titlespeakernotes2Inputs */
 /** @typedef {{}} Titletokens1Inputs */
 /** @typedef {{}} Titleveryhiddensheets3Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Uncountedplaces1Inputs */
@@ -213,12 +230,24 @@ export const adviceexternallinks2 = /** @type {(inputs: Adviceexternallinks2Inpu
 	return /** @type {LocalizedString} */ (`Der Pfad verrät, wo die andere Datei liegt, und Excel behält oft Werte daraus. Zum Entfernen Daten und dann Verknüpfungen bearbeiten wählen.`)
 };
 
+export const adviceexternallinksonslides4 = /** @type {(inputs: Adviceexternallinksonslides4Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Der Pfad verrät, wo die andere Datei liegt. Den Link entfernen oder Datei, Informationen und dann Verknüpfungen mit Dateien bearbeiten wählen.`)
+};
+
 export const advicehiddencells2 = /** @type {(inputs: Advicehiddencells2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie wieder einblenden. Löschen, wenn sie nicht für andere gedacht sind.`)
 };
 
+export const advicehiddenobjects2 = /** @type {(inputs: Advicehiddenobjects2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie wieder einblenden. Zum Ansehen und Löschen in PowerPoint Start, Markieren und dann Auswahlbereich wählen.`)
+};
+
 export const advicehiddensheets2 = /** @type {(inputs: Advicehiddensheets2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie wieder einblenden. Das Blatt löschen oder in eine neue Datei kopieren, was verschickt werden soll.`)
+};
+
+export const advicehiddenslides2 = /** @type {(inputs: Advicehiddenslides2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`In der Bildschirmpräsentation fehlen sie, aber jeder, der die Datei bekommt, kann sie sehen. Löschen, wenn sie nicht für andere gedacht sind.`)
 };
 
 export const advicehiddentext2 = /** @type {(inputs: Advicehiddentext2Inputs) => LocalizedString} */ () => {
@@ -227,6 +256,10 @@ export const advicehiddentext2 = /** @type {(inputs: Advicehiddentext2Inputs) =>
 
 export const advicelocation1 = /** @type {(inputs: Advicelocation1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Die Koordinaten können zu einer Wohnung oder einem Arbeitsplatz führen. Im Explorer Eigenschaften und dann Details öffnen und Eigenschaften und persönliche Informationen entfernen wählen.`)
+};
+
+export const adviceobjectsbesideslide3 = /** @type {(inputs: Adviceobjectsbesideslide3Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`In der Bildschirmpräsentation fehlen sie, aber jeder, der die Datei öffnet, sieht sie neben der Folie. Löschen, wenn sie nicht für andere gedacht sind.`)
 };
 
 export const adviceofficeproperties2 = /** @type {(inputs: Adviceofficeproperties2Inputs) => LocalizedString} */ () => {
@@ -251,6 +284,10 @@ export const adviceproperties1 = /** @type {(inputs: Adviceproperties1Inputs) =>
 
 export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Der Text ist nur markiert. Die Markierungen im PDF-Programm anwenden, dann ist er weg.`)
+};
+
+export const advicespeakernotes2 = /** @type {(inputs: Advicespeakernotes2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie unter den Folien lesen. Um alle zu entfernen, Datei, Informationen und dann Auf Probleme überprüfen wählen.`)
 };
 
 export const advicetokens1 = /** @type {(inputs: Advicetokens1Inputs) => LocalizedString} */ () => {
@@ -297,8 +334,16 @@ export const checkhiddencells2 = /** @type {(inputs: Checkhiddencells2Inputs) =>
 	return /** @type {LocalizedString} */ (`Ausgeblendete Zeilen und Spalten`)
 };
 
+export const checkhiddenobjects2 = /** @type {(inputs: Checkhiddenobjects2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ausgeblendete Objekte und Objekte neben einer Folie`)
+};
+
 export const checkhiddensheets2 = /** @type {(inputs: Checkhiddensheets2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Ausgeblendete Blätter`)
+};
+
+export const checkhiddenslides2 = /** @type {(inputs: Checkhiddenslides2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ausgeblendete Folien`)
 };
 
 export const checkhiddentext2 = /** @type {(inputs: Checkhiddentext2Inputs) => LocalizedString} */ () => {
@@ -315,6 +360,10 @@ export const checkproperties1 = /** @type {(inputs: Checkproperties1Inputs) => L
 
 export const checksecrets1 = /** @type {(inputs: Checksecrets1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Passwörter, Tokens, Cookies, Anmelde-Header und private Schlüssel`)
+};
+
+export const checkspeakernotes2 = /** @type {(inputs: Checkspeakernotes2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Notizen unter den Folien`)
 };
 
 export const checktrackedchanges2 = /** @type {(inputs: Checktrackedchanges2Inputs) => LocalizedString} */ () => {
@@ -499,7 +548,7 @@ export const gappressdata2 = /** @type {(inputs: Gappressdata2Inputs) => Localiz
 };
 
 export const gappreview1 = /** @type {(inputs: Gappreview1Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Das kleine Vorschaubild im Bild`)
+	return /** @type {LocalizedString} */ (`Das kleine Vorschaubild in der Datei`)
 };
 
 export const gaptextinimages3 = /** @type {(inputs: Gaptextinimages3Inputs) => LocalizedString} */ () => {
@@ -534,6 +583,10 @@ export const kindpdf1 = /** @type {(inputs: Kindpdf1Inputs) => LocalizedString} 
 	return /** @type {LocalizedString} */ (`PDF-Dokument`)
 };
 
+export const kindpowerpoint2 = /** @type {(inputs: Kindpowerpoint2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`PowerPoint-Präsentation`)
+};
+
 export const kindtext1 = /** @type {(inputs: Kindtext1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Protokoll oder anderer Text`)
 };
@@ -564,6 +617,10 @@ export const notchecked1 = /** @type {(inputs: Notchecked1Inputs) => LocalizedSt
 
 export const nothingfound1 = /** @type {(inputs: Nothingfound1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`In dem, was geprüft wurde, wurde nichts gefunden.`)
+};
+
+export const objectwithouttext2 = /** @type {(inputs: Objectwithouttext2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ein Objekt ohne lesbaren Text`)
 };
 
 export const openlog1 = /** @type {(inputs: Openlog1Inputs) => LocalizedString} */ () => {
@@ -668,6 +725,10 @@ export const placerequest1 = /** @type {(inputs: Placerequest1Inputs) => Localiz
 
 export const placesheet1 = /** @type {(inputs: Placesheet1Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Blatt „${i?.name}“`)
+};
+
+export const placeslide1 = /** @type {(inputs: Placeslide1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Folie ${i?.number}`)
 };
 
 export const previouspage1 = /** @type {(inputs: Previouspage1Inputs) => LocalizedString} */ () => {
@@ -805,6 +866,14 @@ export const showsecret1 = /** @type {(inputs: Showsecret1Inputs) => LocalizedSt
 	return /** @type {LocalizedString} */ (`Geheimnis anzeigen`)
 };
 
+export const slidetitle1 = /** @type {(inputs: Slidetitle1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`„${i?.title}“`)
+};
+
+export const slidewithouttext2 = /** @type {(inputs: Slidewithouttext2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Eine Folie ohne lesbaren Text`)
+};
+
 export const startexplanation1 = /** @type {(inputs: Startexplanation1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Share Check sucht nach Dingen, die noch in Dokumenten und Fotos stecken, obwohl sie niemand sieht, und nach Passwörtern und anderen Geheimnissen in Protokollen. Die Dateien werden nur gelesen, und zwar auf diesem Computer.`)
 };
@@ -853,12 +922,20 @@ export const titlehiddencolumns2 = /** @type {(inputs: Titlehiddencolumns2Inputs
 	return /** @type {LocalizedString} */ (`Ausgeblendete Spalten`)
 };
 
+export const titlehiddenobjects2 = /** @type {(inputs: Titlehiddenobjects2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ausgeblendete Objekte auf Folien`)
+};
+
 export const titlehiddenrows2 = /** @type {(inputs: Titlehiddenrows2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Ausgeblendete Zeilen`)
 };
 
 export const titlehiddensheets2 = /** @type {(inputs: Titlehiddensheets2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Ausgeblendete Blätter`)
+};
+
+export const titlehiddenslides2 = /** @type {(inputs: Titlehiddenslides2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ausgeblendete Folien`)
 };
 
 export const titlehiddentext2 = /** @type {(inputs: Titlehiddentext2Inputs) => LocalizedString} */ () => {
@@ -877,6 +954,10 @@ export const titlemovedtext2 = /** @type {(inputs: Titlemovedtext2Inputs) => Loc
 	return /** @type {LocalizedString} */ (`Verschobener Text`)
 };
 
+export const titleobjectsbesideslide3 = /** @type {(inputs: Titleobjectsbesideslide3Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Objekte neben einer Folie`)
+};
+
 export const titlepasswords1 = /** @type {(inputs: Titlepasswords1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Passwörter`)
 };
@@ -887,6 +968,10 @@ export const titleprivatekeys2 = /** @type {(inputs: Titleprivatekeys2Inputs) =>
 
 export const titleproperties1 = /** @type {(inputs: Titleproperties1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Eigenschaften`)
+};
+
+export const titlespeakernotes2 = /** @type {(inputs: Titlespeakernotes2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Notizen unter den Folien`)
 };
 
 export const titletokens1 = /** @type {(inputs: Titletokens1Inputs) => LocalizedString} */ () => {

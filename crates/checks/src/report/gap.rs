@@ -20,7 +20,7 @@ pub enum Gap {
     DataConnections,
     /// Data behind the end of an image, such as the video of a moving photo.
     DataBehindImage,
-    /// The small preview in a photo. It can show what was cut away later.
+    /// The small preview in a photo or an Office file. It can show what was removed later.
     Preview,
     /// What only the maker of a camera can read.
     MakerNotes,

@@ -82,6 +82,17 @@ pub enum Direction {
     Columns,
 }
 
+/// Why people don't see an object on a slide.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum Concealment {
+    /// Someone switched it off.
+    Hidden,
+    /// It lies outside of the slide.
+    BesideSlide,
+}
+
 /// What a property of a document tells. They are shown in this order.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -223,6 +234,35 @@ pub enum Finding {
         /// Where they are.
         place: Place,
     },
+    /// A slide that is left out of the show.
+    HiddenSlide {
+        /// The start of its text. A slide with only images has none.
+        text: Option<String>,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
+    /// What a speaker wrote below a slide.
+    SpeakerNotes {
+        /// The text. A very long one is cut.
+        text: String,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
+    /// An object on a slide that people don't see.
+    HiddenObject {
+        /// Its text, or what someone wrote to describe it.
+        text: Option<String>,
+        /// Why people don't see it.
+        reason: Concealment,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
     /// Where a photo was taken.
     Location {
         /// How far north, in degrees. It is negative in the south.
@@ -305,6 +345,9 @@ impl Finding {
             | Self::HiddenText { severity, .. }
             | Self::HiddenSheet { severity, .. }
             | Self::HiddenCells { severity, .. }
+            | Self::HiddenSlide { severity, .. }
+            | Self::SpeakerNotes { severity, .. }
+            | Self::HiddenObject { severity, .. }
             | Self::Location { severity, .. }
             | Self::ExternalLink { severity, .. }
             | Self::Comment { severity, .. }

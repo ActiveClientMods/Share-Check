@@ -44,10 +44,21 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
         title: finding.direction === "rows" ? m.titleHiddenRows() : m.titleHiddenColumns(),
         advice: m.adviceHiddenCells(),
       };
+    case "hiddenSlide":
+      return { title: m.titleHiddenSlides(), advice: m.adviceHiddenSlides() };
+    case "hiddenObject":
+      return finding.reason === "hidden"
+        ? { title: m.titleHiddenObjects(), advice: m.adviceHiddenObjects() }
+        : { title: m.titleObjectsBesideSlide(), advice: m.adviceObjectsBesideSlide() };
+    case "speakerNotes":
+      return { title: m.titleSpeakerNotes(), advice: m.adviceSpeakerNotes() };
     case "location":
       return { title: m.titleLocation(), advice: m.adviceLocation() };
     case "externalLink":
-      return { title: m.titleExternalLinks(), advice: m.adviceExternalLinks() };
+      return {
+        title: m.titleExternalLinks(),
+        advice: fileKind === "powerPoint" ? m.adviceExternalLinksOnSlides() : m.adviceExternalLinks(),
+      };
     case "comment":
       return { title: m.titleComments(), advice: m.adviceComments() };
     case "attachedFile":
@@ -78,6 +89,10 @@ export function revealedText(finding: Finding): string {
       return finding.masked;
     case "hiddenSheet":
       return finding.text ?? m.emptySheet();
+    case "hiddenSlide":
+      return finding.text ?? m.slideWithoutText();
+    case "hiddenObject":
+      return finding.text ?? m.objectWithoutText();
     case "externalLink":
       return finding.target;
     case "location":

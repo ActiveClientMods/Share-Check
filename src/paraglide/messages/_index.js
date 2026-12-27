@@ -10,16 +10,21 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Advicedeletedtext2Inputs */
 /** @typedef {{}} Adviceexternallinks2Inputs */
+/** @typedef {{}} Adviceexternallinksonslides4Inputs */
 /** @typedef {{}} Advicehiddencells2Inputs */
+/** @typedef {{}} Advicehiddenobjects2Inputs */
 /** @typedef {{}} Advicehiddensheets2Inputs */
+/** @typedef {{}} Advicehiddenslides2Inputs */
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Advicelocation1Inputs */
+/** @typedef {{}} Adviceobjectsbesideslide3Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Advicepasswords1Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
 /** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
+/** @typedef {{}} Advicespeakernotes2Inputs */
 /** @typedef {{}} Advicetokens1Inputs */
 /** @typedef {{}} Advicetrackedtext2Inputs */
 /** @typedef {{}} Adviceveryhiddensheets3Inputs */
@@ -31,11 +36,14 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{}} Checkexternallinks2Inputs */
 /** @typedef {{}} Checkhiddencells2Inputs */
+/** @typedef {{}} Checkhiddenobjects2Inputs */
 /** @typedef {{}} Checkhiddensheets2Inputs */
+/** @typedef {{}} Checkhiddenslides2Inputs */
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checklocation1Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{}} Checksecrets1Inputs */
+/** @typedef {{}} Checkspeakernotes2Inputs */
 /** @typedef {{}} Checktrackedchanges2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
@@ -88,6 +96,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Kindexcel1Inputs */
 /** @typedef {{}} Kindimage1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
+/** @typedef {{}} Kindpowerpoint2Inputs */
 /** @typedef {{}} Kindtext1Inputs */
 /** @typedef {{}} Kindwebrequests2Inputs */
 /** @typedef {{}} Kindword1Inputs */
@@ -96,6 +105,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Nextpage1Inputs */
 /** @typedef {{ gaps: NonNullable<unknown> }} Notchecked1Inputs */
 /** @typedef {{}} Nothingfound1Inputs */
+/** @typedef {{}} Objectwithouttext2Inputs */
 /** @typedef {{}} Openlog1Inputs */
 /** @typedef {{}} Openlogfailed2Inputs */
 /** @typedef {{}} Ordrop1Inputs */
@@ -122,6 +132,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{ number: NonNullable<unknown> }} Placeparagraph1Inputs */
 /** @typedef {{ number: NonNullable<unknown>, part: NonNullable<unknown> }} Placerequest1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Placesheet1Inputs */
+/** @typedef {{ number: NonNullable<unknown> }} Placeslide1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
@@ -155,6 +166,8 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Showonpage2Inputs */
 /** @typedef {{}} Showpage1Inputs */
 /** @typedef {{}} Showsecret1Inputs */
+/** @typedef {{ title: NonNullable<unknown> }} Slidetitle1Inputs */
+/** @typedef {{}} Slidewithouttext2Inputs */
 /** @typedef {{}} Startexplanation1Inputs */
 /** @typedef {{}} Statechecking1Inputs */
 /** @typedef {{}} Statenotchecked2Inputs */
@@ -167,15 +180,19 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Titledeletedtext2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
+/** @typedef {{}} Titlehiddenobjects2Inputs */
 /** @typedef {{}} Titlehiddenrows2Inputs */
 /** @typedef {{}} Titlehiddensheets2Inputs */
+/** @typedef {{}} Titlehiddenslides2Inputs */
 /** @typedef {{}} Titlehiddentext2Inputs */
 /** @typedef {{}} Titleinsertedtext2Inputs */
 /** @typedef {{}} Titlelocation1Inputs */
 /** @typedef {{}} Titlemovedtext2Inputs */
+/** @typedef {{}} Titleobjectsbesideslide3Inputs */
 /** @typedef {{}} Titlepasswords1Inputs */
 /** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titlespeakernotes2Inputs */
 /** @typedef {{}} Titletokens1Inputs */
 /** @typedef {{}} Titleveryhiddensheets3Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Uncountedplaces1Inputs */
@@ -305,6 +322,21 @@ export { adviceexternallinks2 as "adviceExternalLinks" }
 /**
 * | output |
 * | --- |
+* | "The path tells where the other file is. Remove the link, or choose File, Info and then Edit Links to Files." |
+*
+* @param {Adviceexternallinksonslides4Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceexternallinksonslides4 = /** @type {((inputs?: Adviceexternallinksonslides4Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceexternallinksonslides4Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceexternallinksonslides4(inputs)
+	return __en.adviceexternallinksonslides4(inputs)
+});
+export { adviceexternallinksonslides4 as "adviceExternalLinksOnSlides" }
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can show them again. Delete them if they are not meant for others." |
 *
 * @param {Advicehiddencells2Inputs} inputs
@@ -320,6 +352,21 @@ export { advicehiddencells2 as "adviceHiddenCells" }
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can show them again. In PowerPoint, choose Home, Select and then Selection Pane to see and delete them." |
+*
+* @param {Advicehiddenobjects2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicehiddenobjects2 = /** @type {((inputs?: Advicehiddenobjects2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicehiddenobjects2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicehiddenobjects2(inputs)
+	return __en.advicehiddenobjects2(inputs)
+});
+export { advicehiddenobjects2 as "adviceHiddenObjects" }
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can show them again. Delete the sheet, or copy what you want to send to a new file." |
 *
 * @param {Advicehiddensheets2Inputs} inputs
@@ -332,6 +379,21 @@ const advicehiddensheets2 = /** @type {((inputs?: Advicehiddensheets2Inputs, opt
 	return __en.advicehiddensheets2(inputs)
 });
 export { advicehiddensheets2 as "adviceHiddenSheets" }
+/**
+* | output |
+* | --- |
+* | "The show leaves them out, but everyone who gets the file can see them. Delete them if they are not meant for others." |
+*
+* @param {Advicehiddenslides2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicehiddenslides2 = /** @type {((inputs?: Advicehiddenslides2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicehiddenslides2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicehiddenslides2(inputs)
+	return __en.advicehiddenslides2(inputs)
+});
+export { advicehiddenslides2 as "adviceHiddenSlides" }
 /**
 * | output |
 * | --- |
@@ -362,6 +424,21 @@ const advicelocation1 = /** @type {((inputs?: Advicelocation1Inputs, options?: {
 	return __en.advicelocation1(inputs)
 });
 export { advicelocation1 as "adviceLocation" }
+/**
+* | output |
+* | --- |
+* | "The show doesn't have them, but everyone who opens the file sees them next to the slide. Delete them if they are not meant for others." |
+*
+* @param {Adviceobjectsbesideslide3Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceobjectsbesideslide3 = /** @type {((inputs?: Adviceobjectsbesideslide3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceobjectsbesideslide3Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceobjectsbesideslide3(inputs)
+	return __en.adviceobjectsbesideslide3(inputs)
+});
+export { adviceobjectsbesideslide3 as "adviceObjectsBesideSlide" }
 /**
 * | output |
 * | --- |
@@ -452,6 +529,21 @@ const adviceredactionmark2 = /** @type {((inputs?: Adviceredactionmark2Inputs, o
 	return __en.adviceredactionmark2(inputs)
 });
 export { adviceredactionmark2 as "adviceRedactionMark" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can read them below the slides. To remove them all, choose File, Info and then Check for Issues." |
+*
+* @param {Advicespeakernotes2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicespeakernotes2 = /** @type {((inputs?: Advicespeakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicespeakernotes2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicespeakernotes2(inputs)
+	return __en.advicespeakernotes2(inputs)
+});
+export { advicespeakernotes2 as "adviceSpeakerNotes" }
 /**
 * | output |
 * | --- |
@@ -620,6 +712,21 @@ export { checkhiddencells2 as "checkHiddenCells" }
 /**
 * | output |
 * | --- |
+* | "Hidden objects and objects beside a slide" |
+*
+* @param {Checkhiddenobjects2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkhiddenobjects2 = /** @type {((inputs?: Checkhiddenobjects2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkhiddenobjects2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkhiddenobjects2(inputs)
+	return __en.checkhiddenobjects2(inputs)
+});
+export { checkhiddenobjects2 as "checkHiddenObjects" }
+/**
+* | output |
+* | --- |
 * | "Hidden sheets" |
 *
 * @param {Checkhiddensheets2Inputs} inputs
@@ -632,6 +739,21 @@ const checkhiddensheets2 = /** @type {((inputs?: Checkhiddensheets2Inputs, optio
 	return __en.checkhiddensheets2(inputs)
 });
 export { checkhiddensheets2 as "checkHiddenSheets" }
+/**
+* | output |
+* | --- |
+* | "Hidden slides" |
+*
+* @param {Checkhiddenslides2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkhiddenslides2 = /** @type {((inputs?: Checkhiddenslides2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkhiddenslides2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkhiddenslides2(inputs)
+	return __en.checkhiddenslides2(inputs)
+});
+export { checkhiddenslides2 as "checkHiddenSlides" }
 /**
 * | output |
 * | --- |
@@ -692,6 +814,21 @@ const checksecrets1 = /** @type {((inputs?: Checksecrets1Inputs, options?: { loc
 	return __en.checksecrets1(inputs)
 });
 export { checksecrets1 as "checkSecrets" }
+/**
+* | output |
+* | --- |
+* | "Speaker notes" |
+*
+* @param {Checkspeakernotes2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkspeakernotes2 = /** @type {((inputs?: Checkspeakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkspeakernotes2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkspeakernotes2(inputs)
+	return __en.checkspeakernotes2(inputs)
+});
+export { checkspeakernotes2 as "checkSpeakerNotes" }
 /**
 * | output |
 * | --- |
@@ -1338,7 +1475,7 @@ export { gappressdata2 as "gapPressData" }
 /**
 * | output |
 * | --- |
-* | "The small preview in the image" |
+* | "The small preview picture in the file" |
 *
 * @param {Gappreview1Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -1473,6 +1610,21 @@ export { kindpdf1 as "kindPdf" }
 /**
 * | output |
 * | --- |
+* | "PowerPoint presentation" |
+*
+* @param {Kindpowerpoint2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const kindpowerpoint2 = /** @type {((inputs?: Kindpowerpoint2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Kindpowerpoint2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.kindpowerpoint2(inputs)
+	return __en.kindpowerpoint2(inputs)
+});
+export { kindpowerpoint2 as "kindPowerPoint" }
+/**
+* | output |
+* | --- |
 * | "Log or other text" |
 *
 * @param {Kindtext1Inputs} inputs
@@ -1589,6 +1741,21 @@ const nothingfound1 = /** @type {((inputs?: Nothingfound1Inputs, options?: { loc
 	return __en.nothingfound1(inputs)
 });
 export { nothingfound1 as "nothingFound" }
+/**
+* | output |
+* | --- |
+* | "An object without readable text" |
+*
+* @param {Objectwithouttext2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const objectwithouttext2 = /** @type {((inputs?: Objectwithouttext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Objectwithouttext2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.objectwithouttext2(inputs)
+	return __en.objectwithouttext2(inputs)
+});
+export { objectwithouttext2 as "objectWithoutText" }
 /**
 * | output |
 * | --- |
@@ -1978,6 +2145,21 @@ const placesheet1 = /** @type {((inputs: Placesheet1Inputs, options?: { locale?:
 	return __en.placesheet1(inputs)
 });
 export { placesheet1 as "placeSheet" }
+/**
+* | output |
+* | --- |
+* | "Slide {number}" |
+*
+* @param {Placeslide1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placeslide1 = /** @type {((inputs: Placeslide1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placeslide1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placeslide1(inputs)
+	return __en.placeslide1(inputs)
+});
+export { placeslide1 as "placeSlide" }
 /**
 * | output |
 * | --- |
@@ -2477,6 +2659,36 @@ export { showsecret1 as "showSecret" }
 /**
 * | output |
 * | --- |
+* | "“{title}”" |
+*
+* @param {Slidetitle1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const slidetitle1 = /** @type {((inputs: Slidetitle1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Slidetitle1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.slidetitle1(inputs)
+	return __en.slidetitle1(inputs)
+});
+export { slidetitle1 as "slideTitle" }
+/**
+* | output |
+* | --- |
+* | "A slide without readable text" |
+*
+* @param {Slidewithouttext2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const slidewithouttext2 = /** @type {((inputs?: Slidewithouttext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Slidewithouttext2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.slidewithouttext2(inputs)
+	return __en.slidewithouttext2(inputs)
+});
+export { slidewithouttext2 as "slideWithoutText" }
+/**
+* | output |
+* | --- |
 * | "Share Check looks for things that are still in documents and photos although nobody sees them, and for passwords and other secrets in logs. It only reads the..." |
 *
 * @param {Startexplanation1Inputs} inputs
@@ -2656,6 +2868,21 @@ export { titlehiddencolumns2 as "titleHiddenColumns" }
 /**
 * | output |
 * | --- |
+* | "Hidden objects on slides" |
+*
+* @param {Titlehiddenobjects2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlehiddenobjects2 = /** @type {((inputs?: Titlehiddenobjects2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlehiddenobjects2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlehiddenobjects2(inputs)
+	return __en.titlehiddenobjects2(inputs)
+});
+export { titlehiddenobjects2 as "titleHiddenObjects" }
+/**
+* | output |
+* | --- |
 * | "Hidden rows" |
 *
 * @param {Titlehiddenrows2Inputs} inputs
@@ -2683,6 +2910,21 @@ const titlehiddensheets2 = /** @type {((inputs?: Titlehiddensheets2Inputs, optio
 	return __en.titlehiddensheets2(inputs)
 });
 export { titlehiddensheets2 as "titleHiddenSheets" }
+/**
+* | output |
+* | --- |
+* | "Hidden slides" |
+*
+* @param {Titlehiddenslides2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlehiddenslides2 = /** @type {((inputs?: Titlehiddenslides2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlehiddenslides2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlehiddenslides2(inputs)
+	return __en.titlehiddenslides2(inputs)
+});
+export { titlehiddenslides2 as "titleHiddenSlides" }
 /**
 * | output |
 * | --- |
@@ -2746,6 +2988,21 @@ export { titlemovedtext2 as "titleMovedText" }
 /**
 * | output |
 * | --- |
+* | "Objects beside a slide" |
+*
+* @param {Titleobjectsbesideslide3Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleobjectsbesideslide3 = /** @type {((inputs?: Titleobjectsbesideslide3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleobjectsbesideslide3Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleobjectsbesideslide3(inputs)
+	return __en.titleobjectsbesideslide3(inputs)
+});
+export { titleobjectsbesideslide3 as "titleObjectsBesideSlide" }
+/**
+* | output |
+* | --- |
 * | "Passwords" |
 *
 * @param {Titlepasswords1Inputs} inputs
@@ -2788,6 +3045,21 @@ const titleproperties1 = /** @type {((inputs?: Titleproperties1Inputs, options?:
 	return __en.titleproperties1(inputs)
 });
 export { titleproperties1 as "titleProperties" }
+/**
+* | output |
+* | --- |
+* | "Speaker notes" |
+*
+* @param {Titlespeakernotes2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlespeakernotes2 = /** @type {((inputs?: Titlespeakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlespeakernotes2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlespeakernotes2(inputs)
+	return __en.titlespeakernotes2(inputs)
+});
+export { titlespeakernotes2 as "titleSpeakerNotes" }
 /**
 * | output |
 * | --- |

@@ -24,6 +24,8 @@ pub enum FileKind {
     Word,
     /// An Excel workbook.
     Excel,
+    /// A PowerPoint presentation.
+    PowerPoint,
     /// A photo or another image.
     Image,
     /// Web requests that a browser recorded, in the format HAR.

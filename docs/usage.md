@@ -1,6 +1,6 @@
 # Using Share Check
 
-Share Check shows what is still in a file although nobody sees it, and finds passwords and other secrets in logs. It only reads files, on your computer, and never changes them. [Privacy](privacy.md) says what leaves your computer. At the moment it checks PDF, Word and Excel files, photos (JPEG and PNG), logs and other texts, and recorded web requests (HAR).
+Share Check shows what is still in a file although nobody sees it, and finds passwords and other secrets in logs. It only reads files, on your computer, and never changes them. [Privacy](privacy.md) says what leaves your computer. At the moment it checks PDF, Word, Excel and PowerPoint files, photos (JPEG and PNG), logs and other texts, and recorded web requests (HAR).
 
 ## What it finds
 
@@ -19,6 +19,12 @@ Share Check shows what is still in a file although nobody sees it, and finds pas
 | | Comments and notes, and who wrote them |
 | | Links to other files |
 | | Properties, such as author, company and the folder it was saved in |
+| PowerPoint | Hidden slides |
+| | Hidden objects, and objects beside a slide |
+| | Speaker notes |
+| | Comments and who wrote them |
+| | Links to other files |
+| | Properties, such as author and company |
 | Photos | The place where it was taken |
 | | Serial numbers and owner of the camera |
 | | Other properties, such as camera, date, author and program |
@@ -45,6 +51,8 @@ In a Word file the place is a paragraph, with the heading above it and how it st
 In a log the place is a line and a column. In recorded web requests it is the number of the request, its address and the part that has the secret.
 
 In an Excel file the place is a sheet and its cells. Numbers are shown as they are in the file, so a date can be a number such as 46383.
+
+In a PowerPoint file the place is a slide with its title. For an object it is also the name that the Selection Pane of PowerPoint shows. A title beside its slide is not reported, as PowerPoint puts it there for screen readers.
 
 In a PDF, the page is next to its findings, as the receiver would see it. There is a frame around each thing that was found on it. Press the place of a finding, such as "Page 2", and the page shows it. Press a frame, and the list shows the finding. The arrows above the page go to the other pages, and the magnifier makes it larger. In a small window, "Show page" opens the page and "Findings" leads back.
 

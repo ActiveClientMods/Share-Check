@@ -195,6 +195,49 @@ describe("Given the report of a file", () => {
     });
   });
 
+  describe("When a PowerPoint presentation has hidden slides and objects", () => {
+    test("Then each says on which slide it is, and an image that it has no text", () => {
+      const place = { kind: "slide", number: 3, title: "Prices", object: null } as const;
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "powerPoint",
+          pageCount: null,
+          findings: [
+            { kind: "hiddenSlide", text: "Margin 42", severity: "high", place },
+            {
+              kind: "hiddenObject",
+              text: null,
+              reason: "hidden",
+              severity: "medium",
+              place: { ...place, object: "Photo 5" },
+            },
+            {
+              kind: "hiddenObject",
+              text: "Ask Erika",
+              reason: "besideSlide",
+              severity: "medium",
+              place: { ...place, title: null, object: "Box 2" },
+            },
+            { kind: "speakerNotes", text: "Never below 800", severity: "medium", place },
+          ],
+          checked: ["hiddenSlides", "hiddenObjects", "speakerNotes"],
+          notChecked: [],
+        },
+        selection: new Selection([]),
+        revealSecret: mock(),
+      });
+
+      expect(getByRole("region", { name: "Hidden slides" }).textContent).toMatch(/Margin 42\s*Slide 3\s*“Prices”\s*$/);
+      expect(getByRole("region", { name: "Hidden objects on slides" }).textContent).toMatch(
+        /An object without readable text\s*Slide 3\s*“Prices”\s*Photo 5/,
+      );
+      expect(getByRole("region", { name: "Objects beside a slide" }).textContent).toMatch(
+        /Ask Erika\s*Slide 3\s*Box 2/,
+      );
+      expect(getByRole("region", { name: "Speaker notes" }).textContent).toMatch(/Never below 800\s*Slide 3/);
+    });
+  });
+
   describe("When a photo tells where it was taken", () => {
     test("Then the coordinates are in the form that maps understand", () => {
       const { getByRole } = render(ReportDetails, {

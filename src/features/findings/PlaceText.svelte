@@ -24,6 +24,10 @@
 {:else if place.kind === "sheet"}
   {m.placeSheet({ name: place.name })}
   {#if place.cells}<small>{place.cells}</small>{/if}
+{:else if place.kind === "slide"}
+  {m.placeSlide({ number: place.number })}
+  {#if place.title}<small>{m.slideTitle({ title: place.title })}</small>{/if}
+  {#if place.object}<small>{place.object}</small>{/if}
 {:else if place.kind === "line"}
   {m.placeLine({ line: place.line })}
   <small>{m.placeColumn({ column: place.column })}</small>

@@ -7,6 +7,7 @@ use crate::error::CheckError;
 use crate::excel::{self, Workbook};
 use crate::pdf::{self, AttachedFiles, Comments, CoveredText, PdfDocument};
 use crate::photo::{Location, Photo};
+use crate::powerpoint::{self, Presentation};
 use crate::properties::Properties;
 use crate::report::Findings;
 use crate::secrets::{FoundSecrets, Secrets};
@@ -40,6 +41,12 @@ pub enum CheckId {
     HiddenSheets,
     /// Rows and columns that are hidden.
     HiddenCells,
+    /// Slides that are hidden.
+    HiddenSlides,
+    /// What speakers wrote below their slides.
+    SpeakerNotes,
+    /// Objects that are hidden or lie beside their slide.
+    HiddenObjects,
     /// Where a photo was taken.
     Location,
     /// Links to other files.
@@ -72,6 +79,16 @@ pub const EXCEL_CHECKS: &[&dyn Check<Workbook>] = &[
     &excel::HiddenCells,
     &excel::Comments,
     &excel::ExternalLinks,
+    &Properties,
+];
+
+/// The checks of PowerPoint presentations.
+pub const POWERPOINT_CHECKS: &[&dyn Check<Presentation>] = &[
+    &powerpoint::HiddenSlides,
+    &powerpoint::HiddenObjects,
+    &powerpoint::SpeakerNotes,
+    &powerpoint::Comments,
+    &powerpoint::ExternalLinks,
     &Properties,
 ];
 

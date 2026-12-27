@@ -4,6 +4,7 @@ pub mod excel;
 pub mod image;
 mod office;
 pub mod pdf;
+pub mod powerpoint;
 pub mod text;
 pub mod word;
 
