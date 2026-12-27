@@ -1,18 +1,22 @@
 //! Finds what a file would reveal. Knows nothing about the window or how files get here.
 
+mod date;
 mod detect;
 mod error;
 mod pdf;
 mod read;
 mod registry;
 mod report;
+mod xmp;
 
 use std::path::Path;
 
 pub use detect::FileKind;
 pub use error::{CheckError, FailureKind};
 pub use registry::CheckId;
-pub use report::{Cover, Finding, Findings, Gap, PageArea, PageSize, Place, Report, Severity};
+pub use report::{
+    Cover, Finding, Findings, Gap, PageArea, PageSize, Place, PropertyName, Report, Severity,
+};
 
 /// Checks the file at `path`.
 ///

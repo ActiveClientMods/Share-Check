@@ -62,6 +62,10 @@
     color: var(--warning);
   }
 
+  .info {
+    color: var(--info);
+  }
+
   header p {
     max-width: 40rem;
     color: var(--text-muted);

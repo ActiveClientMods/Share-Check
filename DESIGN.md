@@ -38,7 +38,7 @@ Each colour is a pair in OKLCH, written once with `light-dark()`. The window fol
 | Action | `--action`, `--action-hover`, `--on-action` | The main button, links, focus, the chosen row |
 | Danger | `--danger` | Someone meant to hide this, and it is still there |
 | Warning | `--warning` | It may be there by accident, or a file could not be checked |
-| Info | `--info` | What was not checked |
+| Info | `--info` | Most files have it, and it rarely matters. Also what was not checked |
 
 There is no colour for success. It would say that a file is safe, which the app can't know.
 

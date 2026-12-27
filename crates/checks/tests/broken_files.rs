@@ -2,16 +2,19 @@
 
 use checks::{CheckError, check_bytes};
 use proptest::prelude::*;
-use test_files::pdf::{Page, build};
+use test_files::pdf::{Document, Page};
 
-/// Returns a document with covered text.
+/// Returns a document with covered text and properties.
 fn document() -> Vec<u8> {
-    build(vec![
-        Page::new()
-            .text(72.0, 700.0, "Erika Muster")
-            .bar([70.0, 696.0, 80.0, 14.0], 0.0)
-            .image("Photo", [300.0, 300.0, 100.0, 100.0]),
-    ])
+    let page = Page::new()
+        .text(72.0, 700.0, "Erika Muster")
+        .bar([70.0, 696.0, 80.0, 14.0], 0.0)
+        .image("Photo", [300.0, 300.0, 100.0, 100.0]);
+    Document::new(vec![page])
+        .info("Author", "Erika Muster")
+        .info("CreationDate", "D:20261227100300+01'00'")
+        .xmp("<r:RDF xmlns:r='http://www.w3.org/1999/02/22-rdf-syntax-ns#'><r:Description x:a='&lt;' xmlns:x='x'><x:b>c</x:b></r:Description></r:RDF>")
+        .build()
 }
 
 /// Content that is no PDF document.

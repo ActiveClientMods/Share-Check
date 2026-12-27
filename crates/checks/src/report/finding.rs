@@ -14,6 +14,8 @@ pub enum Severity {
     High,
     /// It may be there by accident.
     Medium,
+    /// Most files have it, and it rarely matters.
+    Low,
 }
 
 /// What lies on top of covered text.
@@ -41,6 +43,45 @@ impl Cover {
         match self {
             Self::DarkShape | Self::RedactionMark => Severity::High,
             Self::LightShape | Self::Image | Self::SameColor => Severity::Medium,
+        }
+    }
+}
+
+/// What a property of a document tells. They are shown in this order.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum PropertyName {
+    /// Who wrote it.
+    Author,
+    /// For which company.
+    Company,
+    /// Who is in charge of the author.
+    Manager,
+    /// Its title, which can differ from the name of the file.
+    Title,
+    /// What it is about.
+    Subject,
+    /// Words to find it by.
+    Keywords,
+    /// A program that made it.
+    Program,
+    /// When it was made.
+    Created,
+    /// When it was changed for the last time.
+    Changed,
+    /// Something else, with the name that the file gives it.
+    Custom(String),
+}
+
+impl PropertyName {
+    /// Returns how much a property with this name matters. People and companies matter more than what
+    /// almost every file has.
+    #[must_use]
+    pub fn severity(&self) -> Severity {
+        match self {
+            Self::Author | Self::Company | Self::Manager => Severity::Medium,
+            _ => Severity::Low,
         }
     }
 }
@@ -85,6 +126,17 @@ pub enum Finding {
         /// Where it is.
         place: Place,
     },
+    /// A property of the document, such as its author.
+    Property {
+        /// What it tells.
+        name: PropertyName,
+        /// Its value. A very long one is cut.
+        value: String,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
 }
 
 impl Finding {
@@ -94,7 +146,8 @@ impl Finding {
         match self {
             Self::CoveredText { severity, .. }
             | Self::Comment { severity, .. }
-            | Self::AttachedFile { severity, .. } => *severity,
+            | Self::AttachedFile { severity, .. }
+            | Self::Property { severity, .. } => *severity,
         }
     }
 }

@@ -15,7 +15,12 @@ const SIGNS: [char; 33] = [
 /// Returns a text as people read it, or `None` when there is nothing to read. A very long one is cut and
 /// ends with three dots.
 pub fn read_text(bytes: &[u8]) -> Option<String> {
-    let text = decode(bytes).replace("\r\n", "\n").replace('\r', "\n");
+    tidy(&decode(bytes))
+}
+
+/// Does the same as [`read_text`] with a text that is already decoded.
+pub fn tidy(text: &str) -> Option<String> {
+    let text = text.replace("\r\n", "\n").replace('\r', "\n");
     let text: String = text
         .chars()
         .filter(|letter| *letter == '\n' || !letter.is_control())

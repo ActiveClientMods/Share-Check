@@ -6,6 +6,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Adviceattachedfiles2Inputs */
 /** @typedef {{}} Advicecomments1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
+/** @typedef {{}} Adviceproperties1Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
@@ -13,6 +14,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Checkattachedfiles2Inputs */
 /** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
+/** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
 /** @typedef {{ author: NonNullable<unknown> }} Commentby1Inputs */
@@ -45,6 +47,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Gaphiddenlayers2Inputs */
 /** @typedef {{}} Gaptextinimages3Inputs */
 /** @typedef {{}} Gapunreadablefonts2Inputs */
+/** @typedef {{}} Gapunreadableproperties2Inputs */
 /** @typedef {{}} Keydelete1Inputs */
 /** @typedef {{}} Kindpdf1Inputs */
 /** @typedef {{}} Nextpage1Inputs */
@@ -63,6 +66,15 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Previouspage1Inputs */
 /** @typedef {{ files: NonNullable<unknown>, found: NonNullable<unknown> }} Progressdone1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Progressrunning1Inputs */
+/** @typedef {{}} Propertyauthor1Inputs */
+/** @typedef {{}} Propertychanged1Inputs */
+/** @typedef {{}} Propertycompany1Inputs */
+/** @typedef {{}} Propertycreated1Inputs */
+/** @typedef {{}} Propertykeywords1Inputs */
+/** @typedef {{}} Propertymanager1Inputs */
+/** @typedef {{}} Propertyprogram1Inputs */
+/** @typedef {{}} Propertysubject1Inputs */
+/** @typedef {{}} Propertytitle1Inputs */
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
@@ -75,6 +87,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} SummaryInputs */
 /** @typedef {{}} Titleattachedfiles2Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
+/** @typedef {{}} Titleproperties1Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
 import * as __en from "./en.js"
 import * as __de from "./de.js"
@@ -138,6 +151,21 @@ const advicecoveredtext2 = /** @type {((inputs?: Advicecoveredtext2Inputs, optio
 	return __en.advicecoveredtext2(inputs)
 });
 export { advicecoveredtext2 as "adviceCoveredText" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can look them up. Your PDF program can remove them." |
+*
+* @param {Adviceproperties1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const adviceproperties1 = /** @type {((inputs?: Adviceproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Adviceproperties1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.adviceproperties1(inputs)
+	return __en.adviceproperties1(inputs)
+});
+export { adviceproperties1 as "adviceProperties" }
 /**
 * | output |
 * | --- |
@@ -243,6 +271,21 @@ const checkcoveredtext2 = /** @type {((inputs?: Checkcoveredtext2Inputs, options
 	return __en.checkcoveredtext2(inputs)
 });
 export { checkcoveredtext2 as "checkCoveredText" }
+/**
+* | output |
+* | --- |
+* | "Document properties" |
+*
+* @param {Checkproperties1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkproperties1 = /** @type {((inputs?: Checkproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkproperties1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkproperties1(inputs)
+	return __en.checkproperties1(inputs)
+});
+export { checkproperties1 as "checkProperties" }
 /**
 * | output |
 * | --- |
@@ -724,6 +767,21 @@ export { gapunreadablefonts2 as "gapUnreadableFonts" }
 /**
 * | output |
 * | --- |
+* | "Damaged document properties" |
+*
+* @param {Gapunreadableproperties2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const gapunreadableproperties2 = /** @type {((inputs?: Gapunreadableproperties2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Gapunreadableproperties2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.gapunreadableproperties2(inputs)
+	return __en.gapunreadableproperties2(inputs)
+});
+export { gapunreadableproperties2 as "gapUnreadableProperties" }
+/**
+* | output |
+* | --- |
 * | "Del" |
 *
 * @param {Keydelete1Inputs} inputs
@@ -994,6 +1052,141 @@ export { progressrunning1 as "progressRunning" }
 /**
 * | output |
 * | --- |
+* | "Author" |
+*
+* @param {Propertyauthor1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertyauthor1 = /** @type {((inputs?: Propertyauthor1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertyauthor1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertyauthor1(inputs)
+	return __en.propertyauthor1(inputs)
+});
+export { propertyauthor1 as "propertyAuthor" }
+/**
+* | output |
+* | --- |
+* | "Changed" |
+*
+* @param {Propertychanged1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertychanged1 = /** @type {((inputs?: Propertychanged1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertychanged1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertychanged1(inputs)
+	return __en.propertychanged1(inputs)
+});
+export { propertychanged1 as "propertyChanged" }
+/**
+* | output |
+* | --- |
+* | "Company" |
+*
+* @param {Propertycompany1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertycompany1 = /** @type {((inputs?: Propertycompany1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertycompany1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertycompany1(inputs)
+	return __en.propertycompany1(inputs)
+});
+export { propertycompany1 as "propertyCompany" }
+/**
+* | output |
+* | --- |
+* | "Created" |
+*
+* @param {Propertycreated1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertycreated1 = /** @type {((inputs?: Propertycreated1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertycreated1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertycreated1(inputs)
+	return __en.propertycreated1(inputs)
+});
+export { propertycreated1 as "propertyCreated" }
+/**
+* | output |
+* | --- |
+* | "Keywords" |
+*
+* @param {Propertykeywords1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertykeywords1 = /** @type {((inputs?: Propertykeywords1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertykeywords1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertykeywords1(inputs)
+	return __en.propertykeywords1(inputs)
+});
+export { propertykeywords1 as "propertyKeywords" }
+/**
+* | output |
+* | --- |
+* | "Manager" |
+*
+* @param {Propertymanager1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertymanager1 = /** @type {((inputs?: Propertymanager1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertymanager1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertymanager1(inputs)
+	return __en.propertymanager1(inputs)
+});
+export { propertymanager1 as "propertyManager" }
+/**
+* | output |
+* | --- |
+* | "Program" |
+*
+* @param {Propertyprogram1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertyprogram1 = /** @type {((inputs?: Propertyprogram1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertyprogram1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertyprogram1(inputs)
+	return __en.propertyprogram1(inputs)
+});
+export { propertyprogram1 as "propertyProgram" }
+/**
+* | output |
+* | --- |
+* | "Subject" |
+*
+* @param {Propertysubject1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertysubject1 = /** @type {((inputs?: Propertysubject1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertysubject1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertysubject1(inputs)
+	return __en.propertysubject1(inputs)
+});
+export { propertysubject1 as "propertySubject" }
+/**
+* | output |
+* | --- |
+* | "Title" |
+*
+* @param {Propertytitle1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const propertytitle1 = /** @type {((inputs?: Propertytitle1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Propertytitle1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.propertytitle1(inputs)
+	return __en.propertytitle1(inputs)
+});
+export { propertytitle1 as "propertyTitle" }
+/**
+* | output |
+* | --- |
 * | "Remove all from list" |
 *
 * @param {Removeallfiles2Inputs} inputs
@@ -1170,6 +1363,21 @@ const titlecomments1 = /** @type {((inputs?: Titlecomments1Inputs, options?: { l
 	return __en.titlecomments1(inputs)
 });
 export { titlecomments1 as "titleComments" }
+/**
+* | output |
+* | --- |
+* | "Document properties" |
+*
+* @param {Titleproperties1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titleproperties1 = /** @type {((inputs?: Titleproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titleproperties1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titleproperties1(inputs)
+	return __en.titleproperties1(inputs)
+});
+export { titleproperties1 as "titleProperties" }
 /**
 * | output |
 * | --- |

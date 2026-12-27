@@ -1,8 +1,10 @@
-<!-- One finding: its text, and its place. A place on a page is a button that shows it there. -->
+<!-- One finding: its text, and its place. A place on a page is a button that shows it there. A property of
+  the document has its name instead of a place. -->
 <script lang="ts">
   import type { Finding } from "../../backend/generated/Finding";
   import { m } from "../../paraglide/messages";
   import { revealedText } from "./groups";
+  import { propertyLabel } from "./labels";
 
   /** What it needs. */
   interface Props {
@@ -36,7 +38,7 @@
       <small>{m.placeOnPage({ left: Math.round(place.area.left), top: Math.round(place.area.top) })}</small>
     </button>
   {:else}
-    <p>{m.placeDocument()}</p>
+    <p>{finding.kind === "property" ? propertyLabel(finding.name) : m.placeDocument()}</p>
   {/if}
 </li>
 

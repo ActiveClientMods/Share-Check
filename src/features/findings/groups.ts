@@ -32,6 +32,8 @@ function describe(finding: Finding): Pick<FindingGroup, "title" | "advice"> {
       return { title: m.titleComments(), advice: m.adviceComments() };
     case "attachedFile":
       return { title: m.titleAttachedFiles(), advice: m.adviceAttachedFiles() };
+    case "property":
+      return { title: m.titleProperties(), advice: m.adviceProperties() };
   }
 }
 
@@ -42,7 +44,15 @@ function describe(finding: Finding): Pick<FindingGroup, "title" | "advice"> {
  * @returns A text from the file, or a few words when it has none.
  */
 export function revealedText(finding: Finding): string {
-  return finding.kind === "attachedFile" ? (finding.name ?? m.unnamedFile()) : finding.text;
+  switch (finding.kind) {
+    case "coveredText":
+    case "comment":
+      return finding.text;
+    case "attachedFile":
+      return finding.name ?? m.unnamedFile();
+    case "property":
+      return finding.value;
+  }
 }
 
 /**

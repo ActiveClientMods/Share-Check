@@ -34,6 +34,14 @@ export { advicecoveredtext2 as "adviceCoveredText" };
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can look them up. Your PDF program can remove them." |
+*
+*/
+declare const adviceproperties1: ((inputs?: Adviceproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceproperties1Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceproperties1 as "adviceProperties" };
+/**
+* | output |
+* | --- |
 * | "The text is only marked. Apply the marks in your PDF program, then it is gone." |
 *
 */
@@ -87,6 +95,14 @@ export { checkcomments1 as "checkComments" };
 */
 declare const checkcoveredtext2: ((inputs?: Checkcoveredtext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkcoveredtext2Inputs, { locale?: "en" | "de" }, {}>;
 export { checkcoveredtext2 as "checkCoveredText" };
+/**
+* | output |
+* | --- |
+* | "Document properties" |
+*
+*/
+declare const checkproperties1: ((inputs?: Checkproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkproperties1Inputs, { locale?: "en" | "de" }, {}>;
+export { checkproperties1 as "checkProperties" };
 /**
 * | output |
 * | --- |
@@ -344,6 +360,14 @@ export { gapunreadablefonts2 as "gapUnreadableFonts" };
 /**
 * | output |
 * | --- |
+* | "Damaged document properties" |
+*
+*/
+declare const gapunreadableproperties2: ((inputs?: Gapunreadableproperties2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapunreadableproperties2Inputs, { locale?: "en" | "de" }, {}>;
+export { gapunreadableproperties2 as "gapUnreadableProperties" };
+/**
+* | output |
+* | --- |
 * | "Del" |
 *
 */
@@ -488,6 +512,78 @@ export { progressrunning1 as "progressRunning" };
 /**
 * | output |
 * | --- |
+* | "Author" |
+*
+*/
+declare const propertyauthor1: ((inputs?: Propertyauthor1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertyauthor1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertyauthor1 as "propertyAuthor" };
+/**
+* | output |
+* | --- |
+* | "Changed" |
+*
+*/
+declare const propertychanged1: ((inputs?: Propertychanged1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertychanged1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertychanged1 as "propertyChanged" };
+/**
+* | output |
+* | --- |
+* | "Company" |
+*
+*/
+declare const propertycompany1: ((inputs?: Propertycompany1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertycompany1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertycompany1 as "propertyCompany" };
+/**
+* | output |
+* | --- |
+* | "Created" |
+*
+*/
+declare const propertycreated1: ((inputs?: Propertycreated1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertycreated1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertycreated1 as "propertyCreated" };
+/**
+* | output |
+* | --- |
+* | "Keywords" |
+*
+*/
+declare const propertykeywords1: ((inputs?: Propertykeywords1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertykeywords1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertykeywords1 as "propertyKeywords" };
+/**
+* | output |
+* | --- |
+* | "Manager" |
+*
+*/
+declare const propertymanager1: ((inputs?: Propertymanager1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertymanager1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertymanager1 as "propertyManager" };
+/**
+* | output |
+* | --- |
+* | "Program" |
+*
+*/
+declare const propertyprogram1: ((inputs?: Propertyprogram1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertyprogram1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertyprogram1 as "propertyProgram" };
+/**
+* | output |
+* | --- |
+* | "Subject" |
+*
+*/
+declare const propertysubject1: ((inputs?: Propertysubject1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertysubject1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertysubject1 as "propertySubject" };
+/**
+* | output |
+* | --- |
+* | "Title" |
+*
+*/
+declare const propertytitle1: ((inputs?: Propertytitle1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertytitle1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertytitle1 as "propertyTitle" };
+/**
+* | output |
+* | --- |
 * | "Remove all from list" |
 *
 */
@@ -583,6 +679,14 @@ export { titlecomments1 as "titleComments" };
 /**
 * | output |
 * | --- |
+* | "Document properties" |
+*
+*/
+declare const titleproperties1: ((inputs?: Titleproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleproperties1Inputs, { locale?: "en" | "de" }, {}>;
+export { titleproperties1 as "titleProperties" };
+/**
+* | output |
+* | --- |
 * | "A file without a name" |
 *
 */
@@ -593,6 +697,7 @@ export type Addfiles1Inputs = {};
 export type Adviceattachedfiles2Inputs = {};
 export type Advicecomments1Inputs = {};
 export type Advicecoveredtext2Inputs = {};
+export type Adviceproperties1Inputs = {};
 export type Adviceredactionmark2Inputs = {};
 export type Backtofindings2Inputs = {};
 export type Checkagain1Inputs = {};
@@ -600,6 +705,7 @@ export type Checkallagain2Inputs = {};
 export type Checkattachedfiles2Inputs = {};
 export type Checkcomments1Inputs = {};
 export type Checkcoveredtext2Inputs = {};
+export type Checkproperties1Inputs = {};
 export type CheckedInputs = { checks: NonNullable<unknown> };
 export type Choosefiles1Inputs = {};
 export type Commentby1Inputs = { author: NonNullable<unknown> };
@@ -632,6 +738,7 @@ export type Gapfurtherfindings2Inputs = {};
 export type Gaphiddenlayers2Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
+export type Gapunreadableproperties2Inputs = {};
 export type Keydelete1Inputs = {};
 export type Kindpdf1Inputs = {};
 export type Nextpage1Inputs = {};
@@ -650,6 +757,15 @@ export type Placepage1Inputs = { page: NonNullable<unknown> };
 export type Previouspage1Inputs = {};
 export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
 export type Progressrunning1Inputs = { count: NonNullable<unknown> };
+export type Propertyauthor1Inputs = {};
+export type Propertychanged1Inputs = {};
+export type Propertycompany1Inputs = {};
+export type Propertycreated1Inputs = {};
+export type Propertykeywords1Inputs = {};
+export type Propertymanager1Inputs = {};
+export type Propertyprogram1Inputs = {};
+export type Propertysubject1Inputs = {};
+export type Propertytitle1Inputs = {};
 export type Removeallfiles2Inputs = {};
 export type Removefile1Inputs = {};
 export type Removenamedfile2Inputs = { name: NonNullable<unknown> };
@@ -662,5 +778,6 @@ export type Statenothingfound2Inputs = {};
 export type SummaryInputs = {};
 export type Titleattachedfiles2Inputs = {};
 export type Titlecomments1Inputs = {};
+export type Titleproperties1Inputs = {};
 export type Unnamedfile1Inputs = {};
 export {};

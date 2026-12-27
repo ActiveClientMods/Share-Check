@@ -130,4 +130,8 @@
   .warning {
     color: var(--warning);
   }
+
+  .info {
+    color: var(--info);
+  }
 </style>

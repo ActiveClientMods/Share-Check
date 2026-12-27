@@ -3,4 +3,4 @@
 /**
  * The checks there are.
  */
-export type CheckId = "coveredText" | "comments" | "attachedFiles";
+export type CheckId = "coveredText" | "comments" | "attachedFiles" | "properties";

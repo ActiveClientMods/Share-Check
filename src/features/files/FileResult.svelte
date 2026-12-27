@@ -110,12 +110,15 @@
 
   header div {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-4);
   }
 
   h1 {
+    /* The button goes below before a name gets very narrow */
+    flex: 1 1 12rem;
     font: var(--type-title);
     overflow-wrap: anywhere;
   }
@@ -139,6 +142,10 @@
 
   .warning {
     color: var(--warning);
+  }
+
+  .info {
+    color: var(--info);
   }
 
   .failure {

@@ -5,7 +5,7 @@ mod findings;
 mod gap;
 mod place;
 
-pub use finding::{Cover, Finding, Severity};
+pub use finding::{Cover, Finding, PropertyName, Severity};
 pub use findings::{Findings, Report};
 pub use gap::Gap;
 pub use place::{PageArea, PageSize, Place};
