@@ -3,5 +3,11 @@
   "identifier": "main",
   "description": "What the main window may use. It gets no access to files, the network or the shell.",
   "windows": ["main"],
-  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-window-ready"]
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-open-log",
+    "allow-window-ready",
+    "allow-write-log"
+  ]
 }

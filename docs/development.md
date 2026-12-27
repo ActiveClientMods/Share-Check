@@ -18,6 +18,7 @@ src/                  the window, in Svelte. It only shows results
   backend/            the one layer that talks to Rust, with types generated from the Rust types
   components/         parts of the interface that know nothing about files
   features/           what the user sees and does, one folder each
+  log/                sends what the window logs to the log file
   state/              what the window knows, in classes with runes
   styles/             style sheets
 crates/checks/        all checks, in Rust. It knows nothing about the window
@@ -29,6 +30,7 @@ crates/test-files/    builds the files that the tests check
 src-tauri/            the app, in Rust
   src/checking/       checks files in the background
   src/intake/         how files get into the app
+  src/log/            writes the log file
   capabilities/       what the window may use
   installer/          what the installer does besides copying the app
   tauri.conf.json     the window, its security policy and the build
@@ -108,6 +110,10 @@ Files come from strangers, and one of them may be made to crash the app. So the 
 Windows sets the memory limit and ends the workers when the app ends, also after a crash. A file that unpacks to more than fits into memory only stops its own worker. `bomb.pdf` among the test files does that.
 
 A worker reads nothing before its limits are set, and its error messages are thrown away, as they can quote the file.
+
+## Log
+
+[Logging](logging.md) says where the log is, what may be in it and how to write to it.
 
 ## Installer test
 

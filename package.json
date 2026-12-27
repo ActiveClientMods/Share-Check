@@ -54,6 +54,7 @@
     "webdriverio": "^10.2.0"
   },
   "dependencies": {
+    "@logtape/logtape": "^2.4.3",
     "@tauri-apps/api": "^2.13.0"
   }
 }

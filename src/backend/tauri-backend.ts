@@ -3,6 +3,7 @@ import { listen } from "@tauri-apps/api/event";
 import type { Backend, Unsubscribe } from "./backend";
 import type { AddedFile } from "./generated/AddedFile";
 import type { FileChecked } from "./generated/FileChecked";
+import type { WindowEntry } from "./generated/WindowEntry";
 
 /** Talks to the Rust part through Tauri. */
 export class TauriBackend implements Backend {
@@ -37,5 +38,24 @@ export class TauriBackend implements Backend {
    */
   windowReady(): Promise<void> {
     return invoke("window_ready");
+  }
+
+  /**
+   * Writes an entry to the log file.
+   *
+   * @param entry - The entry.
+   * @returns A promise that is done when it is written.
+   */
+  writeLog(entry: WindowEntry): Promise<void> {
+    return invoke("write_log", { entry });
+  }
+
+  /**
+   * Opens the log file in the program that Windows uses for it.
+   *
+   * @returns A promise of whether that worked.
+   */
+  openLog(): Promise<boolean> {
+    return invoke("open_log");
   }
 }
