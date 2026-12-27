@@ -5,7 +5,8 @@ use checks::{
 };
 use proptest::prelude::*;
 use test_files::exif::{Tag, Value};
-use test_files::image::{Jpeg, Png, camera_data, field, text};
+use test_files::heif::Heif;
+use test_files::image::{Jpeg, Png, camera_data, field, location as place, text};
 
 /// Checks an image.
 #[expect(clippy::expect_used, reason = "a test may stop here")]
@@ -233,13 +234,125 @@ mod given_a_png_file {
     }
 }
 
+/// Photos in the format of newer phones.
+mod given_a_heic_file {
+    use super::*;
+
+    /// Returns what a phone wrote.
+    fn phone_data() -> Vec<u8> {
+        let mut fields = vec![text(Tag::Model, "Phone 9")];
+        fields.extend(place(([54, 30, 0], "N"), ([7, 15, 0], "E")));
+        camera_data(&fields)
+    }
+
+    #[test]
+    fn when_the_phone_wrote_the_place_then_it_is_found_wherever_the_data_is() {
+        let photo = || Heif::default().exif(&phone_data());
+        for content in [photo().build(), photo().with_data_in_list().build()] {
+            let report = check(content);
+
+            assert_eq!(report.file_kind, FileKind::Image);
+            assert_eq!(location(&report), Some((54.5, 7.25)));
+            assert_eq!(properties(&report), [(PropertyName::Camera, "Phone 9")]);
+            assert_eq!(report.not_checked, []);
+        }
+    }
+
+    #[test]
+    fn when_a_program_added_a_list_of_properties_then_they_are_found() {
+        let list = xmp("photoshop:City='Husum'");
+        let report = check(Heif::default().exif(&phone_data()).xmp(&list).build());
+
+        assert_eq!(
+            properties(&report),
+            [
+                (PropertyName::PlaceName, "Husum"),
+                (PropertyName::Camera, "Phone 9")
+            ]
+        );
+    }
+
+    #[test]
+    fn when_it_holds_a_preview_and_a_video_then_the_report_says_so() {
+        let report = check(
+            Heif::default()
+                .with_preview()
+                .behind(b"mpvd", b"video")
+                .build(),
+        );
+
+        assert_eq!(report.findings, []);
+        assert_eq!(report.not_checked, [Gap::DataBehindImage, Gap::Preview]);
+    }
+
+    #[test]
+    fn when_the_properties_are_packed_or_nonsense_then_the_report_says_so() {
+        let packed = Heif::default().item(b"mime", b"application/rdf+xml\0deflate\0", b"packed");
+        let nonsense = Heif::default().item(b"Exif", b"", b"\xFF\xFF\xFF\xFF");
+
+        for photo in [packed, nonsense] {
+            let report = check(photo.build());
+
+            assert_eq!(report.findings, []);
+            assert_eq!(report.not_checked, [Gap::UnreadableProperties]);
+        }
+    }
+
+    #[test]
+    fn when_it_ends_before_its_list_then_it_is_damaged() {
+        let mut content = Heif::default().exif(&phone_data()).build();
+        content.truncate(60);
+
+        assert!(matches!(check_bytes(content), Err(CheckError::Damaged(_))));
+    }
+
+    #[test]
+    fn when_it_ends_before_the_data_then_the_report_says_so() {
+        let mut content = Heif::default().exif(&phone_data()).build();
+        content.truncate(content.len() - 10);
+        let report = check(content);
+
+        assert_eq!(report.findings, []);
+        assert_eq!(report.not_checked, [Gap::UnreadableProperties]);
+    }
+
+    #[test]
+    fn when_a_video_starts_the_same_way_then_it_is_no_image() {
+        let video = b"\0\0\0\x18ftypmp42\0\0\0\0isommp42\0\0\0\x08mdat";
+
+        assert!(matches!(
+            check_bytes(video.to_vec()),
+            Err(CheckError::Unsupported)
+        ));
+    }
+
+    proptest! {
+        #[test]
+        fn when_random_bytes_are_changed_then_the_check_ends(
+            changes in prop::collection::vec((any::<prop::sample::Index>(), any::<u8>()), 1..20)
+        ) {
+            let mut content = Heif::default().exif(&phone_data()).with_preview().build();
+            for (place, byte) in changes {
+                let place = place.index(content.len());
+                content[place] = byte;
+            }
+            // Any answer is fine as long as there is one
+            drop(check_bytes(content));
+        }
+    }
+}
+
 /// An image without anything besides the picture.
 mod given_a_plain_image {
     use super::*;
 
     #[test]
     fn when_it_is_checked_then_nothing_is_found_and_all_checks_are_named() {
-        for content in [Jpeg::default().build(), Png::default().build()] {
+        for content in [
+            Jpeg::default().build(),
+            Png::default().build(),
+            Heif::default().build(),
+        ] {
             let report = check(content);
 
             assert_eq!(report.findings, []);

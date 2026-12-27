@@ -5,7 +5,7 @@ use std::{env, fs, io};
 
 use test_files::exif::Tag;
 use test_files::pdf::{Annotation, Document, Page, bomb, build};
-use test_files::{excel, image, powerpoint, text, word};
+use test_files::{excel, heif, image, powerpoint, text, word};
 
 /// Writes all files over those of an earlier run.
 ///
@@ -26,6 +26,7 @@ fn main() -> io::Result<()> {
     fs::write(folder.join("talk.pptx"), talk())?;
     fs::write(folder.join("trip.docx"), trip())?;
     fs::write(folder.join("photo.jpg"), photo())?;
+    fs::write(folder.join("phone.heic"), phone_photo())?;
     fs::write(folder.join("server.log"), server_log())?;
     fs::write(folder.join("session.har"), session())?;
     fs::write(folder.join("clean.pdf"), clean())?;
@@ -158,6 +159,15 @@ fn photo() -> Vec<u8> {
         .field(image::text(Tag::BodySerialNumber, "SN-000123"))
         .field(image::text(Tag::DateTimeOriginal, "2026:12:27 10:03:00"))
         .location(([54, 30, 0], "N"), ([7, 15, 0], "E"))
+        .build()
+}
+
+/// Returns a photo in the format of newer phones that says where it was taken.
+fn phone_photo() -> Vec<u8> {
+    let mut fields = vec![image::text(Tag::Model, "Phone 9")];
+    fields.extend(image::location(([54, 30, 0], "N"), ([7, 15, 0], "E")));
+    heif::Heif::default()
+        .exif(&image::camera_data(&fields))
         .build()
 }
 

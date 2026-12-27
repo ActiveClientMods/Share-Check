@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::office::COMPOUND_FILE;
-use crate::photo::{JPEG_START, PNG_START};
+use crate::photo::{JPEG_START, PNG_START, is_heif};
 use crate::secrets::Encoding;
 
 /// How much of a file has to be known to tell its kind, in bytes.
@@ -43,7 +43,7 @@ pub enum Container {
     Zip,
     /// The older kind of Office file.
     Compound,
-    /// A JPEG or PNG file.
+    /// A JPEG, PNG, HEIC or AVIF file.
     Image,
     /// A text with this encoding.
     Text(Encoding),
@@ -59,7 +59,7 @@ impl Container {
         if content.starts_with(COMPOUND_FILE) {
             return Some(Self::Compound);
         }
-        if content.starts_with(JPEG_START) || content.starts_with(PNG_START) {
+        if content.starts_with(JPEG_START) || content.starts_with(PNG_START) || is_heif(content) {
             return Some(Self::Image);
         }
         let is_pdf = content[..content.len().min(PDF_HEADER_RANGE)]

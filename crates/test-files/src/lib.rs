@@ -1,6 +1,7 @@
 //! Builds the files that the tests check. All names, numbers and addresses in them are invented.
 
 pub mod excel;
+pub mod heif;
 pub mod image;
 mod office;
 pub mod pdf;

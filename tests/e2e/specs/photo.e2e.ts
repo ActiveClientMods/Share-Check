@@ -16,4 +16,13 @@ describe("Given the open app without files", () => {
       await expect(properties).toHaveText(/2026-12-27 10:03\s+Taken/);
     });
   });
+
+  describe("When a photo in the format of newer phones is checked", () => {
+    it("Then the place where it was taken is shown too", async () => {
+      startAgain(builtFile("phone.heic"));
+
+      await expect(fileRow("phone.heic")).toHaveText(/2 findings/);
+      await expect($("section[aria-label='Place where it was taken']")).toHaveText(/54\.50000, 7\.25000\s+Coordinates/);
+    });
+  });
 });

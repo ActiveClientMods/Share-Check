@@ -3,6 +3,7 @@
 use super::container::{PNG_START, Parts, read_jpeg, read_png};
 use super::coordinates::{Coordinates, read_xmp_degrees};
 use super::exif::read_exif;
+use super::heif::{is_heif, read_heif};
 use crate::error::CheckError;
 use crate::properties::{HasProperties, from_xmp};
 use crate::report::{Findings, Gap, PropertyName};
@@ -31,6 +32,8 @@ impl Photo {
     pub fn read(content: &[u8]) -> Result<Self, CheckError> {
         let parts = if content.starts_with(PNG_START) {
             read_png(content)
+        } else if is_heif(content) {
+            read_heif(content)
         } else {
             read_jpeg(content)
         };
