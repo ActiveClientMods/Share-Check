@@ -170,6 +170,19 @@ impl PropertyName {
     }
 }
 
+/// What data about a person is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum PersonalDataKind {
+    /// An email address.
+    EmailAddress,
+    /// A phone number.
+    PhoneNumber,
+    /// The number of a bank account.
+    AccountNumber,
+}
+
 /// One thing a file would reveal, with its exact place.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[serde(
@@ -333,6 +346,21 @@ pub enum Finding {
         /// How often it is there, also at places that were cut.
         count: u32,
     },
+    /// Data about a person. It is one finding however often it is in the file.
+    PersonalData {
+        /// What it is.
+        data: PersonalDataKind,
+        /// The data itself.
+        text: String,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is first.
+        place: Place,
+        /// Where else it is. Very many places are cut.
+        further_places: Vec<Place>,
+        /// How often it is there, also at places that were cut.
+        count: u32,
+    },
     /// A property of the document, such as its author.
     Property {
         /// What it tells.
@@ -377,6 +405,7 @@ impl Finding {
             | Self::Comment { place, .. }
             | Self::AttachedFile { place, .. }
             | Self::Secret { place, .. }
+            | Self::PersonalData { place, .. }
             | Self::Property { place, .. } => place,
         }
     }
@@ -399,6 +428,7 @@ impl Finding {
             | Self::Comment { severity, .. }
             | Self::AttachedFile { severity, .. }
             | Self::Secret { severity, .. }
+            | Self::PersonalData { severity, .. }
             | Self::Property { severity, .. } => *severity,
         }
     }

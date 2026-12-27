@@ -10,6 +10,7 @@ const COMMANDS: &[&str] = &[
     "open_log",
     "remove_files",
     "reveal_secret",
+    "search_personal_data",
     "window_ready",
     "write_log",
 ];

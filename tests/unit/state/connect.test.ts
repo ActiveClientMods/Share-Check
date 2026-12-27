@@ -4,7 +4,8 @@ import type { AddedFile } from "../../../src/backend/generated/AddedFile";
 import type { FileChecked } from "../../../src/backend/generated/FileChecked";
 import { connect } from "../../../src/state/connect.svelte";
 import { Language } from "../../../src/state/language.svelte";
-import { reportOf } from "../support/files";
+import { PersonalDataSearch } from "../../../src/state/personal-data-search.svelte";
+import { logReport, reportOf } from "../support/files";
 
 /** Gets what the Rust part sends. */
 type Listener<T> = (value: T) => void;
@@ -74,6 +75,17 @@ class FakeBackend implements Backend {
   }
 
   /**
+   * Notes the call.
+   *
+   * @param isOn - Whether to search.
+   * @returns A promise that is done.
+   */
+  searchPersonalData(isOn: boolean): Promise<void> {
+    this.calls.push(["search personal data", isOn]);
+    return Promise.resolve();
+  }
+
+  /**
    * Draws nothing.
    *
    * @returns A promise of no picture.
@@ -136,7 +148,7 @@ describe("Given a window that is connected to the Rust part", () => {
   describe("When a file is held over it, dropped and checked", () => {
     test("Then the window follows each step", async () => {
       const backend = new FakeBackend();
-      const props = await connect(backend, new Language(localStorage));
+      const props = await connect(backend, new Language(localStorage), new PersonalDataSearch(localStorage));
 
       backend.hover?.(true);
       expect(props.isDropTarget).toBe(true);
@@ -154,7 +166,11 @@ describe("Given a window that is connected to the Rust part", () => {
   describe("When a secret is shown, two checked files are checked again and one of them is removed", () => {
     test("Then the Rust part hears of it, and the list forgets the old outcome and the file", async () => {
       const backend = new FakeBackend();
-      const { actions, fileList } = await connect(backend, new Language(localStorage));
+      const { actions, fileList } = await connect(
+        backend,
+        new Language(localStorage),
+        new PersonalDataSearch(localStorage),
+      );
       backend.add?.([
         { number: 3, name: "a.pdf" },
         { number: 4, name: "b.pdf" },
@@ -167,10 +183,39 @@ describe("Given a window that is connected to the Rust part", () => {
       actions.remove([3]);
 
       expect(backend.calls).toEqual([
+        ["search personal data", false],
         ["check again", 3, 4],
         ["remove", 3],
       ]);
       expect(fileList.files).toEqual([{ number: 4, name: "b.pdf" }]);
+    });
+  });
+
+  describe("When the search for personal data is switched on", () => {
+    test("Then only files that can hold such data are checked again, and it is on the next time too", async () => {
+      const backend = new FakeBackend();
+      const props = await connect(backend, new Language(localStorage), new PersonalDataSearch(localStorage));
+      backend.add?.([
+        { number: 1, name: "server.log" },
+        { number: 2, name: "offer.pdf" },
+        { number: 3, name: "large.log" },
+      ]);
+      backend.finish?.({ number: 1, outcome: logReport() });
+      backend.finish?.({ number: 2, outcome: reportOf() });
+
+      props.searchPersonalData(true);
+      await Promise.resolve();
+
+      expect(backend.calls).toEqual([
+        ["search personal data", false],
+        ["search personal data", true],
+        ["check again", 1, 3],
+      ]);
+      expect(props.personalDataSearch.isOn).toBe(true);
+      expect(new PersonalDataSearch(localStorage).isOn).toBe(true);
+
+      props.searchPersonalData(false);
+      expect(new PersonalDataSearch(localStorage).isOn).toBe(false);
     });
   });
 });

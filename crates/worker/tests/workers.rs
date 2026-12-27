@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use checks::FailureKind;
+use checks::{FailureKind, Options};
 use tempfile::{TempDir, tempdir};
 use test_files::pdf::{Page, bomb, build};
 use tokio::time::timeout;
@@ -43,7 +43,7 @@ fn bad_workers(way: &str, limits: Limits) -> (Workers, TempDir) {
 async fn outcome_of(way: &str) -> Outcome {
     let (_folder, path) = folder_with_document();
     let (workers, _program) = bad_workers(way, SMALL);
-    workers.check(&path).await
+    workers.check(&path, Options::default()).await
 }
 
 /// Returns the outcome of a check that failed because of `failure`.
@@ -59,7 +59,9 @@ mod given_good_workers {
     async fn when_a_document_is_checked_then_its_report_arrives() {
         let (_folder, path) = folder_with_document();
 
-        let outcome = Workers::new(PROGRAM.into(), SMALL).check(&path).await;
+        let outcome = Workers::new(PROGRAM.into(), SMALL)
+            .check(&path, Options::default())
+            .await;
 
         assert!(matches!(outcome, Outcome::Report { .. }), "got {outcome:?}");
     }
@@ -70,7 +72,9 @@ mod given_good_workers {
         let path = folder.path().join("server.log");
         fs::write(&path, "password=hunter2").unwrap();
 
-        let outcome = Workers::new(PROGRAM.into(), SMALL).check(&path).await;
+        let outcome = Workers::new(PROGRAM.into(), SMALL)
+            .check(&path, Options::default())
+            .await;
 
         let Outcome::Report { report } = outcome else {
             panic!("got {outcome:?}");
@@ -83,7 +87,9 @@ mod given_good_workers {
         let (folder, _path) = folder_with_document();
         let workers = Workers::new(PROGRAM.into(), SMALL);
 
-        let outcome = workers.check(&folder.path().join("gone.pdf")).await;
+        let outcome = workers
+            .check(&folder.path().join("gone.pdf"), Options::default())
+            .await;
 
         assert_eq!(outcome, failed(FailureKind::NotFound));
     }
@@ -155,7 +161,7 @@ mod given_a_bomb {
         fs::write(&path, bomb().unwrap()).unwrap();
 
         let outcome = Workers::new(PROGRAM.into(), Limits::default())
-            .check(&path)
+            .check(&path, Options::default())
             .await;
 
         assert_eq!(outcome, failed(FailureKind::Stopped));
@@ -230,12 +236,20 @@ mod given_a_worker_that_hangs {
         };
         let (workers, program) = bad_workers("hang", one_at_once);
 
-        let given_up = timeout(Duration::from_millis(500), workers.check(&path)).await;
+        let given_up = timeout(
+            Duration::from_millis(500),
+            workers.check(&path, Options::default()),
+        )
+        .await;
 
         assert!(given_up.is_err(), "got {given_up:?}");
         wait_until_stopped(&program);
         // Without a free place this would wait forever
-        let next = timeout(Duration::from_secs(5), workers.check(&path)).await;
+        let next = timeout(
+            Duration::from_secs(5),
+            workers.check(&path, Options::default()),
+        )
+        .await;
         assert_eq!(next, Ok(failed(FailureKind::Internal)));
     }
 
@@ -244,7 +258,7 @@ mod given_a_worker_that_hangs {
         let (_folder, path) = folder_with_document();
         let (workers, program) = bad_workers("hang", SHORT);
 
-        let outcome = workers.check(&path).await;
+        let outcome = workers.check(&path, Options::default()).await;
 
         assert_eq!(outcome, failed(FailureKind::TimedOut));
         wait_until_stopped(&program);
@@ -257,9 +271,9 @@ mod given_a_worker_that_hangs {
         let start = Instant::now();
 
         let outcomes = tokio::join!(
-            workers.check(&path),
-            workers.check(&path),
-            workers.check(&path)
+            workers.check(&path, Options::default()),
+            workers.check(&path, Options::default()),
+            workers.check(&path, Options::default())
         );
 
         let expected = failed(FailureKind::TimedOut);
@@ -278,6 +292,9 @@ mod given_no_program {
         let (folder, path) = folder_with_document();
         let workers = Workers::new(folder.path().join("gone.exe"), SMALL);
 
-        assert_eq!(workers.check(&path).await, failed(FailureKind::Internal));
+        assert_eq!(
+            workers.check(&path, Options::default()).await,
+            failed(FailureKind::Internal)
+        );
     }
 }

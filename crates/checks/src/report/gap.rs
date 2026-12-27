@@ -26,6 +26,8 @@ pub enum Gap {
     MakerNotes,
     /// Data for newspapers and agencies.
     PressData,
+    /// Email addresses, phone numbers and account numbers in a text, when nobody asked to search for them.
+    ContactData,
     /// Names, addresses and other data about people in a text. Only people can tell them.
     PersonalData,
     /// Contents in recorded web requests that are written in Base64.

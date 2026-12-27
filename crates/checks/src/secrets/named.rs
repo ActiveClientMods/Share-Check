@@ -4,7 +4,7 @@ use std::ops::Range;
 
 use regex::bytes::{Captures, Regex};
 
-use super::hit::{Hit, Hits};
+use super::hit::{Hit, Hits, What};
 use super::value::{is_placeholder, is_program_code, is_random, is_type_name, is_uuid, is_word};
 use super::{GAP, slice};
 use crate::report::{SecretKind, Severity};
@@ -85,7 +85,7 @@ fn add_password_of_address(text: &[u8], found: &Captures<'_>, hits: &mut Hits) {
     hits.add(Hit {
         start: password.start(),
         value: password.range(),
-        kind: SecretKind::Password,
+        kind: What::Secret(SecretKind::Password),
         name: (!user.is_empty()).then_some(user),
         severity: Severity::High,
     });
@@ -129,11 +129,11 @@ fn add_named(text: &[u8], found: &Captures<'_>, hits: &mut Hits) {
         hits.add(Hit {
             start,
             value: range,
-            kind: if is_password {
+            kind: What::Secret(if is_password {
                 SecretKind::Password
             } else {
                 SecretKind::Token
-            },
+            }),
             name: Some(named.name),
             severity,
         });

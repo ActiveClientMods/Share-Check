@@ -2,7 +2,7 @@
 
 use regex::bytes::Regex;
 
-use super::hit::{Hit, Hits};
+use super::hit::{Hit, Hits, What};
 use super::value::is_placeholder;
 use crate::report::{SecretKind, Severity};
 
@@ -104,7 +104,7 @@ impl Formats {
             hits.add(Hit {
                 start: token.start(),
                 value: token.range(),
-                kind: SecretKind::Token,
+                kind: What::Secret(SecretKind::Token),
                 name: format.name.map(str::to_owned),
                 severity: format.severity,
             });

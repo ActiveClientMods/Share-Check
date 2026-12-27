@@ -3,7 +3,7 @@ import type { Finding } from "../../backend/generated/Finding";
 import type { Report } from "../../backend/generated/Report";
 import type { Severity } from "../../backend/generated/Severity";
 import { m } from "../../paraglide/messages";
-import { CHANGES, COVERS, PROPERTY_ADVICE, propertyLabel, SECRETS } from "./labels";
+import { CHANGES, COVERS, PERSONAL_DATA, PROPERTY_ADVICE, propertyLabel, SECRETS } from "./labels";
 
 /** Findings with the same problem. */
 export interface FindingGroup {
@@ -70,6 +70,8 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
         : { title: m.titleFilesInside(), advice: m.adviceFilesInside() };
     case "secret":
       return SECRETS[finding.secret]();
+    case "personalData":
+      return { title: PERSONAL_DATA[finding.data](), advice: m.advicePersonalData() };
     case "property":
       return isInside
         ? { title: m.titlePropertiesInside(), advice: m.advicePropertiesInside() }

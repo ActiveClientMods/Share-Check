@@ -2,17 +2,22 @@
 
 use std::ffi::OsString;
 
+use checks::Options;
+
 /// The argument that makes the app a worker instead of opening its window.
 const WORKER: &str = "--worker";
 
 /// The argument in front of the number of a page.
 const PAGE: &str = "--page";
 
+/// The argument that asks to look for data about people.
+const PERSONAL_DATA: &str = "--personal-data";
+
 /// What a worker does with its file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Task {
-    /// It checks the file.
-    Check,
+    /// It checks the file and looks for what the options say.
+    Check(Options),
     /// It draws the page with this number.
     DrawPage(u32),
 }
@@ -21,8 +26,12 @@ impl Task {
     /// Returns the arguments that start a worker with this task.
     pub(crate) fn arguments(self) -> Vec<String> {
         let mut arguments = vec![WORKER.to_owned()];
-        if let Self::DrawPage(number) = self {
-            arguments.extend([PAGE.to_owned(), number.to_string()]);
+        match self {
+            Self::Check(options) if options.personal_data => {
+                arguments.push(PERSONAL_DATA.to_owned());
+            }
+            Self::Check(_) => {}
+            Self::DrawPage(number) => arguments.extend([PAGE.to_owned(), number.to_string()]),
         }
         arguments
     }
@@ -35,8 +44,12 @@ impl Task {
             return None;
         }
         let Some(kind) = arguments.next() else {
-            return Some(Self::Check);
+            return Some(Self::Check(Options::default()));
         };
+        if kind == PERSONAL_DATA {
+            let personal_data = true;
+            return Some(Self::Check(Options { personal_data }));
+        }
         let number = arguments.next()?;
         (kind == PAGE).then_some(Self::DrawPage(number.to_str()?.parse().ok()?))
     }
@@ -48,13 +61,19 @@ mod tests {
 
     use super::*;
 
-    /// Both tasks.
+    /// All tasks.
     mod given_a_task {
         use super::*;
 
         #[test]
         fn when_it_is_sent_as_arguments_then_the_same_arrives() {
-            for task in [Task::Check, Task::DrawPage(12)] {
+            for task in [
+                Task::Check(Options::default()),
+                Task::Check(Options {
+                    personal_data: true,
+                }),
+                Task::DrawPage(12),
+            ] {
                 let arguments = task.arguments().into_iter().map(OsString::from);
 
                 assert_eq!(Task::from_arguments(arguments), Some(task));

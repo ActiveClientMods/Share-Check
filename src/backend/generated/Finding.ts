@@ -3,6 +3,7 @@ import type { ChangeKind } from "./ChangeKind";
 import type { Concealment } from "./Concealment";
 import type { Cover } from "./Cover";
 import type { Direction } from "./Direction";
+import type { PersonalDataKind } from "./PersonalDataKind";
 import type { Place } from "./Place";
 import type { PropertyName } from "./PropertyName";
 import type { SecretKind } from "./SecretKind";
@@ -220,6 +221,30 @@ masked: string,
  * Its number among the secrets of the file.
  */
 number: number, 
+/**
+ * How much it matters.
+ */
+severity: Severity, 
+/**
+ * Where it is first.
+ */
+place: Place, 
+/**
+ * Where else it is. Very many places are cut.
+ */
+furtherPlaces: Array<Place>, 
+/**
+ * How often it is there, also at places that were cut.
+ */
+count: number, } | { "kind": "personalData", 
+/**
+ * What it is.
+ */
+data: PersonalDataKind, 
+/**
+ * The data itself.
+ */
+text: string, 
 /**
  * How much it matters.
  */

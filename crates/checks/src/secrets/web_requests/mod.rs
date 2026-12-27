@@ -9,8 +9,9 @@ use std::io::Read;
 use self::address::shown_address;
 use self::entries::for_each_entry;
 use self::recording::{Body, Entry, Field};
-use super::found_secrets::FoundSecrets;
+use super::found_in_text::FoundInText;
 use super::scanner::Scanner;
+use crate::Options;
 use crate::error::CheckError;
 use crate::report::{Gap, Place, RequestPart};
 
@@ -39,14 +40,14 @@ pub fn is_recording(start: &[u8]) -> bool {
     })
 }
 
-/// Returns the secrets in recorded web requests.
+/// Returns the secrets in recorded web requests, and the data about people if it is searched for.
 ///
 /// # Errors
 ///
 /// Fails when the text can't be read or is no valid recording.
-pub fn read_recording(text: impl Read) -> Result<FoundSecrets, CheckError> {
-    let scanner = Scanner::new()?;
-    let mut found = FoundSecrets::default();
+pub fn read_recording(text: impl Read, options: Options) -> Result<FoundInText, CheckError> {
+    let scanner = Scanner::new(options)?;
+    let mut found = FoundInText::default();
     let mut number = 0;
     for_each_entry(text, |entry| {
         number += 1;
@@ -60,7 +61,7 @@ struct EntryScan<'a> {
     /// Finds the secrets.
     scanner: &'a Scanner,
     /// Collects them.
-    found: &'a mut FoundSecrets,
+    found: &'a mut FoundInText,
     /// The number of the request.
     number: u32,
     /// How the request was made.
@@ -71,7 +72,7 @@ struct EntryScan<'a> {
 
 impl<'a> EntryScan<'a> {
     /// Prepares the search in the request with this number.
-    fn new(scanner: &'a Scanner, found: &'a mut FoundSecrets, number: u32, entry: &Entry) -> Self {
+    fn new(scanner: &'a Scanner, found: &'a mut FoundInText, number: u32, entry: &Entry) -> Self {
         let request = entry.request.as_ref();
         let method = request.and_then(|request| request.method.clone());
         let url = request.and_then(|request| request.url.as_deref());

@@ -10,7 +10,7 @@ use crate::photo::{Location, Photo};
 use crate::powerpoint::{self, Presentation};
 use crate::properties::Properties;
 use crate::report::Findings;
-use crate::secrets::{FoundSecrets, Secrets};
+use crate::secrets::{FoundInText, PersonalData, Secrets};
 use crate::word::{self, WordDocument};
 
 /// One kind of check on one kind of document.
@@ -63,6 +63,8 @@ pub enum CheckId {
     Properties,
     /// Tokens, passwords, cookies and other secrets.
     Secrets,
+    /// Email addresses, phone numbers and account numbers.
+    PersonalData,
 }
 
 /// The checks of PDF documents.
@@ -105,7 +107,10 @@ pub const POWERPOINT_CHECKS: &[&dyn Check<Presentation>] = &[
 pub const PHOTO_CHECKS: &[&dyn Check<Photo>] = &[&Location, &Properties];
 
 /// The checks of logs, other texts and recorded web requests.
-pub const TEXT_CHECKS: &[&dyn Check<FoundSecrets>] = &[&Secrets];
+pub const TEXT_CHECKS: &[&dyn Check<FoundInText>] = &[&Secrets];
+
+/// The checks of the same files when data about people is searched for too.
+pub const TEXT_CHECKS_WITH_PEOPLE: &[&dyn Check<FoundInText>] = &[&Secrets, &PersonalData];
 
 /// Runs `checks` on `document` and returns what they found.
 ///

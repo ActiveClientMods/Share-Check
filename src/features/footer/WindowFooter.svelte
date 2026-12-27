@@ -3,20 +3,26 @@
   import type { Language } from "../../state/language.svelte";
   import OpenLog from "../log/OpenLog.svelte";
   import LanguageChoice from "./LanguageChoice.svelte";
+  import PersonalDataChoice from "./PersonalDataChoice.svelte";
 
   /** What it needs. */
   interface Props {
     /** The language of the window. */
     language: Language;
+    /** Whether logs are searched for data about people. */
+    isSearchOn: boolean;
+    /** Switches that search on or off. */
+    searchPersonalData: (isOn: boolean) => void;
     /** Opens the log file and says whether that worked. */
     openLog: () => Promise<boolean>;
   }
 
-  const { language, openLog }: Props = $props();
+  const { language, isSearchOn, searchPersonalData, openLog }: Props = $props();
 </script>
 
 <footer>
   <LanguageChoice {language} />
+  <PersonalDataChoice isOn={isSearchOn} choose={searchPersonalData} />
   <OpenLog {openLog} />
 </footer>
 

@@ -106,3 +106,15 @@ export function reportOf(...findings: Finding[]): Outcome {
     report: { fileKind: "pdf", pageCount: 2, findings, checked: ["coveredText"], notChecked: [] },
   };
 }
+
+/**
+ * Returns the outcome of a check of a log without findings.
+ *
+ * @returns The outcome.
+ */
+export function logReport(): Outcome {
+  return {
+    status: "report",
+    report: { fileKind: "text", pageCount: null, findings: [], checked: ["secrets"], notChecked: ["contactData"] },
+  };
+}

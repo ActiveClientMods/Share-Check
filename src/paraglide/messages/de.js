@@ -21,6 +21,7 @@
 /** @typedef {{}} Adviceobjectsbesideslide3Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Advicepasswords1Inputs */
+/** @typedef {{}} Advicepersonaldata2Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
 /** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
@@ -45,6 +46,7 @@
 /** @typedef {{}} Checkhiddenslides2Inputs */
 /** @typedef {{}} Checkhiddentext2Inputs */
 /** @typedef {{}} Checklocation1Inputs */
+/** @typedef {{}} Checkpersonaldata2Inputs */
 /** @typedef {{}} Checkproperties1Inputs */
 /** @typedef {{}} Checksecrets1Inputs */
 /** @typedef {{}} Checkspeakernotes2Inputs */
@@ -81,6 +83,7 @@
 /** @typedef {{}} FilesInputs */
 /** @typedef {{}} Fittowidth2Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Furtherplaces1Inputs */
+/** @typedef {{}} Gapcontactdata2Inputs */
 /** @typedef {{}} Gapdatabehindimage3Inputs */
 /** @typedef {{}} Gapdataconnections2Inputs */
 /** @typedef {{}} Gapembeddedfiles2Inputs */
@@ -171,6 +174,8 @@
 /** @typedef {{}} Removeallfiles2Inputs */
 /** @typedef {{}} Removefile1Inputs */
 /** @typedef {{ name: NonNullable<unknown> }} Removenamedfile2Inputs */
+/** @typedef {{}} Searchpersonaldata2Inputs */
+/** @typedef {{}} Searchpersonaldataexplanation3Inputs */
 /** @typedef {{}} Showonpage2Inputs */
 /** @typedef {{}} Showpage1Inputs */
 /** @typedef {{}} Showsecret1Inputs */
@@ -181,11 +186,13 @@
 /** @typedef {{}} Statenotchecked2Inputs */
 /** @typedef {{}} Statenothingfound2Inputs */
 /** @typedef {{}} SummaryInputs */
+/** @typedef {{}} Titleaccountnumbers2Inputs */
 /** @typedef {{}} Titleattachedfiles2Inputs */
 /** @typedef {{}} Titleauthorization1Inputs */
 /** @typedef {{}} Titlecomments1Inputs */
 /** @typedef {{}} Titlecookies1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
+/** @typedef {{}} Titleemailaddresses2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
 /** @typedef {{}} Titlefilesinside2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
@@ -200,6 +207,7 @@
 /** @typedef {{}} Titlemovedtext2Inputs */
 /** @typedef {{}} Titleobjectsbesideslide3Inputs */
 /** @typedef {{}} Titlepasswords1Inputs */
+/** @typedef {{}} Titlephonenumbers2Inputs */
 /** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
 /** @typedef {{}} Titlepropertiesinside2Inputs */
@@ -296,6 +304,10 @@ export const advicepasswords1 = /** @type {(inputs: Advicepasswords1Inputs) => L
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie benutzen. In der Datei ersetzen, zum Beispiel durch ***, und ändern, falls sie schon jemand bekommen hat.`)
 };
 
+export const advicepersonaldata2 = /** @type {(inputs: Advicepersonaldata2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ersetzen, wenn der Empfänger sie nicht kennen muss. Manche sehen vielleicht nur so aus.`)
+};
+
 export const advicephotoproperties2 = /** @type {(inputs: Advicephotoproperties2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie nachsehen. Im Explorer Eigenschaften und dann Details öffnen und Eigenschaften und persönliche Informationen entfernen wählen.`)
 };
@@ -390,6 +402,10 @@ export const checkhiddentext2 = /** @type {(inputs: Checkhiddentext2Inputs) => L
 
 export const checklocation1 = /** @type {(inputs: Checklocation1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Aufnahmeort`)
+};
+
+export const checkpersonaldata2 = /** @type {(inputs: Checkpersonaldata2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`E-Mail-Adressen, Telefonnummern und Kontonummern`)
 };
 
 export const checkproperties1 = /** @type {(inputs: Checkproperties1Inputs) => LocalizedString} */ () => {
@@ -543,6 +559,10 @@ export const furtherplaces1 = /** @type {(inputs: Furtherplaces1Inputs) => Local
 	if (countPlural === "one") return /** @type {LocalizedString} */ (`${i?.count} weitere Stelle`);
 	if (countPlural === "other") return /** @type {LocalizedString} */ (`${i?.count} weitere Stellen`);
 	return /** @type {LocalizedString} */ ("furtherPlaces");
+};
+
+export const gapcontactdata2 = /** @type {(inputs: Gapcontactdata2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`E-Mail-Adressen, Telefonnummern und Kontonummern (ausgeschaltet)`)
 };
 
 export const gapdatabehindimage3 = /** @type {(inputs: Gapdatabehindimage3Inputs) => LocalizedString} */ () => {
@@ -908,6 +928,14 @@ export const removenamedfile2 = /** @type {(inputs: Removenamedfile2Inputs) => L
 	return /** @type {LocalizedString} */ (`${i?.name} aus der Liste entfernen`)
 };
 
+export const searchpersonaldata2 = /** @type {(inputs: Searchpersonaldata2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Persönliche Daten in Protokollen`)
+};
+
+export const searchpersonaldataexplanation3 = /** @type {(inputs: Searchpersonaldataexplanation3Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Sucht in Protokollen und anderen Texten auch nach E-Mail-Adressen, Telefonnummern und Kontonummern. Manche Funde sind vielleicht etwas anderes.`)
+};
+
 export const showonpage2 = /** @type {(inputs: Showonpage2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Auf der Seite zeigen`)
 };
@@ -948,6 +976,10 @@ export const summary = /** @type {(inputs: SummaryInputs) => LocalizedString} */
 	return /** @type {LocalizedString} */ (`Zeigt, was eine Datei verraten würde, bevor sie verschickt wird.`)
 };
 
+export const titleaccountnumbers2 = /** @type {(inputs: Titleaccountnumbers2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Kontonummern (IBAN)`)
+};
+
 export const titleattachedfiles2 = /** @type {(inputs: Titleattachedfiles2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Angehängte Dateien`)
 };
@@ -966,6 +998,10 @@ export const titlecookies1 = /** @type {(inputs: Titlecookies1Inputs) => Localiz
 
 export const titledeletedtext2 = /** @type {(inputs: Titledeletedtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Gelöschter Text, der noch da ist`)
+};
+
+export const titleemailaddresses2 = /** @type {(inputs: Titleemailaddresses2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`E-Mail-Adressen`)
 };
 
 export const titleexternallinks2 = /** @type {(inputs: Titleexternallinks2Inputs) => LocalizedString} */ () => {
@@ -1022,6 +1058,10 @@ export const titleobjectsbesideslide3 = /** @type {(inputs: Titleobjectsbesidesl
 
 export const titlepasswords1 = /** @type {(inputs: Titlepasswords1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Passwörter`)
+};
+
+export const titlephonenumbers2 = /** @type {(inputs: Titlephonenumbers2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Telefonnummern`)
 };
 
 export const titleprivatekeys2 = /** @type {(inputs: Titleprivatekeys2Inputs) => LocalizedString} */ () => {

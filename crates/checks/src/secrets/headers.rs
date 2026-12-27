@@ -2,7 +2,7 @@
 
 use regex::bytes::{Captures, Regex};
 
-use super::hit::{Hit, Hits};
+use super::hit::{Hit, Hits, What};
 use super::value::{is_placeholder, is_program_code, is_random, is_type_name, is_word};
 use super::{GAP, slice};
 use crate::report::{SecretKind, Severity};
@@ -90,7 +90,7 @@ fn add_authorization(text: &[u8], found: &Captures<'_>, hits: &mut Hits) {
         } else {
             first.range()
         },
-        kind: SecretKind::Authorization,
+        kind: What::Secret(SecretKind::Authorization),
         name: method,
         severity: if is_proof {
             Severity::Medium
@@ -126,7 +126,7 @@ fn add_cookies(text: &[u8], found: &Captures<'_>, hits: &mut Hits) {
                 hits.add(Hit {
                     start: whole.start(),
                     value,
-                    kind: SecretKind::Cookie,
+                    kind: What::Secret(SecretKind::Cookie),
                     severity: cookie_severity(&name, &secret),
                     name: Some(name),
                 });
