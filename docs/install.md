@@ -31,7 +31,7 @@ gh attestation verify ShareCheck-<version>-setup.exe --repo ActiveClientMods/Sha
 
 ## Update
 
-Share Check never looks for updates, as it doesn't use the network. Watch the releases on GitHub to hear about them: choose "Watch", "Custom" and "Releases". Install a new version over the old one.
+Share Check never looks for updates. Watch the releases on GitHub to hear about them: choose "Watch", "Custom" and "Releases". Install a new version over the old one.
 
 ## Uninstall
 

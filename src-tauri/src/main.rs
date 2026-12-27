@@ -7,6 +7,7 @@ mod checking;
 mod intake;
 mod log;
 mod pages;
+mod window;
 
 use std::env;
 use std::path::Path;
@@ -48,7 +49,8 @@ fn main() -> tauri::Result<()> {
         .setup(|app| {
             app.manage(log::start(&app.path().app_log_dir()?));
             app.manage(Workers::new(env::current_exe()?, Limits::default()));
-            Ok(intake::on_first_start(app.handle())?)
+            intake::on_first_start(app.handle())?;
+            window::open(app)
         });
 
     #[cfg(feature = "e2e")]
