@@ -9,6 +9,7 @@ publish = false
 
 [dependencies]
 flate2 = "1.1.11"
+kamadak-exif = "0.6.2"
 pdf-writer = "0.16.0"
 zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 

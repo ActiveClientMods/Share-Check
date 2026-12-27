@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::office::COMPOUND_FILE;
+use crate::photo::{JPEG_START, PNG_START};
 
 /// How far into the file the header of a PDF may start. Readers accept some bytes in front of it.
 const PDF_HEADER_RANGE: usize = 1024;
@@ -19,6 +20,8 @@ pub enum FileKind {
     Word,
     /// An Excel workbook.
     Excel,
+    /// A photo or another image.
+    Image,
 }
 
 /// How the content of a file is packed. Several kinds of files can share this.
@@ -30,6 +33,8 @@ pub enum Container {
     Zip,
     /// The older kind of Office file.
     Compound,
+    /// A JPEG or PNG file.
+    Image,
 }
 
 impl Container {
@@ -40,6 +45,9 @@ impl Container {
         }
         if content.starts_with(COMPOUND_FILE) {
             return Some(Self::Compound);
+        }
+        if content.starts_with(JPEG_START) || content.starts_with(PNG_START) {
+            return Some(Self::Image);
         }
         content[..content.len().min(PDF_HEADER_RANGE)]
             .windows(b"%PDF-".len())

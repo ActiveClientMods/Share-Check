@@ -8,6 +8,9 @@
   !insertmacro ${Action} ".docm"
   !insertmacro ${Action} ".xlsx"
   !insertmacro ${Action} ".xlsm"
+  !insertmacro ${Action} ".jpg"
+  !insertmacro ${Action} ".jpeg"
+  !insertmacro ${Action} ".png"
 !macroend
 
 !define EXPLORER_ENTRY "Software\Classes\SystemFileAssociations"

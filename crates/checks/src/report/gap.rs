@@ -18,6 +18,14 @@ pub enum Gap {
     PivotData,
     /// Connections to databases and other sources.
     DataConnections,
+    /// Data behind the end of an image, such as the video of a moving photo.
+    DataBehindImage,
+    /// The small preview in a photo. It can show what was cut away later.
+    Preview,
+    /// What only the maker of a camera can read.
+    MakerNotes,
+    /// Data for newspapers and agencies.
+    PressData,
     /// Text in a font that can't be read.
     UnreadableFonts,
     /// Properties of the document that are damaged.

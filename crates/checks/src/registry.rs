@@ -5,8 +5,9 @@ use ts_rs::TS;
 
 use crate::error::CheckError;
 use crate::excel::{self, Workbook};
-use crate::office::Properties;
 use crate::pdf::{self, AttachedFiles, Comments, CoveredText, PdfDocument};
+use crate::photo::{Location, Photo};
+use crate::properties::Properties;
 use crate::report::Findings;
 use crate::word::{self, WordDocument};
 
@@ -38,6 +39,8 @@ pub enum CheckId {
     HiddenSheets,
     /// Rows and columns that are hidden.
     HiddenCells,
+    /// Where a photo was taken.
+    Location,
     /// Links to other files.
     ExternalLinks,
     /// Comments, also those behind highlights and drawings.
@@ -68,6 +71,9 @@ pub const EXCEL_CHECKS: &[&dyn Check<Workbook>] = &[
     &excel::ExternalLinks,
     &Properties,
 ];
+
+/// The checks of photos and other images.
+pub const PHOTO_CHECKS: &[&dyn Check<Photo>] = &[&Location, &Properties];
 
 /// Runs `checks` on `document` and returns what they found.
 ///

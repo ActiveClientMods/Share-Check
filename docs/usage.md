@@ -1,6 +1,6 @@
 # Using Share Check
 
-Share Check shows what is still in a file although nobody sees it. It only reads files, on your computer, and never changes them. At the moment it checks PDF, Word and Excel files.
+Share Check shows what is still in a file although nobody sees it. It only reads files, on your computer, and never changes them. At the moment it checks PDF, Word and Excel files and photos (JPEG and PNG).
 
 ## What it finds
 
@@ -9,16 +9,19 @@ Share Check shows what is still in a file although nobody sees it. It only reads
 | PDF | Text under bars, other shapes and images, and text that is only marked for removal |
 | | Comments and who wrote them |
 | | Attached files |
-| | Document properties, such as author, company, program and dates |
+| | Properties, such as author, company, program and dates |
 | Word | Tracked changes: deleted, added and moved text, and who did it |
 | | Hidden text |
 | | Comments and who wrote them |
-| | Document properties, such as author, company, template and editing time |
+| | Properties, such as author, company, template and editing time |
 | Excel | Hidden sheets, also those that Excel doesn't list as hidden |
 | | Hidden rows and columns with something in them |
 | | Comments and notes, and who wrote them |
 | | Links to other files |
-| | Document properties, such as author, company and the folder it was saved in |
+| | Properties, such as author, company and the folder it was saved in |
+| Photos | The place where it was taken |
+| | Serial numbers and owner of the camera |
+| | Other properties, such as camera, date, author and program |
 
 ## Add files
 

@@ -3,7 +3,7 @@ import type { Finding } from "../../backend/generated/Finding";
 import type { Report } from "../../backend/generated/Report";
 import type { Severity } from "../../backend/generated/Severity";
 import { m } from "../../paraglide/messages";
-import { CHANGES, COVERS } from "./labels";
+import { CHANGES, COVERS, PROPERTY_ADVICE, propertyLabel } from "./labels";
 
 /** Findings with the same problem. */
 export interface FindingGroup {
@@ -44,6 +44,8 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
         title: finding.direction === "rows" ? m.titleHiddenRows() : m.titleHiddenColumns(),
         advice: m.adviceHiddenCells(),
       };
+    case "location":
+      return { title: m.titleLocation(), advice: m.adviceLocation() };
     case "externalLink":
       return { title: m.titleExternalLinks(), advice: m.adviceExternalLinks() };
     case "comment":
@@ -53,7 +55,7 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
     case "property":
       return {
         title: m.titleProperties(),
-        advice: fileKind === "pdf" ? m.adviceProperties() : m.adviceOfficeProperties(),
+        advice: PROPERTY_ADVICE[fileKind](),
       };
   }
 }
@@ -74,8 +76,28 @@ export function revealedText(finding: Finding): string {
       return finding.text ?? m.emptySheet();
     case "externalLink":
       return finding.target;
+    case "location":
+      // Five digits are about one metre, and maps understand this form
+      return `${finding.latitude.toFixed(5)}, ${finding.longitude.toFixed(5)}`;
     default:
       return finding.text;
+  }
+}
+
+/**
+ * Says where a finding is that belongs to the document as a whole.
+ *
+ * @param finding - The finding.
+ * @returns A few words. Properties and coordinates say what they are instead.
+ */
+export function documentPlace(finding: Finding): string {
+  switch (finding.kind) {
+    case "property":
+      return propertyLabel(finding.name);
+    case "location":
+      return m.coordinates();
+    default:
+      return m.placeDocument();
   }
 }
 

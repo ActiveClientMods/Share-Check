@@ -9,7 +9,7 @@ describe("Given the open app without files", () => {
       startAgain(builtFile("properties.pdf"));
 
       await expect(fileRow("properties.pdf")).toHaveText(/6 findings/);
-      const properties = $("section[aria-label='Document properties']");
+      const properties = $("section[aria-label=Properties]");
       await expect(properties.$("li:first-child")).toHaveText(/Erika Muster\s+Author/);
       await expect(properties).toHaveText(/2026-12-27 10:03 \+01:00\s+Created/);
       await expect(properties).toHaveText(/Bluebird\s+Project/);

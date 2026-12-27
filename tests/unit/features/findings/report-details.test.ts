@@ -108,7 +108,7 @@ describe("Given the report of a file", () => {
         selection: new Selection([]),
       });
 
-      const rows = within(getByRole("region", { name: "Document properties" })).getAllByRole("listitem");
+      const rows = within(getByRole("region", { name: "Properties" })).getAllByRole("listitem");
       expect(rows.map((row) => [row.querySelector("q")?.textContent, row.querySelector("p")?.textContent])).toEqual([
         ["Erika Muster", "Author"],
         ["Invented Writer 7", "Program"],
@@ -183,6 +183,27 @@ describe("Given the report of a file", () => {
       expect(getByRole("region", { name: "Hidden rows" }).textContent).toMatch(/Discount \| 7\s*Sheet “Offer”\s*5:9/);
       expect(getByRole("region", { name: "Sheets that Excel keeps secret" }).textContent).toMatch(
         /An empty sheet\s*Sheet “Table2”/,
+      );
+    });
+  });
+
+  describe("When a photo tells where it was taken", () => {
+    test("Then the coordinates are in the form that maps understand", () => {
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "image",
+          pageCount: null,
+          findings: [
+            { kind: "location", latitude: 54.5, longitude: -7.1234567, severity: "high", place: { kind: "document" } },
+          ],
+          checked: ["location"],
+          notChecked: [],
+        },
+        selection: new Selection([]),
+      });
+
+      expect(getByRole("region", { name: "Place where it was taken" }).textContent).toMatch(
+        /54\.50000, -7\.12346\s*Coordinates/,
       );
     });
   });

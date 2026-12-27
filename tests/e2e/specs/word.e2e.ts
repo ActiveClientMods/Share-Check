@@ -15,7 +15,7 @@ describe("Given the open app without files", () => {
       await expect($("section[aria-label='Added text']")).toHaveText(/1200/);
       await expect($("section[aria-label='Hidden text']")).toHaveText(/We would also take 800\s+Paragraph 3/);
       await expect($("section[aria-label=Comments]")).toHaveText(/They pay this\s+By Max Muster\s+Paragraph 2/);
-      await expect($("section[aria-label='Document properties']")).toHaveText(/Muster GmbH\s+Company/);
+      await expect($("section[aria-label=Properties]")).toHaveText(/Muster GmbH\s+Company/);
       await expect($("main img")).not.toExist();
     });
   });

@@ -74,11 +74,27 @@ export { advicehiddentext2 as "adviceHiddenText" };
 /**
 * | output |
 * | --- |
+* | "The coordinates can lead to a home or a workplace. In Explorer, open Properties, then Details, and choose Remove Properties and Personal Information." |
+*
+*/
+declare const advicelocation1: ((inputs?: Advicelocation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicelocation1Inputs, { locale?: "en" | "de" }, {}>;
+export { advicelocation1 as "adviceLocation" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can look them up. To remove them, choose File, Info and then Check for Issues." |
 *
 */
 declare const adviceofficeproperties2: ((inputs?: Adviceofficeproperties2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceofficeproperties2Inputs, { locale?: "en" | "de" }, {}>;
 export { adviceofficeproperties2 as "adviceOfficeProperties" };
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can look them up. In Explorer, open Properties, then Details, and choose Remove Properties and Personal Information." |
+*
+*/
+declare const advicephotoproperties2: ((inputs?: Advicephotoproperties2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicephotoproperties2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicephotoproperties2 as "advicePhotoProperties" };
 /**
 * | output |
 * | --- |
@@ -194,7 +210,15 @@ export { checkhiddentext2 as "checkHiddenText" };
 /**
 * | output |
 * | --- |
-* | "Document properties" |
+* | "Location" |
+*
+*/
+declare const checklocation1: ((inputs?: Checklocation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checklocation1Inputs, { locale?: "en" | "de" }, {}>;
+export { checklocation1 as "checkLocation" };
+/**
+* | output |
+* | --- |
+* | "Properties" |
 *
 */
 declare const checkproperties1: ((inputs?: Checkproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkproperties1Inputs, { locale?: "en" | "de" }, {}>;
@@ -230,6 +254,13 @@ export { choosefiles1 as "chooseFiles" };
 */
 declare const commentby1: ((inputs: Commentby1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Commentby1Inputs, { locale?: "en" | "de" }, {}>;
 export { commentby1 as "commentBy" };
+/**
+* | output |
+* | --- |
+* | "Coordinates" |
+*
+*/
+export const coordinates: ((inputs?: CoordinatesInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<CoordinatesInputs, { locale?: "en" | "de" }, {}>;
 /**
 * | output |
 * | --- |
@@ -448,6 +479,14 @@ export { fittowidth2 as "fitToWidth" };
 /**
 * | output |
 * | --- |
+* | "Data after the end of the image, such as a video" |
+*
+*/
+declare const gapdatabehindimage3: ((inputs?: Gapdatabehindimage3Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapdatabehindimage3Inputs, { locale?: "en" | "de" }, {}>;
+export { gapdatabehindimage3 as "gapDataBehindImage" };
+/**
+* | output |
+* | --- |
 * | "Connections to databases" |
 *
 */
@@ -480,11 +519,35 @@ export { gaphiddenlayers2 as "gapHiddenLayers" };
 /**
 * | output |
 * | --- |
+* | "Notes that only the camera maker can read" |
+*
+*/
+declare const gapmakernotes2: ((inputs?: Gapmakernotes2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapmakernotes2Inputs, { locale?: "en" | "de" }, {}>;
+export { gapmakernotes2 as "gapMakerNotes" };
+/**
+* | output |
+* | --- |
 * | "Data behind pivot tables" |
 *
 */
 declare const gappivotdata2: ((inputs?: Gappivotdata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gappivotdata2Inputs, { locale?: "en" | "de" }, {}>;
 export { gappivotdata2 as "gapPivotData" };
+/**
+* | output |
+* | --- |
+* | "Data for the press (IPTC)" |
+*
+*/
+declare const gappressdata2: ((inputs?: Gappressdata2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gappressdata2Inputs, { locale?: "en" | "de" }, {}>;
+export { gappressdata2 as "gapPressData" };
+/**
+* | output |
+* | --- |
+* | "The small preview in the image" |
+*
+*/
+declare const gappreview1: ((inputs?: Gappreview1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gappreview1Inputs, { locale?: "en" | "de" }, {}>;
+export { gappreview1 as "gapPreview" };
 /**
 * | output |
 * | --- |
@@ -504,7 +567,7 @@ export { gapunreadablefonts2 as "gapUnreadableFonts" };
 /**
 * | output |
 * | --- |
-* | "Damaged document properties" |
+* | "Damaged properties" |
 *
 */
 declare const gapunreadableproperties2: ((inputs?: Gapunreadableproperties2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapunreadableproperties2Inputs, { locale?: "en" | "de" }, {}>;
@@ -525,6 +588,14 @@ export { keydelete1 as "keyDelete" };
 */
 declare const kindexcel1: ((inputs?: Kindexcel1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindexcel1Inputs, { locale?: "en" | "de" }, {}>;
 export { kindexcel1 as "kindExcel" };
+/**
+* | output |
+* | --- |
+* | "Image" |
+*
+*/
+declare const kindimage1: ((inputs?: Kindimage1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Kindimage1Inputs, { locale?: "en" | "de" }, {}>;
+export { kindimage1 as "kindImage" };
 /**
 * | output |
 * | --- |
@@ -736,6 +807,22 @@ export { propertyauthor1 as "propertyAuthor" };
 /**
 * | output |
 * | --- |
+* | "Camera" |
+*
+*/
+declare const propertycamera1: ((inputs?: Propertycamera1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertycamera1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertycamera1 as "propertyCamera" };
+/**
+* | output |
+* | --- |
+* | "Owner of the camera" |
+*
+*/
+declare const propertycameraowner2: ((inputs?: Propertycameraowner2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertycameraowner2Inputs, { locale?: "en" | "de" }, {}>;
+export { propertycameraowner2 as "propertyCameraOwner" };
+/**
+* | output |
+* | --- |
 * | "Category" |
 *
 */
@@ -757,6 +844,22 @@ export { propertychanged1 as "propertyChanged" };
 */
 declare const propertycompany1: ((inputs?: Propertycompany1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertycompany1Inputs, { locale?: "en" | "de" }, {}>;
 export { propertycompany1 as "propertyCompany" };
+/**
+* | output |
+* | --- |
+* | "Computer" |
+*
+*/
+declare const propertycomputer1: ((inputs?: Propertycomputer1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertycomputer1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertycomputer1 as "propertyComputer" };
+/**
+* | output |
+* | --- |
+* | "Copyright" |
+*
+*/
+declare const propertycopyright1: ((inputs?: Propertycopyright1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertycopyright1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertycopyright1 as "propertyCopyright" };
 /**
 * | output |
 * | --- |
@@ -808,11 +911,27 @@ export { propertylasteditor2 as "propertyLastEditor" };
 /**
 * | output |
 * | --- |
+* | "Lens" |
+*
+*/
+declare const propertylens1: ((inputs?: Propertylens1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertylens1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertylens1 as "propertyLens" };
+/**
+* | output |
+* | --- |
 * | "Manager" |
 *
 */
 declare const propertymanager1: ((inputs?: Propertymanager1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertymanager1Inputs, { locale?: "en" | "de" }, {}>;
 export { propertymanager1 as "propertyManager" };
+/**
+* | output |
+* | --- |
+* | "Place" |
+*
+*/
+declare const propertyplacename2: ((inputs?: Propertyplacename2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertyplacename2Inputs, { locale?: "en" | "de" }, {}>;
+export { propertyplacename2 as "propertyPlaceName" };
 /**
 * | output |
 * | --- |
@@ -832,11 +951,27 @@ export { propertyprogram1 as "propertyProgram" };
 /**
 * | output |
 * | --- |
+* | "Serial number of camera or lens" |
+*
+*/
+declare const propertyserialnumber2: ((inputs?: Propertyserialnumber2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertyserialnumber2Inputs, { locale?: "en" | "de" }, {}>;
+export { propertyserialnumber2 as "propertySerialNumber" };
+/**
+* | output |
+* | --- |
 * | "Subject" |
 *
 */
 declare const propertysubject1: ((inputs?: Propertysubject1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertysubject1Inputs, { locale?: "en" | "de" }, {}>;
 export { propertysubject1 as "propertySubject" };
+/**
+* | output |
+* | --- |
+* | "Taken" |
+*
+*/
+declare const propertytaken1: ((inputs?: Propertytaken1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Propertytaken1Inputs, { locale?: "en" | "de" }, {}>;
+export { propertytaken1 as "propertyTaken" };
 /**
 * | output |
 * | --- |
@@ -896,7 +1031,7 @@ export { showpage1 as "showPage" };
 /**
 * | output |
 * | --- |
-* | "Share Check looks for things that are still in a PDF, Word or Excel file although nobody sees them. It only reads the file, on this computer." |
+* | "Share Check looks for things that are still in documents and photos although nobody sees them. It only reads the files, on this computer." |
 *
 */
 declare const startexplanation1: ((inputs?: Startexplanation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Startexplanation1Inputs, { locale?: "en" | "de" }, {}>;
@@ -1007,6 +1142,14 @@ export { titleinsertedtext2 as "titleInsertedText" };
 /**
 * | output |
 * | --- |
+* | "Place where it was taken" |
+*
+*/
+declare const titlelocation1: ((inputs?: Titlelocation1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlelocation1Inputs, { locale?: "en" | "de" }, {}>;
+export { titlelocation1 as "titleLocation" };
+/**
+* | output |
+* | --- |
 * | "Moved text" |
 *
 */
@@ -1015,7 +1158,7 @@ export { titlemovedtext2 as "titleMovedText" };
 /**
 * | output |
 * | --- |
-* | "Document properties" |
+* | "Properties" |
 *
 */
 declare const titleproperties1: ((inputs?: Titleproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleproperties1Inputs, { locale?: "en" | "de" }, {}>;
@@ -1046,7 +1189,9 @@ export type Adviceexternallinks2Inputs = {};
 export type Advicehiddencells2Inputs = {};
 export type Advicehiddensheets2Inputs = {};
 export type Advicehiddentext2Inputs = {};
+export type Advicelocation1Inputs = {};
 export type Adviceofficeproperties2Inputs = {};
+export type Advicephotoproperties2Inputs = {};
 export type Adviceproperties1Inputs = {};
 export type Adviceredactionmark2Inputs = {};
 export type Advicetrackedtext2Inputs = {};
@@ -1061,11 +1206,13 @@ export type Checkexternallinks2Inputs = {};
 export type Checkhiddencells2Inputs = {};
 export type Checkhiddensheets2Inputs = {};
 export type Checkhiddentext2Inputs = {};
+export type Checklocation1Inputs = {};
 export type Checkproperties1Inputs = {};
 export type Checktrackedchanges2Inputs = {};
 export type CheckedInputs = { checks: NonNullable<unknown> };
 export type Choosefiles1Inputs = {};
 export type Commentby1Inputs = { author: NonNullable<unknown> };
+export type CoordinatesInputs = {};
 export type CopyInputs = {};
 export type Countfiles1Inputs = { count: NonNullable<unknown> };
 export type Countfindings1Inputs = { count: NonNullable<unknown> };
@@ -1093,16 +1240,21 @@ export type Failureunreadable1Inputs = {};
 export type Failureunsupported1Inputs = {};
 export type FilesInputs = {};
 export type Fittowidth2Inputs = {};
+export type Gapdatabehindimage3Inputs = {};
 export type Gapdataconnections2Inputs = {};
 export type Gapembeddedfiles2Inputs = {};
 export type Gapfurtherfindings2Inputs = {};
 export type Gaphiddenlayers2Inputs = {};
+export type Gapmakernotes2Inputs = {};
 export type Gappivotdata2Inputs = {};
+export type Gappressdata2Inputs = {};
+export type Gappreview1Inputs = {};
 export type Gaptextinimages3Inputs = {};
 export type Gapunreadablefonts2Inputs = {};
 export type Gapunreadableproperties2Inputs = {};
 export type Keydelete1Inputs = {};
 export type Kindexcel1Inputs = {};
+export type Kindimage1Inputs = {};
 export type Kindpdf1Inputs = {};
 export type Kindword1Inputs = {};
 export type Nextpage1Inputs = {};
@@ -1129,19 +1281,27 @@ export type Previouspage1Inputs = {};
 export type Progressdone1Inputs = { files: NonNullable<unknown>, found: NonNullable<unknown> };
 export type Progressrunning1Inputs = { count: NonNullable<unknown> };
 export type Propertyauthor1Inputs = {};
+export type Propertycamera1Inputs = {};
+export type Propertycameraowner2Inputs = {};
 export type Propertycategory1Inputs = {};
 export type Propertychanged1Inputs = {};
 export type Propertycompany1Inputs = {};
+export type Propertycomputer1Inputs = {};
+export type Propertycopyright1Inputs = {};
 export type Propertycreated1Inputs = {};
 export type Propertydescription1Inputs = {};
 export type Propertyeditingminutes2Inputs = {};
 export type Propertyfolder1Inputs = {};
 export type Propertykeywords1Inputs = {};
 export type Propertylasteditor2Inputs = {};
+export type Propertylens1Inputs = {};
 export type Propertymanager1Inputs = {};
+export type Propertyplacename2Inputs = {};
 export type Propertyprinted1Inputs = {};
 export type Propertyprogram1Inputs = {};
+export type Propertyserialnumber2Inputs = {};
 export type Propertysubject1Inputs = {};
+export type Propertytaken1Inputs = {};
 export type Propertytemplate1Inputs = {};
 export type Propertytitle1Inputs = {};
 export type Removeallfiles2Inputs = {};
@@ -1163,6 +1323,7 @@ export type Titlehiddenrows2Inputs = {};
 export type Titlehiddensheets2Inputs = {};
 export type Titlehiddentext2Inputs = {};
 export type Titleinsertedtext2Inputs = {};
+export type Titlelocation1Inputs = {};
 export type Titlemovedtext2Inputs = {};
 export type Titleproperties1Inputs = {};
 export type Titleveryhiddensheets3Inputs = {};

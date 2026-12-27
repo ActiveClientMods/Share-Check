@@ -4,7 +4,8 @@ use super::comments::{Comment, read_comments};
 use super::paragraphs::{Paragraph, read_paragraphs};
 use super::styles::Styles;
 use crate::error::CheckError;
-use crate::office::{HasProperties, Package, read_properties};
+use crate::office::{Package, read_properties};
+use crate::properties::HasProperties;
 use crate::report::{Findings, Gap, PropertyName, TextPart};
 
 /// A Word document with everything that the checks look at.

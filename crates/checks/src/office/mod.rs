@@ -4,7 +4,7 @@ mod package;
 mod properties;
 
 pub use package::Package;
-pub use properties::{HasProperties, Properties, read_properties};
+pub use properties::read_properties;
 
 /// A kind of Office file that can be checked.
 pub enum OfficeKind {
