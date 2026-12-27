@@ -2,6 +2,7 @@
 
 mod date;
 mod detect;
+mod embedded;
 mod error;
 mod excel;
 mod office;
@@ -39,7 +40,7 @@ pub fn check_file(path: &Path) -> Result<Report, CheckError> {
     let (start, content) = read::open_file(path, detect::START)?;
     match Container::detect(&start).ok_or(CheckError::Unsupported)? {
         Container::Text(encoding) => check_text(content, encoding),
-        container => check_document(container, read::read_file(path)?),
+        container => check_document(container, read::read_file(path)?, 0),
     }
 }
 
@@ -51,7 +52,7 @@ pub fn check_file(path: &Path) -> Result<Report, CheckError> {
 pub fn check_bytes(content: Vec<u8>) -> Result<Report, CheckError> {
     match Container::detect(&content).ok_or(CheckError::Unsupported)? {
         Container::Text(encoding) => check_text(Cursor::new(content), encoding),
-        container => check_document(container, content),
+        container => check_document(container, content, 0),
     }
 }
 
@@ -66,16 +67,34 @@ fn check_text(content: impl Read, encoding: secrets::Encoding) -> Result<Report,
     Ok(findings.into_report(file_kind, None))
 }
 
-/// Checks a file that has to be in memory as a whole.
+/// Checks the content of a file that is inside `depth` others.
+///
+/// # Errors
+///
+/// Fails when the file isn't supported, is encrypted or is damaged. Texts are not supported there.
+fn check_inside(content: Vec<u8>, depth: u32) -> Result<Report, CheckError> {
+    let container = Container::detect(&content).ok_or(CheckError::Unsupported)?;
+    check_document(container, content, depth)
+}
+
+/// Checks a file that has to be in memory as a whole. It is inside `depth` others.
 ///
 /// # Errors
 ///
 /// Fails when it isn't supported, is encrypted or is damaged.
-fn check_document(container: Container, content: Vec<u8>) -> Result<Report, CheckError> {
+fn check_document(
+    container: Container,
+    content: Vec<u8>,
+    depth: u32,
+) -> Result<Report, CheckError> {
     match container {
         Container::Pdf => {
             let document = pdf::PdfDocument::open(content)?;
-            let findings = registry::run_all(registry::PDF_CHECKS, &document)?;
+            let mut findings = registry::run_all(registry::PDF_CHECKS, &document)?;
+            pdf::visit_files_inside(&document, |file| {
+                embedded::check_file(file, depth, &mut findings);
+            });
+            findings.mark_checked(CheckId::EmbeddedFiles);
             Ok(findings.into_report(FileKind::Pdf, Some(document.page_count())))
         }
         Container::Image => {
@@ -84,39 +103,44 @@ fn check_document(container: Container, content: Vec<u8>) -> Result<Report, Chec
             photo.add_gaps(&mut findings);
             Ok(findings.into_report(FileKind::Image, None))
         }
-        Container::Zip => check_package(office::Package::open(content)?),
+        Container::Zip => check_package(office::Package::open(content)?, depth),
         Container::Compound if office::is_encrypted(&content) => Err(CheckError::Encrypted(None)),
         Container::Compound | Container::Text(_) => Err(CheckError::Unsupported),
     }
 }
 
-/// Checks an Office file.
+/// Checks an Office file that is inside `depth` others.
 ///
 /// # Errors
 ///
 /// Fails when it is another kind of ZIP file, is damaged or unpacks to too much.
-fn check_package(mut package: office::Package) -> Result<Report, CheckError> {
+fn check_package(mut package: office::Package, depth: u32) -> Result<Report, CheckError> {
     let (main, content_type) = package.main_part()?.ok_or(CheckError::Unsupported)?;
-    match office::OfficeKind::of(&content_type).ok_or(CheckError::Unsupported)? {
-        office::OfficeKind::Word => {
-            let document = word::WordDocument::read(&mut package, &main)?;
-            let mut findings = registry::run_all(registry::WORD_CHECKS, &document)?;
-            document.add_gaps(&mut findings);
-            Ok(findings.into_report(FileKind::Word, None))
-        }
-        office::OfficeKind::Excel => {
-            let workbook = excel::Workbook::read(&mut package, &main)?;
-            let mut findings = registry::run_all(registry::EXCEL_CHECKS, &workbook)?;
-            workbook.add_gaps(&mut findings);
-            Ok(findings.into_report(FileKind::Excel, None))
-        }
-        office::OfficeKind::PowerPoint => {
-            let presentation = powerpoint::Presentation::read(&mut package, &main)?;
-            let mut findings = registry::run_all(registry::POWERPOINT_CHECKS, &presentation)?;
-            presentation.add_gaps(&mut findings);
-            Ok(findings.into_report(FileKind::PowerPoint, None))
-        }
-    }
+    let (file_kind, mut findings, holders) =
+        match office::OfficeKind::of(&content_type).ok_or(CheckError::Unsupported)? {
+            office::OfficeKind::Word => {
+                let document = word::WordDocument::read(&mut package, &main)?;
+                let mut findings = registry::run_all(registry::WORD_CHECKS, &document)?;
+                document.add_gaps(&mut findings);
+                (FileKind::Word, findings, document.holders)
+            }
+            office::OfficeKind::Excel => {
+                let workbook = excel::Workbook::read(&mut package, &main)?;
+                let mut findings = registry::run_all(registry::EXCEL_CHECKS, &workbook)?;
+                workbook.add_gaps(&mut findings);
+                (FileKind::Excel, findings, workbook.holders)
+            }
+            office::OfficeKind::PowerPoint => {
+                let presentation = powerpoint::Presentation::read(&mut package, &main)?;
+                let mut findings = registry::run_all(registry::POWERPOINT_CHECKS, &presentation)?;
+                presentation.add_gaps(&mut findings);
+                (FileKind::PowerPoint, findings, presentation.holders)
+            }
+        };
+    let folder = main.split('/').next().unwrap_or_default();
+    embedded::check_parts(&mut package, folder, &holders, depth, &mut findings)?;
+    findings.mark_checked(CheckId::EmbeddedFiles);
+    Ok(findings.into_report(file_kind, None))
 }
 
 /// Draws a page of the file at `path` as viewers show it. The first page has the number 1. Returns a

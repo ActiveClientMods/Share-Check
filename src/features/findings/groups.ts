@@ -25,6 +25,7 @@ export interface FindingGroup {
  * @returns A few words, and one or two sentences.
  */
 function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "title" | "advice"> {
+  const isInside = finding.place.kind === "inside";
   switch (finding.kind) {
     case "coveredText":
       return {
@@ -53,7 +54,7 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
     case "speakerNotes":
       return { title: m.titleSpeakerNotes(), advice: m.adviceSpeakerNotes() };
     case "location":
-      return { title: m.titleLocation(), advice: m.adviceLocation() };
+      return { title: m.titleLocation(), advice: isInside ? m.adviceLocationInside() : m.adviceLocation() };
     case "externalLink":
       return {
         title: m.titleExternalLinks(),
@@ -62,14 +63,15 @@ function describe(finding: Finding, fileKind: FileKind): Pick<FindingGroup, "tit
     case "comment":
       return { title: m.titleComments(), advice: m.adviceComments() };
     case "attachedFile":
-      return { title: m.titleAttachedFiles(), advice: m.adviceAttachedFiles() };
+      return fileKind === "pdf"
+        ? { title: m.titleAttachedFiles(), advice: m.adviceAttachedFiles() }
+        : { title: m.titleFilesInside(), advice: m.adviceFilesInside() };
     case "secret":
       return SECRETS[finding.secret]();
     case "property":
-      return {
-        title: m.titleProperties(),
-        advice: PROPERTY_ADVICE[fileKind](),
-      };
+      return isInside
+        ? { title: m.titlePropertiesInside(), advice: m.advicePropertiesInside() }
+        : { title: m.titleProperties(), advice: PROPERTY_ADVICE[fileKind]() };
   }
 }
 

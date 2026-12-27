@@ -145,14 +145,14 @@ fn read_text(kind: &[u8], data: &[u8]) -> Option<(String, String)> {
         return Some((name, text(rest)));
     }
     if kind == b"zTXt" {
-        return Some((name, text(&unpack(rest.get(1..)?)?)));
+        return Some((name, text(&unpack(rest.get(1..)?, LONGEST_TEXT)?)));
     }
     let (is_packed, rest) = rest.split_first()?;
     // The language and the translated name are not needed
     let (_, rest) = split_at_zero(rest.get(1..)?)?;
     let (_, rest) = split_at_zero(rest)?;
     let content = if *is_packed == 1 {
-        unpack(rest)?
+        unpack(rest, LONGEST_TEXT)?
     } else {
         rest.to_vec()
     };
@@ -165,14 +165,14 @@ fn split_at_zero(data: &[u8]) -> Option<(&[u8], &[u8])> {
     Some((&data[..end], &data[end + 1..]))
 }
 
-/// Unpacks a text, or returns `None` when it is damaged or too long.
-fn unpack(data: &[u8]) -> Option<Vec<u8>> {
+/// Unpacks data, or returns `None` when it is damaged or has more than `most` bytes.
+pub fn unpack(data: &[u8], most: u64) -> Option<Vec<u8>> {
     let mut content = Vec::new();
     ZlibDecoder::new(data)
-        .take(LONGEST_TEXT + 1)
+        .take(most + 1)
         .read_to_end(&mut content)
         .ok()?;
-    (content.len() as u64 <= LONGEST_TEXT).then_some(content)
+    (content.len() as u64 <= most).then_some(content)
 }
 
 /// Decodes a text. The standards say Latin-1, but many programs write UTF-8.

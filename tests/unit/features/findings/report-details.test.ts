@@ -238,6 +238,51 @@ describe("Given the report of a file", () => {
     });
   });
 
+  describe("When a PDF has a photo and a file inside", () => {
+    test("Then each finding in them says in which file it is, and on which page", () => {
+      const holder = coveredText("", "image", 3).place;
+      const { getByRole, queryByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "pdf",
+          pageCount: 3,
+          findings: [
+            {
+              kind: "location",
+              latitude: 54.5,
+              longitude: 7.25,
+              severity: "high",
+              place: { kind: "inside", file: null, holder, place: { kind: "document" } },
+            },
+            {
+              kind: "hiddenSheet",
+              text: "Margin 42",
+              isVeryHidden: false,
+              severity: "high",
+              place: {
+                kind: "inside",
+                file: "prices.xlsx",
+                holder: { kind: "document" },
+                place: { kind: "sheet", name: "Margin", cells: null },
+              },
+            },
+          ],
+          checked: ["embeddedFiles"],
+          notChecked: [],
+        },
+        selection: new Selection([]),
+        revealSecret: mock(),
+      });
+
+      expect(getByRole("region", { name: "Place where it was taken" }).textContent).toMatch(
+        /insert it again\.\s*54\.50000, 7\.25000\s*Coordinates\s*In a photo, Page 3/,
+      );
+      expect(getByRole("region", { name: "Hidden sheets" }).textContent).toMatch(
+        /Margin 42\s*Sheet “Margin”\s*In prices\.xlsx\s*$/,
+      );
+      expect(queryByRole("button", { name: /Page 3/ })).toBeNull();
+    });
+  });
+
   describe("When a photo tells where it was taken", () => {
     test("Then the coordinates are in the form that maps understand", () => {
       const { getByRole } = render(ReportDetails, {

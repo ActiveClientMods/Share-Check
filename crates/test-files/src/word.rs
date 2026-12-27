@@ -5,7 +5,10 @@ use crate::office::{Package, core_properties};
 /// The start of the attributes that say what the prefixes stand for.
 const NAMESPACES: &str = "xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main' \
     xmlns:mc='http://schemas.openxmlformats.org/markup-compatibility/2006' \
-    xmlns:wps='http://schemas.microsoft.com/office/word/2010/wordprocessingShape'";
+    xmlns:wps='http://schemas.microsoft.com/office/word/2010/wordprocessingShape' \
+    xmlns:a='http://schemas.openxmlformats.org/drawingml/2006/main' \
+    xmlns:o='urn:schemas-microsoft-com:office:office' \
+    xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'";
 
 /// A Word document.
 pub struct Document {
@@ -15,6 +18,8 @@ pub struct Document {
     properties: Vec<(&'static str, &'static str, String)>,
     /// The names of other files inside.
     files: Vec<&'static str>,
+    /// The images and files that the main text shows: purpose, name and content.
+    objects: Vec<(&'static str, &'static str, Vec<u8>)>,
 }
 
 impl Document {
@@ -25,6 +30,7 @@ impl Document {
             texts: vec![("document", "document", format!("<w:body>{body}</w:body>"))],
             properties: Vec::new(),
             files: Vec::new(),
+            objects: Vec::new(),
         }
     }
 
@@ -97,6 +103,15 @@ impl Document {
         self
     }
 
+    /// Adds an image or file that the main text shows. The kind says what it is for, such as `image` or `package`, and the name is the
+    /// one in the folder of the document, such as `media/image1.jpeg`.
+    /// The text refers to the first one as `r0`, if there are no other parts with text.
+    #[must_use]
+    pub fn object(mut self, kind: &'static str, name: &'static str, content: Vec<u8>) -> Self {
+        self.objects.push((kind, name, content));
+        self
+    }
+
     /// Returns the bytes of the file.
     #[must_use]
     pub fn build(self) -> Vec<u8> {
@@ -115,9 +130,11 @@ impl Document {
             .skip(1)
             .map(|(name, ..)| (*name, format!("{name}.xml")))
             .collect();
+        let objects = self.objects.iter().map(|(kind, name, _)| (*kind, *name));
         let parts: Vec<(&str, &str)> = parts
             .iter()
             .map(|(kind, target)| (*kind, target.as_str()))
+            .chain(objects)
             .collect();
         package.add_relationships("word/_rels/document.xml.rels", &parts);
 
@@ -129,6 +146,9 @@ impl Document {
         }
         for (name, _, xml) in self.properties {
             package.add(name, xml);
+        }
+        for (_, name, content) in self.objects {
+            package.add(&format!("word/{name}"), content);
         }
         for name in self.files {
             package.add(name, "Invented content");

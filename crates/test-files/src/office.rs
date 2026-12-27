@@ -20,14 +20,14 @@ const RELATIONSHIPS: &str = "http://schemas.openxmlformats.org/officeDocument/20
 #[derive(Default)]
 pub struct Package {
     /// The names and contents of its parts.
-    parts: Vec<(String, String)>,
+    parts: Vec<(String, Vec<u8>)>,
     /// The list of content types.
     types: String,
 }
 
 impl Package {
     /// Adds a part.
-    pub fn add(&mut self, name: &str, content: impl Into<String>) {
+    pub fn add(&mut self, name: &str, content: impl Into<Vec<u8>>) {
         self.parts.push((name.to_owned(), content.into()));
     }
 
@@ -75,9 +75,7 @@ impl Package {
             writer
                 .start_file(name, SimpleFileOptions::default())
                 .expect("the name is short");
-            writer
-                .write_all(content.as_bytes())
-                .expect("there is enough memory");
+            writer.write_all(&content).expect("there is enough memory");
         }
         writer.finish().expect("there are few parts").into_inner()
     }

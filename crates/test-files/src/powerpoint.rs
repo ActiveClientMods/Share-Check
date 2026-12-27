@@ -105,7 +105,7 @@ struct Slide {
     /// The objects on it.
     objects: String,
     /// Where it leads to: a purpose, a target and the content of a part.
-    parts: Vec<(&'static str, String, Option<String>)>,
+    parts: Vec<(&'static str, String, Option<Vec<u8>>)>,
 }
 
 impl Presentation {
@@ -132,7 +132,7 @@ impl Presentation {
     }
 
     /// Adds something that the last slide leads to.
-    fn part(mut self, kind: &'static str, target: String, content: Option<String>) -> Self {
+    fn part(mut self, kind: &'static str, target: String, content: Option<Vec<u8>>) -> Self {
         if let Some(slide) = self.slides.last_mut() {
             slide.parts.push((kind, target, content));
         }
@@ -146,7 +146,7 @@ impl Presentation {
         let xml = format!(
             "<p:notes {NAMESPACES}><p:cSld><p:spTree>{objects}</p:spTree></p:cSld></p:notes>"
         );
-        self.part("notesSlide", name, Some(xml))
+        self.part("notesSlide", name, Some(xml.into_bytes()))
     }
 
     /// Adds comments to the last slide as old versions write them.
@@ -154,7 +154,7 @@ impl Presentation {
     pub fn comments(self, content: &str) -> Self {
         let name = format!("comments{}.xml", self.slides.len());
         let xml = format!("<p:cmLst {NAMESPACES}>{content}</p:cmLst>");
-        self.part("comments", name, Some(xml))
+        self.part("comments", name, Some(xml.into_bytes()))
     }
 
     /// Adds comments to the last slide as new versions write them.
@@ -162,13 +162,20 @@ impl Presentation {
     pub fn threads(self, content: &str) -> Self {
         let name = format!("threads{}.xml", self.slides.len());
         let xml = format!("<p188:cmLst {NAMESPACES}>{content}</p188:cmLst>");
-        self.part("comments", name, Some(xml))
+        self.part("comments", name, Some(xml.into_bytes()))
     }
 
     /// Adds a link to a place outside of the file to the last slide. The kind is `hyperlink` or `image`.
     #[must_use]
     pub fn link(self, kind: &'static str, target: &str) -> Self {
         self.part(kind, target.to_owned(), None)
+    }
+
+    /// Adds an image or file to the last slide. The kind says what it is for, such as `image` or `package`, and the name is the
+    /// one in the folder of the document, such as `media/image1.jpeg`.
+    #[must_use]
+    pub fn object(self, kind: &'static str, name: &str, content: Vec<u8>) -> Self {
+        self.part(kind, name.to_owned(), Some(content))
     }
 
     /// Adds those who wrote old comments.

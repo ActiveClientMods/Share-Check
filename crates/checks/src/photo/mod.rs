@@ -6,6 +6,6 @@ mod exif;
 mod location;
 mod open_photo;
 
-pub use container::{JPEG_START, PNG_START};
+pub use container::{JPEG_START, PNG_START, unpack};
 pub use location::Location;
 pub use open_photo::Photo;

@@ -74,6 +74,14 @@ export { adviceexternallinksonslides4 as "adviceExternalLinksOnSlides" };
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can open these too, also the parts that are not shown. Insert a picture of them instead." |
+*
+*/
+declare const advicefilesinside2: ((inputs?: Advicefilesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicefilesinside2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicefilesinside2 as "adviceFilesInside" };
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can show them again. Delete them if they are not meant for others." |
 *
 */
@@ -122,6 +130,14 @@ export { advicelocation1 as "adviceLocation" };
 /**
 * | output |
 * | --- |
+* | "The coordinates can lead to a home or a workplace. Remove them from the original photo and insert it again." |
+*
+*/
+declare const advicelocationinside2: ((inputs?: Advicelocationinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicelocationinside2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicelocationinside2 as "adviceLocationInside" };
+/**
+* | output |
+* | --- |
 * | "The show doesn't have them, but everyone who opens the file sees them next to the slide. Delete them if they are not meant for others." |
 *
 */
@@ -167,6 +183,14 @@ export { adviceprivatekeys2 as "advicePrivateKeys" };
 */
 declare const adviceproperties1: ((inputs?: Adviceproperties1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceproperties1Inputs, { locale?: "en" | "de" }, {}>;
 export { adviceproperties1 as "adviceProperties" };
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can look them up. Remove them from the original photo or file and insert it again." |
+*
+*/
+declare const advicepropertiesinside2: ((inputs?: Advicepropertiesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicepropertiesinside2Inputs, { locale?: "en" | "de" }, {}>;
+export { advicepropertiesinside2 as "advicePropertiesInside" };
 /**
 * | output |
 * | --- |
@@ -255,6 +279,14 @@ export { checkcomments1 as "checkComments" };
 */
 declare const checkcoveredtext2: ((inputs?: Checkcoveredtext2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkcoveredtext2Inputs, { locale?: "en" | "de" }, {}>;
 export { checkcoveredtext2 as "checkCoveredText" };
+/**
+* | output |
+* | --- |
+* | "Photos and files inside" |
+*
+*/
+declare const checkembeddedfiles2: ((inputs?: Checkembeddedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkembeddedfiles2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkembeddedfiles2 as "checkEmbeddedFiles" };
 /**
 * | output |
 * | --- |
@@ -616,7 +648,7 @@ export { gapdataconnections2 as "gapDataConnections" };
 /**
 * | output |
 * | --- |
-* | "Files inside the file" |
+* | "Some files inside, such as videos" |
 *
 */
 declare const gapembeddedfiles2: ((inputs?: Gapembeddedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Gapembeddedfiles2Inputs, { locale?: "en" | "de" }, {}>;
@@ -987,6 +1019,22 @@ export { placefootnotes1 as "placeFootnotes" };
 */
 declare const placeheader1: ((inputs: Placeheader1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placeheader1Inputs, { locale?: "en" | "de" }, {}>;
 export { placeheader1 as "placeHeader" };
+/**
+* | output |
+* | --- |
+* | "In {file}" |
+*
+*/
+declare const placeinside1: ((inputs: Placeinside1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placeinside1Inputs, { locale?: "en" | "de" }, {}>;
+export { placeinside1 as "placeInside" };
+/**
+* | output |
+* | --- |
+* | "In {file}, {holder}" |
+*
+*/
+declare const placeinsideat2: ((inputs: Placeinsideat2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placeinsideat2Inputs, { locale?: "en" | "de" }, {}>;
+export { placeinsideat2 as "placeInsideAt" };
 /**
 * | output |
 * | --- |
@@ -1414,6 +1462,14 @@ export { titleexternallinks2 as "titleExternalLinks" };
 /**
 * | output |
 * | --- |
+* | "Files inside" |
+*
+*/
+declare const titlefilesinside2: ((inputs?: Titlefilesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlefilesinside2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlefilesinside2 as "titleFilesInside" };
+/**
+* | output |
+* | --- |
 * | "Hidden columns" |
 *
 */
@@ -1518,6 +1574,14 @@ export { titleproperties1 as "titleProperties" };
 /**
 * | output |
 * | --- |
+* | "Properties of photos and files inside" |
+*
+*/
+declare const titlepropertiesinside2: ((inputs?: Titlepropertiesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlepropertiesinside2Inputs, { locale?: "en" | "de" }, {}>;
+export { titlepropertiesinside2 as "titlePropertiesInside" };
+/**
+* | output |
+* | --- |
 * | "Speaker notes" |
 *
 */
@@ -1555,6 +1619,14 @@ export { uncountedplaces1 as "uncountedPlaces" };
 */
 declare const unnamedfile1: ((inputs?: Unnamedfile1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Unnamedfile1Inputs, { locale?: "en" | "de" }, {}>;
 export { unnamedfile1 as "unnamedFile" };
+/**
+* | output |
+* | --- |
+* | "a photo" |
+*
+*/
+declare const unnamedphoto1: ((inputs?: Unnamedphoto1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Unnamedphoto1Inputs, { locale?: "en" | "de" }, {}>;
+export { unnamedphoto1 as "unnamedPhoto" };
 export type LocalizedString = import("../runtime.js").LocalizedString;
 export type Addfiles1Inputs = {};
 export type Adviceattachedfiles2Inputs = {};
@@ -1565,18 +1637,21 @@ export type Advicecoveredtext2Inputs = {};
 export type Advicedeletedtext2Inputs = {};
 export type Adviceexternallinks2Inputs = {};
 export type Adviceexternallinksonslides4Inputs = {};
+export type Advicefilesinside2Inputs = {};
 export type Advicehiddencells2Inputs = {};
 export type Advicehiddenobjects2Inputs = {};
 export type Advicehiddensheets2Inputs = {};
 export type Advicehiddenslides2Inputs = {};
 export type Advicehiddentext2Inputs = {};
 export type Advicelocation1Inputs = {};
+export type Advicelocationinside2Inputs = {};
 export type Adviceobjectsbesideslide3Inputs = {};
 export type Adviceofficeproperties2Inputs = {};
 export type Advicepasswords1Inputs = {};
 export type Advicephotoproperties2Inputs = {};
 export type Adviceprivatekeys2Inputs = {};
 export type Adviceproperties1Inputs = {};
+export type Advicepropertiesinside2Inputs = {};
 export type Adviceredactionmark2Inputs = {};
 export type Advicespeakernotes2Inputs = {};
 export type Advicetokens1Inputs = {};
@@ -1588,6 +1663,7 @@ export type Checkallagain2Inputs = {};
 export type Checkattachedfiles2Inputs = {};
 export type Checkcomments1Inputs = {};
 export type Checkcoveredtext2Inputs = {};
+export type Checkembeddedfiles2Inputs = {};
 export type Checkexternallinks2Inputs = {};
 export type Checkhiddencells2Inputs = {};
 export type Checkhiddenobjects2Inputs = {};
@@ -1680,6 +1756,8 @@ export type Placeendnotes1Inputs = { number: NonNullable<unknown> };
 export type Placefooter1Inputs = { number: NonNullable<unknown> };
 export type Placefootnotes1Inputs = { number: NonNullable<unknown> };
 export type Placeheader1Inputs = { number: NonNullable<unknown> };
+export type Placeinside1Inputs = { file: NonNullable<unknown> };
+export type Placeinsideat2Inputs = { file: NonNullable<unknown>, holder: NonNullable<unknown> };
 export type Placeline1Inputs = { line: NonNullable<unknown> };
 export type Placeonpage2Inputs = { left: NonNullable<unknown>, top: NonNullable<unknown> };
 export type Placepage1Inputs = { page: NonNullable<unknown> };
@@ -1733,6 +1811,7 @@ export type Titlecomments1Inputs = {};
 export type Titlecookies1Inputs = {};
 export type Titledeletedtext2Inputs = {};
 export type Titleexternallinks2Inputs = {};
+export type Titlefilesinside2Inputs = {};
 export type Titlehiddencolumns2Inputs = {};
 export type Titlehiddenobjects2Inputs = {};
 export type Titlehiddenrows2Inputs = {};
@@ -1746,9 +1825,11 @@ export type Titleobjectsbesideslide3Inputs = {};
 export type Titlepasswords1Inputs = {};
 export type Titleprivatekeys2Inputs = {};
 export type Titleproperties1Inputs = {};
+export type Titlepropertiesinside2Inputs = {};
 export type Titlespeakernotes2Inputs = {};
 export type Titletokens1Inputs = {};
 export type Titleveryhiddensheets3Inputs = {};
 export type Uncountedplaces1Inputs = { count: NonNullable<unknown> };
 export type Unnamedfile1Inputs = {};
+export type Unnamedphoto1Inputs = {};
 export {};

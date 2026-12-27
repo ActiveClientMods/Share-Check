@@ -11,18 +11,21 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Advicedeletedtext2Inputs */
 /** @typedef {{}} Adviceexternallinks2Inputs */
 /** @typedef {{}} Adviceexternallinksonslides4Inputs */
+/** @typedef {{}} Advicefilesinside2Inputs */
 /** @typedef {{}} Advicehiddencells2Inputs */
 /** @typedef {{}} Advicehiddenobjects2Inputs */
 /** @typedef {{}} Advicehiddensheets2Inputs */
 /** @typedef {{}} Advicehiddenslides2Inputs */
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Advicelocation1Inputs */
+/** @typedef {{}} Advicelocationinside2Inputs */
 /** @typedef {{}} Adviceobjectsbesideslide3Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Advicepasswords1Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
 /** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
+/** @typedef {{}} Advicepropertiesinside2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Advicespeakernotes2Inputs */
 /** @typedef {{}} Advicetokens1Inputs */
@@ -34,6 +37,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Checkattachedfiles2Inputs */
 /** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
+/** @typedef {{}} Checkembeddedfiles2Inputs */
 /** @typedef {{}} Checkexternallinks2Inputs */
 /** @typedef {{}} Checkhiddencells2Inputs */
 /** @typedef {{}} Checkhiddenobjects2Inputs */
@@ -126,6 +130,8 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{ number: NonNullable<unknown> }} Placefooter1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placefootnotes1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeheader1Inputs */
+/** @typedef {{ file: NonNullable<unknown> }} Placeinside1Inputs */
+/** @typedef {{ file: NonNullable<unknown>, holder: NonNullable<unknown> }} Placeinsideat2Inputs */
 /** @typedef {{ line: NonNullable<unknown> }} Placeline1Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
@@ -179,6 +185,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Titlecookies1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
+/** @typedef {{}} Titlefilesinside2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
 /** @typedef {{}} Titlehiddenobjects2Inputs */
 /** @typedef {{}} Titlehiddenrows2Inputs */
@@ -192,11 +199,13 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Titlepasswords1Inputs */
 /** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titlepropertiesinside2Inputs */
 /** @typedef {{}} Titlespeakernotes2Inputs */
 /** @typedef {{}} Titletokens1Inputs */
 /** @typedef {{}} Titleveryhiddensheets3Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Uncountedplaces1Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
+/** @typedef {{}} Unnamedphoto1Inputs */
 import * as __en from "./en.js"
 import * as __de from "./de.js"
 /**
@@ -337,6 +346,21 @@ export { adviceexternallinksonslides4 as "adviceExternalLinksOnSlides" }
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file can open these too, also the parts that are not shown. Insert a picture of them instead." |
+*
+* @param {Advicefilesinside2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicefilesinside2 = /** @type {((inputs?: Advicefilesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicefilesinside2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicefilesinside2(inputs)
+	return __en.advicefilesinside2(inputs)
+});
+export { advicefilesinside2 as "adviceFilesInside" }
+/**
+* | output |
+* | --- |
 * | "Everyone who gets the file can show them again. Delete them if they are not meant for others." |
 *
 * @param {Advicehiddencells2Inputs} inputs
@@ -427,6 +451,21 @@ export { advicelocation1 as "adviceLocation" }
 /**
 * | output |
 * | --- |
+* | "The coordinates can lead to a home or a workplace. Remove them from the original photo and insert it again." |
+*
+* @param {Advicelocationinside2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicelocationinside2 = /** @type {((inputs?: Advicelocationinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicelocationinside2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicelocationinside2(inputs)
+	return __en.advicelocationinside2(inputs)
+});
+export { advicelocationinside2 as "adviceLocationInside" }
+/**
+* | output |
+* | --- |
 * | "The show doesn't have them, but everyone who opens the file sees them next to the slide. Delete them if they are not meant for others." |
 *
 * @param {Adviceobjectsbesideslide3Inputs} inputs
@@ -514,6 +553,21 @@ const adviceproperties1 = /** @type {((inputs?: Adviceproperties1Inputs, options
 	return __en.adviceproperties1(inputs)
 });
 export { adviceproperties1 as "adviceProperties" }
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can look them up. Remove them from the original photo or file and insert it again." |
+*
+* @param {Advicepropertiesinside2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const advicepropertiesinside2 = /** @type {((inputs?: Advicepropertiesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Advicepropertiesinside2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.advicepropertiesinside2(inputs)
+	return __en.advicepropertiesinside2(inputs)
+});
+export { advicepropertiesinside2 as "advicePropertiesInside" }
 /**
 * | output |
 * | --- |
@@ -679,6 +733,21 @@ const checkcoveredtext2 = /** @type {((inputs?: Checkcoveredtext2Inputs, options
 	return __en.checkcoveredtext2(inputs)
 });
 export { checkcoveredtext2 as "checkCoveredText" }
+/**
+* | output |
+* | --- |
+* | "Photos and files inside" |
+*
+* @param {Checkembeddedfiles2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const checkembeddedfiles2 = /** @type {((inputs?: Checkembeddedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Checkembeddedfiles2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.checkembeddedfiles2(inputs)
+	return __en.checkembeddedfiles2(inputs)
+});
+export { checkembeddedfiles2 as "checkEmbeddedFiles" }
 /**
 * | output |
 * | --- |
@@ -1355,7 +1424,7 @@ export { gapdataconnections2 as "gapDataConnections" }
 /**
 * | output |
 * | --- |
-* | "Files inside the file" |
+* | "Some files inside, such as videos" |
 *
 * @param {Gapembeddedfiles2Inputs} inputs
 * @param {{ locale?: "en" | "de" }} options
@@ -2055,6 +2124,36 @@ const placeheader1 = /** @type {((inputs: Placeheader1Inputs, options?: { locale
 	return __en.placeheader1(inputs)
 });
 export { placeheader1 as "placeHeader" }
+/**
+* | output |
+* | --- |
+* | "In {file}" |
+*
+* @param {Placeinside1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placeinside1 = /** @type {((inputs: Placeinside1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placeinside1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placeinside1(inputs)
+	return __en.placeinside1(inputs)
+});
+export { placeinside1 as "placeInside" }
+/**
+* | output |
+* | --- |
+* | "In {file}, {holder}" |
+*
+* @param {Placeinsideat2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const placeinsideat2 = /** @type {((inputs: Placeinsideat2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Placeinsideat2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.placeinsideat2(inputs)
+	return __en.placeinsideat2(inputs)
+});
+export { placeinsideat2 as "placeInsideAt" }
 /**
 * | output |
 * | --- |
@@ -2853,6 +2952,21 @@ export { titleexternallinks2 as "titleExternalLinks" }
 /**
 * | output |
 * | --- |
+* | "Files inside" |
+*
+* @param {Titlefilesinside2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlefilesinside2 = /** @type {((inputs?: Titlefilesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlefilesinside2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlefilesinside2(inputs)
+	return __en.titlefilesinside2(inputs)
+});
+export { titlefilesinside2 as "titleFilesInside" }
+/**
+* | output |
+* | --- |
 * | "Hidden columns" |
 *
 * @param {Titlehiddencolumns2Inputs} inputs
@@ -3048,6 +3162,21 @@ export { titleproperties1 as "titleProperties" }
 /**
 * | output |
 * | --- |
+* | "Properties of photos and files inside" |
+*
+* @param {Titlepropertiesinside2Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const titlepropertiesinside2 = /** @type {((inputs?: Titlepropertiesinside2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Titlepropertiesinside2Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.titlepropertiesinside2(inputs)
+	return __en.titlepropertiesinside2(inputs)
+});
+export { titlepropertiesinside2 as "titlePropertiesInside" }
+/**
+* | output |
+* | --- |
 * | "Speaker notes" |
 *
 * @param {Titlespeakernotes2Inputs} inputs
@@ -3120,3 +3249,18 @@ const unnamedfile1 = /** @type {((inputs?: Unnamedfile1Inputs, options?: { local
 	return __en.unnamedfile1(inputs)
 });
 export { unnamedfile1 as "unnamedFile" }
+/**
+* | output |
+* | --- |
+* | "a photo" |
+*
+* @param {Unnamedphoto1Inputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+const unnamedphoto1 = /** @type {((inputs?: Unnamedphoto1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Unnamedphoto1Inputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.unnamedphoto1(inputs)
+	return __en.unnamedphoto1(inputs)
+});
+export { unnamedphoto1 as "unnamedPhoto" }

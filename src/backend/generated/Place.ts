@@ -81,4 +81,16 @@ address: string,
 /**
  * The part of the request or of its answer.
  */
-part: RequestPart, } | { "kind": "document" };
+part: RequestPart, } | { "kind": "inside", 
+/**
+ * The name of the inner file, if it has one.
+ */
+file: string | null, 
+/**
+ * Where the inner file is.
+ */
+holder: Place, 
+/**
+ * Where in the inner file.
+ */
+place: Place, } | { "kind": "document" };

@@ -9,18 +9,21 @@
 /** @typedef {{}} Advicedeletedtext2Inputs */
 /** @typedef {{}} Adviceexternallinks2Inputs */
 /** @typedef {{}} Adviceexternallinksonslides4Inputs */
+/** @typedef {{}} Advicefilesinside2Inputs */
 /** @typedef {{}} Advicehiddencells2Inputs */
 /** @typedef {{}} Advicehiddenobjects2Inputs */
 /** @typedef {{}} Advicehiddensheets2Inputs */
 /** @typedef {{}} Advicehiddenslides2Inputs */
 /** @typedef {{}} Advicehiddentext2Inputs */
 /** @typedef {{}} Advicelocation1Inputs */
+/** @typedef {{}} Advicelocationinside2Inputs */
 /** @typedef {{}} Adviceobjectsbesideslide3Inputs */
 /** @typedef {{}} Adviceofficeproperties2Inputs */
 /** @typedef {{}} Advicepasswords1Inputs */
 /** @typedef {{}} Advicephotoproperties2Inputs */
 /** @typedef {{}} Adviceprivatekeys2Inputs */
 /** @typedef {{}} Adviceproperties1Inputs */
+/** @typedef {{}} Advicepropertiesinside2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Advicespeakernotes2Inputs */
 /** @typedef {{}} Advicetokens1Inputs */
@@ -32,6 +35,7 @@
 /** @typedef {{}} Checkattachedfiles2Inputs */
 /** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
+/** @typedef {{}} Checkembeddedfiles2Inputs */
 /** @typedef {{}} Checkexternallinks2Inputs */
 /** @typedef {{}} Checkhiddencells2Inputs */
 /** @typedef {{}} Checkhiddenobjects2Inputs */
@@ -124,6 +128,8 @@
 /** @typedef {{ number: NonNullable<unknown> }} Placefooter1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placefootnotes1Inputs */
 /** @typedef {{ number: NonNullable<unknown> }} Placeheader1Inputs */
+/** @typedef {{ file: NonNullable<unknown> }} Placeinside1Inputs */
+/** @typedef {{ file: NonNullable<unknown>, holder: NonNullable<unknown> }} Placeinsideat2Inputs */
 /** @typedef {{ line: NonNullable<unknown> }} Placeline1Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
@@ -177,6 +183,7 @@
 /** @typedef {{}} Titlecookies1Inputs */
 /** @typedef {{}} Titledeletedtext2Inputs */
 /** @typedef {{}} Titleexternallinks2Inputs */
+/** @typedef {{}} Titlefilesinside2Inputs */
 /** @typedef {{}} Titlehiddencolumns2Inputs */
 /** @typedef {{}} Titlehiddenobjects2Inputs */
 /** @typedef {{}} Titlehiddenrows2Inputs */
@@ -190,11 +197,13 @@
 /** @typedef {{}} Titlepasswords1Inputs */
 /** @typedef {{}} Titleprivatekeys2Inputs */
 /** @typedef {{}} Titleproperties1Inputs */
+/** @typedef {{}} Titlepropertiesinside2Inputs */
 /** @typedef {{}} Titlespeakernotes2Inputs */
 /** @typedef {{}} Titletokens1Inputs */
 /** @typedef {{}} Titleveryhiddensheets3Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Uncountedplaces1Inputs */
 /** @typedef {{}} Unnamedfile1Inputs */
+/** @typedef {{}} Unnamedphoto1Inputs */
 import * as __paraglideRegistry from "../registry.js"
 
 
@@ -234,6 +243,10 @@ export const adviceexternallinksonslides4 = /** @type {(inputs: Adviceexternalli
 	return /** @type {LocalizedString} */ (`Der Pfad verrät, wo die andere Datei liegt. Den Link entfernen oder Datei, Informationen und dann Verknüpfungen mit Dateien bearbeiten wählen.`)
 };
 
+export const advicefilesinside2 = /** @type {(inputs: Advicefilesinside2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann auch diese öffnen, samt den Teilen, die nicht zu sehen sind. Stattdessen ein Bild davon einfügen.`)
+};
+
 export const advicehiddencells2 = /** @type {(inputs: Advicehiddencells2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie wieder einblenden. Löschen, wenn sie nicht für andere gedacht sind.`)
 };
@@ -258,6 +271,10 @@ export const advicelocation1 = /** @type {(inputs: Advicelocation1Inputs) => Loc
 	return /** @type {LocalizedString} */ (`Die Koordinaten können zu einer Wohnung oder einem Arbeitsplatz führen. Im Explorer Eigenschaften und dann Details öffnen und Eigenschaften und persönliche Informationen entfernen wählen.`)
 };
 
+export const advicelocationinside2 = /** @type {(inputs: Advicelocationinside2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Die Koordinaten können zu einer Wohnung oder einem Arbeitsplatz führen. Aus dem ursprünglichen Foto entfernen und es neu einfügen.`)
+};
+
 export const adviceobjectsbesideslide3 = /** @type {(inputs: Adviceobjectsbesideslide3Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`In der Bildschirmpräsentation fehlen sie, aber jeder, der die Datei öffnet, sieht sie neben der Folie. Löschen, wenn sie nicht für andere gedacht sind.`)
 };
@@ -280,6 +297,10 @@ export const adviceprivatekeys2 = /** @type {(inputs: Adviceprivatekeys2Inputs) 
 
 export const adviceproperties1 = /** @type {(inputs: Adviceproperties1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie nachsehen. Das PDF-Programm kann sie entfernen.`)
+};
+
+export const advicepropertiesinside2 = /** @type {(inputs: Advicepropertiesinside2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie nachsehen. Aus dem ursprünglichen Foto oder der Datei entfernen und neu einfügen.`)
 };
 
 export const adviceredactionmark2 = /** @type {(inputs: Adviceredactionmark2Inputs) => LocalizedString} */ () => {
@@ -324,6 +345,10 @@ export const checkcomments1 = /** @type {(inputs: Checkcomments1Inputs) => Local
 
 export const checkcoveredtext2 = /** @type {(inputs: Checkcoveredtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Verdeckter Text`)
+};
+
+export const checkembeddedfiles2 = /** @type {(inputs: Checkembeddedfiles2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Enthaltene Fotos und Dateien`)
 };
 
 export const checkexternallinks2 = /** @type {(inputs: Checkexternallinks2Inputs) => LocalizedString} */ () => {
@@ -516,7 +541,7 @@ export const gapdataconnections2 = /** @type {(inputs: Gapdataconnections2Inputs
 };
 
 export const gapembeddedfiles2 = /** @type {(inputs: Gapembeddedfiles2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dateien in der Datei`)
+	return /** @type {LocalizedString} */ (`Manche enthaltene Dateien, etwa Videos`)
 };
 
 export const gapencodedcontent2 = /** @type {(inputs: Gapencodedcontent2Inputs) => LocalizedString} */ () => {
@@ -701,6 +726,14 @@ export const placefootnotes1 = /** @type {(inputs: Placefootnotes1Inputs) => Loc
 
 export const placeheader1 = /** @type {(inputs: Placeheader1Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`Kopfzeile, Absatz ${i?.number}`)
+};
+
+export const placeinside1 = /** @type {(inputs: Placeinside1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`In ${i?.file}`)
+};
+
+export const placeinsideat2 = /** @type {(inputs: Placeinsideat2Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`In ${i?.file}, ${i?.holder}`)
 };
 
 export const placeline1 = /** @type {(inputs: Placeline1Inputs) => LocalizedString} */ (i) => {
@@ -918,6 +951,10 @@ export const titleexternallinks2 = /** @type {(inputs: Titleexternallinks2Inputs
 	return /** @type {LocalizedString} */ (`Verknüpfungen zu anderen Dateien`)
 };
 
+export const titlefilesinside2 = /** @type {(inputs: Titlefilesinside2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Enthaltene Dateien`)
+};
+
 export const titlehiddencolumns2 = /** @type {(inputs: Titlehiddencolumns2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Ausgeblendete Spalten`)
 };
@@ -970,6 +1007,10 @@ export const titleproperties1 = /** @type {(inputs: Titleproperties1Inputs) => L
 	return /** @type {LocalizedString} */ (`Eigenschaften`)
 };
 
+export const titlepropertiesinside2 = /** @type {(inputs: Titlepropertiesinside2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Eigenschaften enthaltener Fotos und Dateien`)
+};
+
 export const titlespeakernotes2 = /** @type {(inputs: Titlespeakernotes2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Notizen unter den Folien`)
 };
@@ -988,4 +1029,8 @@ export const uncountedplaces1 = /** @type {(inputs: Uncountedplaces1Inputs) => L
 
 export const unnamedfile1 = /** @type {(inputs: Unnamedfile1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Eine Datei ohne Namen`)
+};
+
+export const unnamedphoto1 = /** @type {(inputs: Unnamedphoto1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`einem Foto`)
 };

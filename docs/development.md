@@ -28,6 +28,7 @@ scripts/              compiles the messages, draws the logo, collects licences a
 crates/checks/        all checks, in Rust. It knows nothing about the window
   src/registry.rs     which checks run for which kind of file
   src/report/         what a check can find, and where
+  src/embedded.rs     checks photos and files inside other files
   src/pdf/            the checks of PDF files, and pictures of their pages
   src/office/         what Word, Excel and PowerPoint files have in common
   src/word/, excel/, powerpoint/   the checks of these files

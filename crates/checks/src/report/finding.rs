@@ -336,6 +336,39 @@ pub enum Finding {
 }
 
 impl Finding {
+    /// Returns this finding of a file as one of the file around it. The `file` is the name of the inner one
+    /// and `holder` its place.
+    #[must_use]
+    pub(crate) fn inside(mut self, file: Option<String>, holder: Place) -> Self {
+        let place = self.place_mut();
+        *place = Place::Inside {
+            file,
+            holder: Box::new(holder),
+            place: Box::new(place.clone()),
+        };
+        self
+    }
+
+    /// Returns its place.
+    fn place_mut(&mut self) -> &mut Place {
+        match self {
+            Self::CoveredText { place, .. }
+            | Self::TrackedChange { place, .. }
+            | Self::HiddenText { place, .. }
+            | Self::HiddenSheet { place, .. }
+            | Self::HiddenCells { place, .. }
+            | Self::HiddenSlide { place, .. }
+            | Self::SpeakerNotes { place, .. }
+            | Self::HiddenObject { place, .. }
+            | Self::Location { place, .. }
+            | Self::ExternalLink { place, .. }
+            | Self::Comment { place, .. }
+            | Self::AttachedFile { place, .. }
+            | Self::Secret { place, .. }
+            | Self::Property { place, .. } => place,
+        }
+    }
+
     /// Returns how much it matters.
     #[must_use]
     pub fn severity(&self) -> Severity {
