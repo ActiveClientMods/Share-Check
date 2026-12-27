@@ -31,6 +31,27 @@ export function coveredText(text: string, cover: Cover = "darkShape", page = 2):
 }
 
 /**
+ * Returns a comment on page 1.
+ *
+ * @param text - What it says.
+ * @param author - Who wrote it.
+ * @returns The finding.
+ */
+export function comment(text: string, author: string): Finding {
+  return { kind: "comment", text, author, severity: "medium", place: coveredText(text, "image", 1).place };
+}
+
+/**
+ * Returns a file that is attached to the document as a whole.
+ *
+ * @param name - Its name, or `null` when it has none.
+ * @returns The finding.
+ */
+export function attachedFile(name: string | null): Finding {
+  return { kind: "attachedFile", name, severity: "medium", place: { kind: "document" } };
+}
+
+/**
  * Returns the outcome of a check that ran to its end.
  *
  * @param findings - What it found.

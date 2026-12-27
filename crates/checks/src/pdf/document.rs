@@ -38,8 +38,13 @@ impl PdfDocument {
 
     /// Returns whether the document has layers, which can be switched off.
     pub fn has_layers(&self) -> bool {
-        let xref = self.pdf.xref();
-        xref.get::<Dict<'_>>(xref.root_id())
+        self.catalog()
             .is_some_and(|catalog| catalog.contains_key(b"OCProperties"))
+    }
+
+    /// Returns the part of the document that leads to all others.
+    pub fn catalog(&self) -> Option<Dict<'_>> {
+        let xref = self.pdf.xref();
+        xref.get(xref.root_id())
     }
 }

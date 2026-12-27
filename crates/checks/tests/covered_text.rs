@@ -1,7 +1,7 @@
 //! Tests which text counts as covered.
 
 use checks::{Cover, Finding, Gap, PageArea, Place, Report, Severity, check_bytes};
-use test_files::pdf::{Annotation, Box, Page, build, build_with_layers};
+use test_files::pdf::{Annotation, Box, Document, Page, build};
 use test_files::pdf_writer::types::{ColorSpaceOperand, LineCapStyle};
 use test_files::pdf_writer::{Name, Str};
 
@@ -30,7 +30,10 @@ fn covered(page: Page) -> Vec<(String, Cover)> {
     check(page)
         .findings
         .into_iter()
-        .map(|Finding::CoveredText { text, cover, .. }| (text, cover))
+        .filter_map(|finding| match finding {
+            Finding::CoveredText { text, cover, .. } => Some((text, cover)),
+            _ => None,
+        })
         .collect()
 }
 
@@ -562,7 +565,8 @@ mod given_a_document_with_a_gap {
 
     #[test]
     fn when_it_has_layers_then_they_are_named() {
-        let report = check_bytes(build_with_layers(vec![page_with_name()])).unwrap();
+        let report =
+            check_bytes(Document::new(vec![page_with_name()]).with_layer().build()).unwrap();
 
         assert_eq!(report.not_checked, [Gap::HiddenLayers]);
     }

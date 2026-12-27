@@ -2,6 +2,14 @@
 
 Share Check shows what is still in a file although nobody sees it. It only reads files, on your computer, and never changes them. At the moment it checks PDF files.
 
+## What it finds
+
+| In | What |
+| --- | --- |
+| PDF | Text under bars, other shapes and images, and text that is only marked for removal |
+| | Comments and who wrote them |
+| | Attached files |
+
 ## Add files
 
 - Drop them on the window, or

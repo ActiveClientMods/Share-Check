@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { fireEvent, render, within } from "@testing-library/svelte";
 import ReportDetails from "../../../../src/features/findings/ReportDetails.svelte";
 import { Selection } from "../../../../src/features/findings/selection.svelte";
-import { coveredText } from "../../support/files";
+import { attachedFile, comment, coveredText } from "../../support/files";
 
 describe("Given the report of a file", () => {
   describe("When it has findings with two problems", () => {
@@ -64,6 +64,30 @@ describe("Given the report of a file", () => {
       expect(selection.finding).toEqual(second);
       expect(getByRole("button", { name: /Page 5/ }).getAttribute("aria-pressed")).toBe("true");
       expect(getByRole("button", { name: /Page 2/ }).getAttribute("aria-pressed")).toBe("false");
+    });
+  });
+
+  describe("When it has a comment and attached files", () => {
+    test("Then who wrote the comment is shown, and files say that they belong to the whole document", () => {
+      const { getByRole } = render(ReportDetails, {
+        report: {
+          fileKind: "pdf",
+          pageCount: 2,
+          findings: [comment("Too expensive", "Erika Muster"), attachedFile("price.xlsx"), attachedFile(null)],
+          checked: ["comments", "attachedFiles"],
+          notChecked: [],
+        },
+        selection: new Selection([]),
+      });
+
+      expect(getByRole("region", { name: "Comments" }).textContent).toMatch(/Too expensive\s*By Erika Muster/);
+      const files = within(getByRole("region", { name: "Attached files" }));
+      expect(files.getAllByRole("listitem").map((item) => item.querySelector("q")?.textContent)).toEqual([
+        "price.xlsx",
+        "A file without a name",
+      ]);
+      expect(files.getAllByText("Whole document")).toHaveLength(2);
+      expect(files.queryByRole("button")).toBeNull();
     });
   });
 });

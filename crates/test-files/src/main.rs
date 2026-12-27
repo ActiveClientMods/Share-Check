@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::{env, fs, io};
 
-use test_files::pdf::{Page, bomb, build};
+use test_files::pdf::{Annotation, Document, Page, bomb, build};
 
 /// Writes all files over those of an earlier run.
 ///
@@ -16,6 +16,7 @@ fn main() -> io::Result<()> {
     })?;
     fs::create_dir_all(&folder)?;
     fs::write(folder.join("covered-name.pdf"), covered_name())?;
+    fs::write(folder.join("comment.pdf"), comment())?;
     fs::write(folder.join("clean.pdf"), clean())?;
     fs::write(folder.join("bomb.pdf"), bomb()?)?;
     fs::write(folder.join("damaged.pdf"), &clean()[..40])
@@ -30,6 +31,19 @@ fn covered_name() -> Vec<u8> {
             .text(140.0, 700.0, "Erika Muster")
             .bar([138.0, 696.0, 80.0, 14.0], 0.0),
     ])
+}
+
+/// Returns a document with a comment and an attached file.
+fn comment() -> Vec<u8> {
+    let page = Page::new()
+        .text(72.0, 700.0, "Offer for a customer")
+        .annotation(Annotation::Comment {
+            area: [72.0, 696.0, 120.0, 16.0],
+            kind: "Highlight",
+            text: "Zu teuer?\nBitte prüfen",
+            author: "Erika Muster",
+        });
+    Document::new(vec![page]).attach("prices.xlsx").build()
 }
 
 /// Returns a document without anything hidden.

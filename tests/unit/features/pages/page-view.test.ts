@@ -2,13 +2,14 @@ import { describe, expect, mock, test } from "bun:test";
 import { fireEvent, render } from "@testing-library/svelte";
 import { Selection } from "../../../../src/features/findings/selection.svelte";
 import PageView from "../../../../src/features/pages/PageView.svelte";
-import { coveredText } from "../../support/files";
+import { attachedFile, coveredText } from "../../support/files";
 
 /** Stands in for a picture. The tests never look at it. */
 const PICTURE = new Blob(["picture"], { type: "image/png" });
 
 describe("Given a file with three pages and findings on the second and third", () => {
   const findings = [
+    attachedFile("price.xlsx"),
     coveredText("Erika Muster"),
     coveredText("Invented Street 1"),
     coveredText("Invented price", "image", 3),
@@ -60,7 +61,7 @@ describe("Given a file with three pages and findings on the second and third", (
 
       await fireEvent.click(frame);
 
-      expect(selection.finding).toEqual(findings[1]);
+      expect(selection.finding).toEqual(findings[2]);
       expect(frame.getAttribute("aria-pressed")).toBe("true");
     });
   });

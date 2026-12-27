@@ -65,6 +65,26 @@ pub enum Finding {
         /// Where it is.
         place: Place,
     },
+    /// A comment, which viewers may not show.
+    Comment {
+        /// What it says. A very long one is cut.
+        text: String,
+        /// Who wrote it, if the file says so.
+        author: Option<String>,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
+    /// A file inside the file.
+    AttachedFile {
+        /// Its name, if it has one.
+        name: Option<String>,
+        /// How much it matters.
+        severity: Severity,
+        /// Where it is.
+        place: Place,
+    },
 }
 
 impl Finding {
@@ -72,7 +92,9 @@ impl Finding {
     #[must_use]
     pub fn severity(&self) -> Severity {
         match self {
-            Self::CoveredText { severity, .. } => *severity,
+            Self::CoveredText { severity, .. }
+            | Self::Comment { severity, .. }
+            | Self::AttachedFile { severity, .. } => *severity,
         }
     }
 }

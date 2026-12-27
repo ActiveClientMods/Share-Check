@@ -10,6 +10,22 @@ export { addfiles1 as "addFiles" };
 /**
 * | output |
 * | --- |
+* | "Everyone who gets the file gets these files too. Remove them in your PDF program if they are not meant for others." |
+*
+*/
+declare const adviceattachedfiles2: ((inputs?: Adviceattachedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Adviceattachedfiles2Inputs, { locale?: "en" | "de" }, {}>;
+export { adviceattachedfiles2 as "adviceAttachedFiles" };
+/**
+* | output |
+* | --- |
+* | "Everyone who gets the file can read them. Delete them in your PDF program if they are not meant for others." |
+*
+*/
+declare const advicecomments1: ((inputs?: Advicecomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Advicecomments1Inputs, { locale?: "en" | "de" }, {}>;
+export { advicecomments1 as "adviceComments" };
+/**
+* | output |
+* | --- |
 * | "The text is still in the file, and anyone can copy it out. Remove it in the original and create the file again." |
 *
 */
@@ -50,6 +66,22 @@ export { checkallagain2 as "checkAllAgain" };
 /**
 * | output |
 * | --- |
+* | "Attached files" |
+*
+*/
+declare const checkattachedfiles2: ((inputs?: Checkattachedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkattachedfiles2Inputs, { locale?: "en" | "de" }, {}>;
+export { checkattachedfiles2 as "checkAttachedFiles" };
+/**
+* | output |
+* | --- |
+* | "Comments" |
+*
+*/
+declare const checkcomments1: ((inputs?: Checkcomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Checkcomments1Inputs, { locale?: "en" | "de" }, {}>;
+export { checkcomments1 as "checkComments" };
+/**
+* | output |
+* | --- |
 * | "Covered text" |
 *
 */
@@ -70,6 +102,14 @@ export const checked: ((inputs: CheckedInputs, options?: { locale?: "en" | "de" 
 */
 declare const choosefiles1: ((inputs?: Choosefiles1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Choosefiles1Inputs, { locale?: "en" | "de" }, {}>;
 export { choosefiles1 as "chooseFiles" };
+/**
+* | output |
+* | --- |
+* | "By {author}" |
+*
+*/
+declare const commentby1: ((inputs: Commentby1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Commentby1Inputs, { locale?: "en" | "de" }, {}>;
+export { commentby1 as "commentBy" };
 /**
 * | output |
 * | --- |
@@ -399,6 +439,14 @@ export { pictureofpage2 as "pictureOfPage" };
 /**
 * | output |
 * | --- |
+* | "Whole document" |
+*
+*/
+declare const placedocument1: ((inputs?: Placedocument1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Placedocument1Inputs, { locale?: "en" | "de" }, {}>;
+export { placedocument1 as "placeDocument" };
+/**
+* | output |
+* | --- |
 * | "{left} mm from the left, {top} mm from the top" |
 *
 */
@@ -516,16 +564,45 @@ export { statenothingfound2 as "stateNothingFound" };
 *
 */
 export const summary: ((inputs?: SummaryInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<SummaryInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Attached files" |
+*
+*/
+declare const titleattachedfiles2: ((inputs?: Titleattachedfiles2Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titleattachedfiles2Inputs, { locale?: "en" | "de" }, {}>;
+export { titleattachedfiles2 as "titleAttachedFiles" };
+/**
+* | output |
+* | --- |
+* | "Comments" |
+*
+*/
+declare const titlecomments1: ((inputs?: Titlecomments1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Titlecomments1Inputs, { locale?: "en" | "de" }, {}>;
+export { titlecomments1 as "titleComments" };
+/**
+* | output |
+* | --- |
+* | "A file without a name" |
+*
+*/
+declare const unnamedfile1: ((inputs?: Unnamedfile1Inputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Unnamedfile1Inputs, { locale?: "en" | "de" }, {}>;
+export { unnamedfile1 as "unnamedFile" };
 export type LocalizedString = import("../runtime.js").LocalizedString;
 export type Addfiles1Inputs = {};
+export type Adviceattachedfiles2Inputs = {};
+export type Advicecomments1Inputs = {};
 export type Advicecoveredtext2Inputs = {};
 export type Adviceredactionmark2Inputs = {};
 export type Backtofindings2Inputs = {};
 export type Checkagain1Inputs = {};
 export type Checkallagain2Inputs = {};
+export type Checkattachedfiles2Inputs = {};
+export type Checkcomments1Inputs = {};
 export type Checkcoveredtext2Inputs = {};
 export type CheckedInputs = { checks: NonNullable<unknown> };
 export type Choosefiles1Inputs = {};
+export type Commentby1Inputs = { author: NonNullable<unknown> };
 export type CopyInputs = {};
 export type Countfiles1Inputs = { count: NonNullable<unknown> };
 export type Countfindings1Inputs = { count: NonNullable<unknown> };
@@ -567,6 +644,7 @@ export type Pagefailed1Inputs = {};
 export type Pageof1Inputs = { page: NonNullable<unknown>, pageCount: NonNullable<unknown> };
 export type PagesInputs = {};
 export type Pictureofpage2Inputs = { page: NonNullable<unknown> };
+export type Placedocument1Inputs = {};
 export type Placeonpage2Inputs = { left: NonNullable<unknown>, top: NonNullable<unknown> };
 export type Placepage1Inputs = { page: NonNullable<unknown> };
 export type Previouspage1Inputs = {};
@@ -582,4 +660,7 @@ export type Statechecking1Inputs = {};
 export type Statenotchecked2Inputs = {};
 export type Statenothingfound2Inputs = {};
 export type SummaryInputs = {};
+export type Titleattachedfiles2Inputs = {};
+export type Titlecomments1Inputs = {};
+export type Unnamedfile1Inputs = {};
 export {};

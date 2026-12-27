@@ -1,7 +1,7 @@
 //! Puts the parts of a PDF file together.
 
 use pdf_writer::types::AnnotationType;
-use pdf_writer::{Content, Finish, Name, Pdf, Rect, Ref, TextStr};
+use pdf_writer::{Content, Finish, Name, Pdf, Rect, Ref, Str, TextStr};
 
 use super::shared::Shared;
 use super::{Annotation, Box, Page};
@@ -23,33 +23,120 @@ impl Numbers {
 /// Returns the bytes of a PDF file with `pages`.
 #[must_use]
 pub fn build(pages: Vec<Page>) -> Vec<u8> {
-    let mut pdf = Pdf::new();
-    let mut numbers = Numbers(0);
-    let (catalog, tree) = (numbers.next(), numbers.next());
-    write_pages(&mut pdf, &mut numbers, tree, pages);
-    pdf.catalog(catalog).pages(tree);
-    pdf.finish()
+    Document::new(pages).build()
 }
 
-/// Returns the bytes of a PDF file with `pages` that has layers.
-#[must_use]
-pub fn build_with_layers(pages: Vec<Page>) -> Vec<u8> {
-    let mut pdf = Pdf::new();
-    let mut numbers = Numbers(0);
-    let (catalog, tree, layer) = (numbers.next(), numbers.next(), numbers.next());
-    write_pages(&mut pdf, &mut numbers, tree, pages);
-    let mut group = pdf.indirect(layer).dict();
+/// A PDF document with more than pages.
+#[derive(Default)]
+pub struct Document {
+    /// The pages.
+    pages: Vec<Page>,
+    /// Whether it has a layer.
+    has_layer: bool,
+    /// The names of the files attached to the document as a whole.
+    attached: Vec<&'static str>,
+    /// Whether the list of attached files leads back to itself.
+    has_endless_list: bool,
+}
+
+impl Document {
+    /// Creates a document with `pages`.
+    #[must_use]
+    pub fn new(pages: Vec<Page>) -> Self {
+        Self {
+            pages,
+            ..Self::default()
+        }
+    }
+
+    /// Adds a layer, which can be switched off.
+    #[must_use]
+    pub fn with_layer(mut self) -> Self {
+        self.has_layer = true;
+        self
+    }
+
+    /// Attaches a small file to the document as a whole.
+    #[must_use]
+    pub fn attach(mut self, name: &'static str) -> Self {
+        self.attached.push(name);
+        self
+    }
+
+    /// Makes the list of attached files lead back to itself, as a hostile document could.
+    #[must_use]
+    pub fn with_endless_file_list(mut self) -> Self {
+        self.has_endless_list = true;
+        self
+    }
+
+    /// Returns the bytes of the file.
+    #[must_use]
+    pub fn build(self) -> Vec<u8> {
+        let mut pdf = Pdf::new();
+        let mut numbers = Numbers(0);
+        let (catalog, tree) = (numbers.next(), numbers.next());
+        write_pages(&mut pdf, &mut numbers, tree, self.pages);
+        let layer = self
+            .has_layer
+            .then(|| write_layer(&mut pdf, numbers.next()));
+        let attached: Vec<(&str, Ref)> = self
+            .attached
+            .into_iter()
+            .map(|name| (name, write_attached(&mut pdf, &mut numbers, name)))
+            .collect();
+
+        let list = numbers.next();
+        if !attached.is_empty() {
+            write_file_list(&mut pdf, list, &attached, self.has_endless_list);
+        }
+
+        let mut writer = pdf.catalog(catalog);
+        writer.pages(tree);
+        if let Some(layer) = layer {
+            let mut layers = writer.insert(Name(b"OCProperties")).dict();
+            layers.insert(Name(b"OCGs")).array().item(layer);
+            layers.insert(Name(b"D")).dict();
+        }
+        if !attached.is_empty() {
+            let mut names = writer.insert(Name(b"Names")).dict();
+            names.pair(Name(b"EmbeddedFiles"), list);
+        }
+        writer.finish();
+        pdf.finish()
+    }
+}
+
+/// Writes a layer and returns its number, which is `id`.
+fn write_layer(pdf: &mut Pdf, id: Ref) -> Ref {
+    let mut group = pdf.indirect(id).dict();
     group.pair(Name(b"Type"), Name(b"OCG"));
     group.pair(Name(b"Name"), TextStr("Notes"));
-    group.finish();
-    let mut writer = pdf.catalog(catalog);
-    writer.pages(tree);
-    let mut layers = writer.insert(Name(b"OCProperties")).dict();
-    layers.insert(Name(b"OCGs")).array().item(layer);
-    layers.insert(Name(b"D")).dict();
-    layers.finish();
-    writer.finish();
-    pdf.finish()
+    id
+}
+
+/// Writes the list of attached files with the number `id`. An endless one names itself as its next part.
+fn write_file_list(pdf: &mut Pdf, id: Ref, files: &[(&str, Ref)], is_endless: bool) {
+    let mut list = pdf.indirect(id).dict();
+    let mut entries = list.insert(Name(b"Names")).array();
+    for (name, file) in files {
+        entries.item(Str(name.as_bytes())).item(*file);
+    }
+    entries.finish();
+    if is_endless {
+        list.insert(Name(b"Kids")).array().item(id);
+    }
+}
+
+/// Writes a file inside the document and returns the number of its description.
+fn write_attached(pdf: &mut Pdf, numbers: &mut Numbers, name: &str) -> Ref {
+    let (id, content) = (numbers.next(), numbers.next());
+    pdf.embedded_file(content, b"Invented content");
+    pdf.file_spec(id)
+        .path(Str(b"old-name"))
+        .unic_file(TextStr(name))
+        .embedded_file(content);
+    id
 }
 
 /// Writes all pages and the list of them, which gets the number `tree`.
@@ -105,6 +192,24 @@ fn write_annotation(pdf: &mut Pdf, numbers: &mut Numbers, annotation: Annotation
             let mut writer = pdf.annotation(id);
             writer.subtype(AnnotationType::Square).rect(area);
             writer.appearance().normal().stream(look);
+        }
+        Annotation::Comment {
+            kind, text, author, ..
+        } => {
+            let mut writer = pdf.indirect(id).dict();
+            writer.pair(Name(b"Type"), Name(b"Annot"));
+            writer.pair(Name(b"Subtype"), Name(kind.as_bytes()));
+            writer.pair(Name(b"Rect"), area);
+            writer.pair(Name(b"Contents"), TextStr(text));
+            writer.pair(Name(b"T"), TextStr(author));
+        }
+        Annotation::File(_, name) => {
+            let file = write_attached(pdf, numbers, name);
+            let mut writer = pdf.indirect(id).dict();
+            writer.pair(Name(b"Type"), Name(b"Annot"));
+            writer.pair(Name(b"Subtype"), Name(b"FileAttachment"));
+            writer.pair(Name(b"Rect"), area);
+            writer.pair(Name(b"FS"), file);
         }
         Annotation::Redact(_) | Annotation::RedactParts(..) => {
             // The writer has no function for this kind of annotation

@@ -22,4 +22,32 @@ severity: Severity,
 /**
  * Where it is.
  */
+place: Place, } | { "kind": "comment", 
+/**
+ * What it says. A very long one is cut.
+ */
+text: string, 
+/**
+ * Who wrote it, if the file says so.
+ */
+author: string | null, 
+/**
+ * How much it matters.
+ */
+severity: Severity, 
+/**
+ * Where it is.
+ */
+place: Place, } | { "kind": "attachedFile", 
+/**
+ * Its name, if it has one.
+ */
+name: string | null, 
+/**
+ * How much it matters.
+ */
+severity: Severity, 
+/**
+ * Where it is.
+ */
 place: Place, };

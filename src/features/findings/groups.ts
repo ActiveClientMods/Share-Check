@@ -16,13 +16,33 @@ export interface FindingGroup {
 }
 
 /**
- * Says what to do about a finding.
+ * Says what the problem of a finding is and what to do about it.
  *
  * @param finding - The finding.
- * @returns One or two sentences.
+ * @returns A few words, and one or two sentences.
  */
-function adviceFor({ cover }: Finding): string {
-  return cover === "redactionMark" ? m.adviceRedactionMark() : m.adviceCoveredText();
+function describe(finding: Finding): Pick<FindingGroup, "title" | "advice"> {
+  switch (finding.kind) {
+    case "coveredText":
+      return {
+        title: COVERS[finding.cover](),
+        advice: finding.cover === "redactionMark" ? m.adviceRedactionMark() : m.adviceCoveredText(),
+      };
+    case "comment":
+      return { title: m.titleComments(), advice: m.adviceComments() };
+    case "attachedFile":
+      return { title: m.titleAttachedFiles(), advice: m.adviceAttachedFiles() };
+  }
+}
+
+/**
+ * Returns what the file would reveal.
+ *
+ * @param finding - The finding.
+ * @returns A text from the file, or a few words when it has none.
+ */
+export function revealedText(finding: Finding): string {
+  return finding.kind === "attachedFile" ? (finding.name ?? m.unnamedFile()) : finding.text;
 }
 
 /**
@@ -32,8 +52,8 @@ function adviceFor({ cover }: Finding): string {
  * @returns The groups, in the order of their first finding.
  */
 export function groupFindings(findings: readonly Finding[]): FindingGroup[] {
-  const groups = Map.groupBy(findings, (finding) => COVERS[finding.cover]());
+  const groups = Map.groupBy(findings, (finding) => describe(finding).title);
   return Array.from(groups, ([title, [first, ...rest]]) =>
-    first ? [{ title, advice: adviceFor(first), severity: first.severity, findings: [first, ...rest] }] : [],
+    first ? [{ title, advice: describe(first).advice, severity: first.severity, findings: [first, ...rest] }] : [],
   ).flat();
 }

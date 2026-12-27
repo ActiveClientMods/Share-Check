@@ -1,6 +1,7 @@
 <!-- A frame around something that was found, on top of the picture of its page. -->
 <script lang="ts">
   import type { Finding } from "../../backend/generated/Finding";
+  import { revealedText } from "../findings/groups";
   import { SEVERITIES } from "../findings/severities";
 
   /** What it needs. */
@@ -14,23 +15,26 @@
   }
 
   const { finding, isSelected, onselect }: Props = $props();
-  const { area, pageSize } = $derived(finding.place);
+  const { place } = $derived(finding);
+  const text = $derived(revealedText(finding));
 </script>
 
 <!-- The list of findings does the same with the keyboard, so Tab doesn't stop at each frame -->
-<button
-  type="button"
-  class={SEVERITIES[finding.severity].tone}
-  aria-pressed={isSelected}
-  aria-label={finding.text}
-  title={finding.text}
-  tabindex="-1"
-  style:left="{(100 * area.left) / pageSize.width}%"
-  style:top="{(100 * area.top) / pageSize.height}%"
-  style:width="{(100 * area.width) / pageSize.width}%"
-  style:height="{(100 * area.height) / pageSize.height}%"
-  onclick={onselect}
-></button>
+{#if place.kind === "page"}
+  <button
+    type="button"
+    class={SEVERITIES[finding.severity].tone}
+    aria-pressed={isSelected}
+    aria-label={text}
+    title={text}
+    tabindex="-1"
+    style:left="{(100 * place.area.left) / place.pageSize.width}%"
+    style:top="{(100 * place.area.top) / place.pageSize.height}%"
+    style:width="{(100 * place.area.width) / place.pageSize.width}%"
+    style:height="{(100 * place.area.height) / place.pageSize.height}%"
+    onclick={onselect}
+  ></button>
+{/if}
 
 <style>
   button {

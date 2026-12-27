@@ -1,14 +1,19 @@
 /* eslint-disable */
 /** @typedef {import('../runtime.js').LocalizedString} LocalizedString */
 /** @typedef {{}} Addfiles1Inputs */
+/** @typedef {{}} Adviceattachedfiles2Inputs */
+/** @typedef {{}} Advicecomments1Inputs */
 /** @typedef {{}} Advicecoveredtext2Inputs */
 /** @typedef {{}} Adviceredactionmark2Inputs */
 /** @typedef {{}} Backtofindings2Inputs */
 /** @typedef {{}} Checkagain1Inputs */
 /** @typedef {{}} Checkallagain2Inputs */
+/** @typedef {{}} Checkattachedfiles2Inputs */
+/** @typedef {{}} Checkcomments1Inputs */
 /** @typedef {{}} Checkcoveredtext2Inputs */
 /** @typedef {{ checks: NonNullable<unknown> }} CheckedInputs */
 /** @typedef {{}} Choosefiles1Inputs */
+/** @typedef {{ author: NonNullable<unknown> }} Commentby1Inputs */
 /** @typedef {{}} CopyInputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfiles1Inputs */
 /** @typedef {{ count: NonNullable<unknown> }} Countfindings1Inputs */
@@ -50,6 +55,7 @@
 /** @typedef {{ page: NonNullable<unknown>, pageCount: NonNullable<unknown> }} Pageof1Inputs */
 /** @typedef {{}} PagesInputs */
 /** @typedef {{ page: NonNullable<unknown> }} Pictureofpage2Inputs */
+/** @typedef {{}} Placedocument1Inputs */
 /** @typedef {{ left: NonNullable<unknown>, top: NonNullable<unknown> }} Placeonpage2Inputs */
 /** @typedef {{ page: NonNullable<unknown> }} Placepage1Inputs */
 /** @typedef {{}} Previouspage1Inputs */
@@ -65,11 +71,22 @@
 /** @typedef {{}} Statenotchecked2Inputs */
 /** @typedef {{}} Statenothingfound2Inputs */
 /** @typedef {{}} SummaryInputs */
+/** @typedef {{}} Titleattachedfiles2Inputs */
+/** @typedef {{}} Titlecomments1Inputs */
+/** @typedef {{}} Unnamedfile1Inputs */
 import * as __paraglideRegistry from "../registry.js"
 
 
 export const addfiles1 = /** @type {(inputs: Addfiles1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Hinzufügen`)
+};
+
+export const adviceattachedfiles2 = /** @type {(inputs: Adviceattachedfiles2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, bekommt auch diese Dateien. Im PDF-Programm entfernen, wenn sie nicht für andere gedacht sind.`)
+};
+
+export const advicecomments1 = /** @type {(inputs: Advicecomments1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Jeder, der die Datei bekommt, kann sie lesen. Im PDF-Programm löschen, wenn sie nicht für andere gedacht sind.`)
 };
 
 export const advicecoveredtext2 = /** @type {(inputs: Advicecoveredtext2Inputs) => LocalizedString} */ () => {
@@ -92,6 +109,14 @@ export const checkallagain2 = /** @type {(inputs: Checkallagain2Inputs) => Local
 	return /** @type {LocalizedString} */ (`Alle erneut prüfen`)
 };
 
+export const checkattachedfiles2 = /** @type {(inputs: Checkattachedfiles2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Angehängte Dateien`)
+};
+
+export const checkcomments1 = /** @type {(inputs: Checkcomments1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Kommentare`)
+};
+
 export const checkcoveredtext2 = /** @type {(inputs: Checkcoveredtext2Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Verdeckter Text`)
 };
@@ -102,6 +127,10 @@ export const checked = /** @type {(inputs: CheckedInputs) => LocalizedString} */
 
 export const choosefiles1 = /** @type {(inputs: Choosefiles1Inputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Dateien auswählen`)
+};
+
+export const commentby1 = /** @type {(inputs: Commentby1Inputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Von ${i?.author}`)
 };
 
 export const copy = /** @type {(inputs: CopyInputs) => LocalizedString} */ () => {
@@ -274,6 +303,10 @@ export const pictureofpage2 = /** @type {(inputs: Pictureofpage2Inputs) => Local
 	return /** @type {LocalizedString} */ (`Bild von Seite ${i?.page}`)
 };
 
+export const placedocument1 = /** @type {(inputs: Placedocument1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Ganzes Dokument`)
+};
+
 export const placeonpage2 = /** @type {(inputs: Placeonpage2Inputs) => LocalizedString} */ (i) => {
 	return /** @type {LocalizedString} */ (`${i?.left} mm von links, ${i?.top} mm von oben`)
 };
@@ -335,4 +368,16 @@ export const statenothingfound2 = /** @type {(inputs: Statenothingfound2Inputs) 
 
 export const summary = /** @type {(inputs: SummaryInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Zeigt, was eine Datei verraten würde, bevor sie verschickt wird.`)
+};
+
+export const titleattachedfiles2 = /** @type {(inputs: Titleattachedfiles2Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Angehängte Dateien`)
+};
+
+export const titlecomments1 = /** @type {(inputs: Titlecomments1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Kommentare`)
+};
+
+export const unnamedfile1 = /** @type {(inputs: Unnamedfile1Inputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Eine Datei ohne Namen`)
 };

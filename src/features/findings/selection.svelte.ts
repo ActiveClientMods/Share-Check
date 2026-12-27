@@ -1,5 +1,15 @@
 import type { Finding } from "../../backend/generated/Finding";
 
+/**
+ * Returns the page of a finding.
+ *
+ * @param finding - The finding.
+ * @returns The number of the page, or `undefined` when the finding belongs to the document as a whole.
+ */
+function pageOf({ place }: Finding): number | undefined {
+  return place.kind === "page" ? place.page : undefined;
+}
+
 /** Which page of a file and which finding are shown. */
 export class Selection {
   #page = $state(1);
@@ -9,12 +19,12 @@ export class Selection {
   isPageOpen = $state(false);
 
   /**
-   * Starts at the page of the finding that matters most.
+   * Starts at the page of the finding that matters most and is on one.
    *
    * @param findings - The findings of the file, with what matters most first.
    */
   constructor(findings: readonly Finding[]) {
-    this.#page = findings[0]?.place.page ?? 1;
+    this.#page = findings.map(pageOf).find((page) => page !== undefined) ?? 1;
   }
 
   /**
@@ -47,12 +57,12 @@ export class Selection {
   }
 
   /**
-   * Shows the page of a finding, on which the finding stands out.
+   * Makes a finding stand out and shows its page, if it is on one.
    *
    * @param finding - The finding.
    */
   showFinding(finding: Finding): void {
-    this.showPage(finding.place.page);
+    this.showPage(pageOf(finding) ?? this.#page);
     this.#finding = finding;
   }
 }
