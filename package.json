@@ -44,7 +44,7 @@
     "@wdio/tauri-service": "^2.0.0",
     "@wdio/types": "^10.2.0",
     "eslint": "^10.17.0",
-    "eslint-plugin-jsdoc": "^65.10.3",
+    "eslint-plugin-jsdoc": "^65.11.0",
     "eslint-plugin-svelte": "^3.24.1",
     "eslint-plugin-tsdoc": "^0.5.4",
     "expect-webdriverio": "^8.0.0",
@@ -55,7 +55,7 @@
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vite": "^8.4.6",
     "webdriverio": "^10.2.0"
   },
